@@ -36,8 +36,11 @@ UI Particles is a Studio beta: **File › Beta Features › UI Particles**, then
 ### The motion path is offset from my GUI
 Paths follow the object's center and match the ScreenGui's inset settings. Layouts that move objects themselves (UIListLayout, UIGridLayout) override Position, so their paths can't line up.
 
+### The KineticUI button doesn't appear
+After clicking **Get** on the [Creator Store page](https://create.roblox.com/store/asset/124356921410313), restart Studio and look in the **Plugins** tab. Check **Plugins › Manage Plugins** that KineticUI is installed and enabled.
+
 ### Two KineticUI buttons in the toolbar
-You have both the Creator Store plugin and a file in your Plugins folder. Remove one (**Plugins › Plugins Folder** opens the folder).
+An old copy is installed next to the Creator Store version. Open **Plugins › Plugins Folder** and delete any `KineticUI` file there, then restart Studio.
 
 ### "Couldn't check for updates"
 Roblox may be slow or briefly unreachable. Press **CHECK NOW** in **Home › ABOUT** later. Checking never affects your work.

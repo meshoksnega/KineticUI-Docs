@@ -29,7 +29,7 @@ Stored **per user on your computer** (Studio plugin settings), not in the place,
 - your shortcuts (Home › KEYMAP) and your presets
 - recovery backups
 
-If you install from a file, keep the file name `KineticUI.rbxmx` when updating. Studio stores a file plugin's settings under its file name. (Switching between the file and the Creator Store version starts with default settings once.)
+Updates from the Creator Store keep all of this.
 
 ## Saves
 
@@ -61,7 +61,7 @@ About 5 seconds after Studio starts, KineticUI checks whether a newer version is
   - **SKIP THIS VERSION** stays quiet until the next one. Undo it in **Settings › UPDATES › REMIND ME**.
 - **Home › ABOUT** shows the status and has **CHECK NOW**.
 - Turn checks off in **Settings › UPDATES**.
-- Creator Store installs update themselves. File installs: replace `KineticUI.rbxmx` (same name) and restart Studio.
+- Studio updates Creator Store plugins by itself; to update right away, use **Plugins › Manage Plugins** (or restart Studio).
 
 The first time you open the editor after an update, a **What's New** window lists the changes (once per version). Output also prints `[KineticUI] Updated … Your settings, saves and recovery backups were kept.`
 

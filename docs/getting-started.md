@@ -2,17 +2,13 @@
 
 ## Install
 
-**Creator Store (recommended):** open the [KineticUI page](https://create.roblox.com/store/asset/124356921410313), click **Get**, then in Studio open the **Plugins** tab. A **KineticUI** button appears in the toolbar. Creator Store plugins update automatically.
+KineticUI is on the **Roblox Creator Store**:
 
-**From a file:** download `KineticUI.rbxmx` from the [Discord](https://discord.gg/haRrghsgxS) and put it in your local Plugins folder:
+1. Open the [KineticUI page](https://create.roblox.com/store/asset/124356921410313) and click **Get**.
+2. In Studio, open the **Plugins** tab. A **KineticUI** button appears in the toolbar. If Studio was already open, restart it or check **Plugins › Manage Plugins**.
+3. Click the button to open KineticUI.
 
-```
-%LOCALAPPDATA%\Roblox\Plugins
-```
-
-(In Studio: **Plugins › Plugins Folder** opens it.) Restart Studio. When you update, replace the file and **keep the same file name**, so your preferences carry over.
-
-> Use one or the other. Having both installed gives you two KineticUI buttons.
+**Updates** install themselves: Studio keeps Creator Store plugins up to date. You can also update by hand in **Plugins › Manage Plugins**. Your settings, saves and backups are kept.
 
 ## Your first animation
 
