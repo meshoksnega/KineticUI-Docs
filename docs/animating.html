@@ -10,8 +10,8 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796130781">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796130781">
+<link rel="stylesheet" href="../assets/style.css?v=1796143326">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796143326">
 </head>
 <body>
 
@@ -47,7 +47,7 @@
 <figure class="shot-figure"><img src="../assets/screens/easing.png" alt="The keyframe easing editor" loading="lazy"><figcaption>Pick a style on the left and In / Out / InOut on top; the curve shows the motion arriving at the key.</figcaption></figure></li><li><strong>Ctrl+E</strong> sets just the direction (In / Out / InOut).</li><li><strong>H</strong> makes the selected keys <strong>hold</strong> (constant): the value jumps at the key instead of gliding. See <a href="effects.html#hold-constant-keys">hold keys</a>.</li><li>For custom curves, use the <a href="graph-editor.html">graph editor</a>.</li></ul>
 <h2 id="properties">Properties<a class="anchor" href="#properties" aria-label="Link to this section">#</a></h2>
 <p>New objects get the common tracks (Position, Size, Rotation, transparency, colors…). The <strong>+</strong> on an object row opens a searchable <strong>property picker</strong> with more:</p>
-<table><thead><tr><th>Group</th><th>Properties</th></tr></thead><tbody><tr><td>Layout</td><td>Position, Size, AnchorPoint, Rotation, Visible</td></tr><tr><td>Appearance</td><td>Background color and transparency, group color and transparency (CanvasGroup)</td></tr><tr><td>Text</td><td>Text color, transparency, size, stroke, <strong>Visible Characters</strong> (typewriter), <strong>Text</strong> (swap), <strong>Number Counter</strong></td></tr><tr><td>Image</td><td>Image color, transparency, rect offset and size (sprite sheets), <strong>Image</strong> (swap the picture)</td></tr><tr><td>Scrolling</td><td>CanvasPosition</td></tr><tr><td>Modifiers</td><td>UIStroke (color, thickness, transparency), UIGradient (offset, rotation, <strong>colors</strong>, <strong>transparency</strong>), UIScale, UICorner radius</td></tr><tr><td>Particles</td><td>See <a href="particles.html">UI particles</a></td></tr></tbody></table>
+<table><thead><tr><th>Group</th><th>Properties</th></tr></thead><tbody><tr><td>Layout</td><td>Position, Size, AnchorPoint, Rotation, Visible, <strong>Follow</strong> (<a href="#follow-another-object">move with another object</a>)</td></tr><tr><td>Appearance</td><td>Background color and transparency, group color and transparency (CanvasGroup)</td></tr><tr><td>Text</td><td>Text color, transparency, size, stroke, <strong>Visible Characters</strong> (typewriter), <strong>Text</strong> (swap), <strong>Number Counter</strong></td></tr><tr><td>Image</td><td>Image color, transparency, rect offset and size (sprite sheets), <strong>Image</strong> (swap the picture)</td></tr><tr><td>Scrolling</td><td>CanvasPosition</td></tr><tr><td>Modifiers</td><td>UIStroke (color, thickness, transparency), UIGradient (offset, rotation, <strong>colors</strong>, <strong>transparency</strong>), UIScale, UICorner radius</td></tr><tr><td>Particles</td><td>See <a href="particles.html">UI particles</a></td></tr></tbody></table>
 <p>Picking a modifier property on an object without that modifier adds the modifier for you (undoable). Modifiers that already exist show as their own rows in the tree.</p>
 <p><strong>Removing:</strong> click the <strong>×</strong> at the end of a property row to remove that track; the property goes back to its original value. On a modifier row (for example UIStroke) the <strong>×</strong> removes all its tracks, or deletes the UIStroke itself too. Ctrl+Z undoes either.</p>
 <p><strong>Right-click a property row</strong> to insert a key, mute the track, select its keys, split or merge axes, or remove the track.</p>
@@ -71,6 +71,9 @@
 <p><strong>Ctrl/Shift-click</strong> object names in the tree to pick several (they're highlighted). Then these apply to <strong>all picked objects</strong>:</p>
 <ul><li>typing a value in the tree</li><li>keying a property with ◇</li><li>adding a track from the property picker</li><li>Typewriter, Smooth Motion Path, presets, sprite sheets, button states and Paste Animation</li></ul>
 <p><strong>I</strong> and <strong>Alt+I</strong> act on the picked objects (plus anything selected in the Explorer). With <strong>VIEW › Rotate &amp; Size Handles</strong> off, picking also selects them in the Explorer; with it on it doesn't, so Studio's move / resize box doesn't cover KineticUI's <a href="motion-paths.html#size-cubes">rotate ring and size cubes</a>.</p>
+<h2 id="follow-another-object">Follow another object<a class="anchor" href="#follow-another-object" aria-label="Link to this section">#</a></h2>
+<p>Make an object move <strong>with</strong> another one from a certain frame, like Blender's <em>Child Of</em>: a sword in a hand, a badge on a card that flies in, a cursor dragging an item.</p>
+<ol><li>Move the playhead to where it should start following.</li><li>Right-click the object's row › <strong>Follow Object…</strong> › <strong>Follow <em>Hand</em> from Here</strong>.</li><li>To let go, move the playhead and pick <strong>Stop Following <em>Hand</em> Here</strong>. The object stays where it was carried.</li><li>A <strong>Follow</strong> row appears with a key at each switch; its value shows what it follows at the playhead (<code>→ HAND</code>). Click the value or ◇ to change it. Keys don't glide: following starts and stops exactly at the key.</li><li>The object's own Position animation still works on top (it can wiggle while being carried), and its motion path rides along.</li><li>Follow copies <strong>movement</strong> only (not rotation or size), and needs an unsplit Position track. Chains work (A follows B, which follows C); circles aren't allowed.</li><li>It's saved, and the normal <strong>EXPORT</strong> plays it in game. The plain TweenService export can't (its header says so).</li></ol>
 <h2 id="pose-tools">Pose tools<a class="anchor" href="#pose-tools" aria-label="Link to this section">#</a></h2>
 <p>Right-click an object row:</p>
 <ul><li><strong>Copy Pose</strong> / <strong>Paste Pose at Playhead</strong>: copy every value of one object and key it onto another.</li><li><strong>Reset to Original at Playhead</strong>: key the object's un-animated look.</li></ul>
@@ -83,13 +86,13 @@
 </article>
 <nav class="pager"><a class="prev" href="../docs/interface.html"><small>Previous</small>← The interface</a><a class="next" href="../docs/graph-editor.html"><small>Next</small>Graph editor →</a></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#interpolation-t">Interpolation (T)</a></li><li class=""><a href="#easing">Easing</a></li><li class=""><a href="#properties">Properties</a></li><li class="sub"><a href="#per-axis-tracks">Per-axis tracks</a></li><li class=""><a href="#markers">Markers</a></li><li class=""><a href="#key-tools">Key tools</a></li><li class=""><a href="#text-sprites-gradients-and-hold-keys">Text, sprites, gradients and hold keys</a></li><li class=""><a href="#reusing-animations">Reusing animations</a></li><li class=""><a href="#editing-several-objects-at-once">Editing several objects at once</a></li><li class=""><a href="#pose-tools">Pose tools</a></li><li class=""><a href="#preview-range-and-speed">Preview range and speed</a></li><li class=""><a href="#undo">Undo</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#interpolation-t">Interpolation (T)</a></li><li class=""><a href="#easing">Easing</a></li><li class=""><a href="#properties">Properties</a></li><li class="sub"><a href="#per-axis-tracks">Per-axis tracks</a></li><li class=""><a href="#markers">Markers</a></li><li class=""><a href="#key-tools">Key tools</a></li><li class=""><a href="#text-sprites-gradients-and-hold-keys">Text, sprites, gradients and hold keys</a></li><li class=""><a href="#reusing-animations">Reusing animations</a></li><li class=""><a href="#editing-several-objects-at-once">Editing several objects at once</a></li><li class=""><a href="#follow-another-object">Follow another object</a></li><li class=""><a href="#pose-tools">Pose tools</a></li><li class=""><a href="#preview-range-and-speed">Preview range and speed</a></li><li class=""><a href="#undo">Undo</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
   <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796130781"></script>
+<script src="../assets/site.js?v=1796143326"></script>
 </body>
 </html>

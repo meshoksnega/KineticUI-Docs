@@ -39,7 +39,7 @@ New objects get the common tracks (Position, Size, Rotation, transparency, color
 
 | Group | Properties |
 | --- | --- |
-| Layout | Position, Size, AnchorPoint, Rotation, Visible |
+| Layout | Position, Size, AnchorPoint, Rotation, Visible, **Follow** ([move with another object](#follow-another-object)) |
 | Appearance | Background color and transparency, group color and transparency (CanvasGroup) |
 | Text | Text color, transparency, size, stroke, **Visible Characters** (typewriter), **Text** (swap), **Number Counter** |
 | Image | Image color, transparency, rect offset and size (sprite sheets), **Image** (swap the picture) |
@@ -110,6 +110,19 @@ For one-click animations (Fade, Pop, Slide, Shake…) see **[Presets & button st
 - Typewriter, Smooth Motion Path, presets, sprite sheets, button states and Paste Animation
 
 **I** and **Alt+I** act on the picked objects (plus anything selected in the Explorer). With **VIEW › Rotate & Size Handles** off, picking also selects them in the Explorer; with it on it doesn't, so Studio's move / resize box doesn't cover KineticUI's [rotate ring and size cubes](motion-paths.md#size-cubes).
+
+## Follow another object
+
+Make an object move **with** another one from a certain frame, like Blender's *Child Of*: a sword in a hand, a badge on a card that flies in, a cursor dragging an item.
+
+1. Move the playhead to where it should start following.
+2. Right-click the object's row › **Follow Object…** › **Follow *Hand* from Here**.
+3. To let go, move the playhead and pick **Stop Following *Hand* Here**. The object stays where it was carried.
+
+- A **Follow** row appears with a key at each switch; its value shows what it follows at the playhead (`→ HAND`). Click the value or ◇ to change it. Keys don't glide: following starts and stops exactly at the key.
+- The object's own Position animation still works on top (it can wiggle while being carried), and its motion path rides along.
+- Follow copies **movement** only (not rotation or size), and needs an unsplit Position track. Chains work (A follows B, which follows C); circles aren't allowed.
+- It's saved, and the normal **EXPORT** plays it in game. The plain TweenService export can't (its header says so).
 
 ## Pose tools
 

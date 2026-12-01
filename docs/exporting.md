@@ -116,7 +116,8 @@ handle.Completed:Wait() -- or handle.Cancel()
 - Every segment between two keys is one tween, started at the right moment.
 - Custom bezier curves become the closest TweenService easing. Curved motion paths become short linear tweens along the curve. The module's header says when that happened.
 - Per-axis tracks, particle bursts and markers work.
+- [Follow](animating.md#follow-another-object) isn't included (it needs the runtime); the header notes it.
 
-Use the module export when you need loop, speed, reverse, ping-pong, relative or batch playback.
+Use the module export when you need loop, speed, reverse, ping-pong, relative or batch playback, or Follow.
 
 [← Documentation index](README.md)
