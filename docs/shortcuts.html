@@ -10,8 +10,8 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796128441">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796128441">
+<link rel="stylesheet" href="../assets/style.css?v=1796129394">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796129394">
 </head>
 <body>
 
@@ -40,9 +40,13 @@
 <p>Blender-style. In the floating (viewport) window, shortcuts work while the mouse is over the window.</p>
 <h2 id="changing-shortcuts">Changing shortcuts<a class="anchor" href="#changing-shortcuts" aria-label="Link to this section">#</a></h2>
 <p>Every key below can be changed in <strong>Home › KEYMAP</strong>:</p>
-<figure class="shot-figure"><img src="../assets/screens/keymap.png" alt="The KEYMAP tab" loading="lazy"><figcaption>Home › KEYMAP: click any key to change it. Mouse controls are listed at the bottom.</figcaption></figure>
-<ol><li>Click the key next to an action (it says <strong>PRESS A KEY…</strong>).</li><li>Press the new key, with Ctrl / Shift / Alt if you like. <strong>Esc</strong> cancels.</li><li>Changed keys show in orange with a <strong>RESET</strong> button; <strong>RESET ALL</strong> brings back the defaults.</li></ol>
-<p>If the key you press was used by another action, it moves to the new one (Output tells you which). Your keymap is saved on your computer and kept across updates.</p>
+<figure class="shot-figure"><img src="../assets/screens/keymap.png" alt="The KEYMAP tab" loading="lazy"><figcaption>Home › KEYMAP: presets on top, then every shortcut grouped like the Settings window. Mouse controls are listed at the bottom.</figcaption></figure>
+<ol><li>Click a key chip next to an action (it says <strong>PRESS A KEY…</strong>).</li><li>Press the new key, with Ctrl / Shift / Alt if you like. <strong>Esc</strong> cancels.</li><li><strong>+</strong> adds a second key for the same action; <strong>×</strong> removes one.</li><li>Changed actions get an orange edge and a <strong>RESET</strong> button; <strong>RESET ALL</strong> brings back the defaults.</li></ol>
+<p>If the key you press was used by another action, it moves to the new one (the line at the bottom tells you which). Type in the <strong>search</strong> box to find an action by name or by key (for example <code>ctrl</code> or <code>space</code>).</p>
+<figure class="shot-figure"><img src="../assets/screens/keymap-groups.png" alt="Selection and View shortcuts, with two keys on Redo" loading="lazy"><figcaption>Each group lists its shortcuts with a short description. Redo has two keys (Ctrl+Shift+Z and Ctrl+Y), each with its own ×.</figcaption></figure>
+<h3 id="keymap-presets">Keymap presets<a class="anchor" href="#keymap-presets" aria-label="Link to this section">#</a></h3>
+<table><thead><tr><th>Preset</th><th>For</th></tr></thead><tbody><tr><td><strong>Blender</strong> (default)</td><td>G / S / I / T, arrows for frames, Up / Down for keys</td></tr><tr><td><strong>After Effects style</strong></td><td>J / K previous / next key, PgUp / PgDn frames, Home / End, B / N preview range, F9 interpolation, Ctrl+D duplicate, Shift+F3 graph</td></tr><tr><td><strong>Studio-safe</strong></td><td>Alt combos instead of single letters, so keys never move Studio's camera (W A S D Q E) in the viewport window</td></tr></tbody></table>
+<p>Click a card to switch. <strong>Save as preset</strong> keeps your current keys under a name; your presets show next to the built-in ones (× deletes one). The header shows which preset is active, or <strong>CUSTOM</strong> after your own changes. Your keymap and presets are saved on your computer and kept across updates.</p>
 <h2 id="playback-and-navigation">Playback and navigation<a class="anchor" href="#playback-and-navigation" aria-label="Link to this section">#</a></h2>
 <table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td>Space</td><td>Play / pause</td></tr><tr><td>← / →</td><td>Previous / next frame</td></tr><tr><td>Shift + ← / →</td><td>Jump to start / end</td></tr><tr><td>↑ / ↓</td><td>Next / previous keyframe</td></tr><tr><td>Home</td><td>View all (graph editor: frame all)</td></tr><tr><td>Tab</td><td>Timeline ↔ graph editor</td></tr><tr><td>P</td><td>Presets</td></tr><tr><td>O</td><td>Onion skinning on/off</td></tr><tr><td><code>[</code> / <code>]</code></td><td>Preview range start / end at the playhead</td></tr><tr><td>Alt + P</td><td>Clear the preview range</td></tr></tbody></table>
 <h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
@@ -59,13 +63,13 @@
 </article>
 <nav class="pager"><a class="prev" href="../docs/exporting.html"><small>Previous</small>← Exporting & runtime API</a><a class="next" href="../docs/themes.html"><small>Next</small>Themes & fonts →</a></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#changing-shortcuts">Changing shortcuts</a></li><li class=""><a href="#playback-and-navigation">Playback and navigation</a></li><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#selection">Selection</a></li><li class=""><a href="#while-g--s--shiftd-is-running">While G / S / Shift+D is running</a></li><li class=""><a href="#undo">Undo</a></li><li class=""><a href="#mouse">Mouse</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#changing-shortcuts">Changing shortcuts</a></li><li class="sub"><a href="#keymap-presets">Keymap presets</a></li><li class=""><a href="#playback-and-navigation">Playback and navigation</a></li><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#selection">Selection</a></li><li class=""><a href="#while-g--s--shiftd-is-running">While G / S / Shift+D is running</a></li><li class=""><a href="#undo">Undo</a></li><li class=""><a href="#mouse">Mouse</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
   <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796128441"></script>
+<script src="../assets/site.js?v=1796129394"></script>
 </body>
 </html>

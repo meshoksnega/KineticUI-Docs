@@ -8,6 +8,7 @@
 - **[Interpolation menu](docs/animating.md#interpolation-t) (T), like Blender:** **Constant** (hold), **Linear**, **Bézier** (smooth, with handles you can drag in the graph editor) or **Easing…** for every Roblox easing style. The key right-click menu starts with the same choices.
 - **[Rotate ring](docs/motion-paths.md#rotate-ring):** picked objects get a red circle in the viewport. Drag it to rotate (**Shift** = 15° steps). With REC on it keys Rotation at the playhead; with REC off it just turns the design.
 - **[Size cubes](docs/motion-paths.md#size-cubes):** small squares on the corners and edges of picked objects. Drag to resize; the opposite side stays put, even on rotated objects. **Shift** on a corner keeps the proportions. VIEW › Rotate & Size Handles hides the ring and cubes.
+- **[New KEYMAP page](docs/shortcuts.md#changing-shortcuts):** laid out like Settings, grouped (Playback, Keyframes, Selection, View) with a description per shortcut, search, and up to two keys per action. **[Keymap presets](docs/shortcuts.md#keymap-presets):** Blender, After Effects style and Studio-safe, plus **Save as preset** for your own.
 - **Fixed:** **Ctrl+Z / Ctrl+Y** didn't undo while the KineticUI window had focus. They now always undo/redo.
 - **Fixed:** deleting a GUI object and bringing it back with Ctrl+Z erased its animation. Its tracks are now kept aside and come back with it.
 

@@ -7,13 +7,27 @@ Blender-style. In the floating (viewport) window, shortcuts work while the mouse
 Every key below can be changed in **Home › KEYMAP**:
 
 ![The KEYMAP tab](../assets/screens/keymap.png)
-*Home › KEYMAP: click any key to change it. Mouse controls are listed at the bottom.*
+*Home › KEYMAP: presets on top, then every shortcut grouped like the Settings window. Mouse controls are listed at the bottom.*
 
-1. Click the key next to an action (it says **PRESS A KEY…**).
+1. Click a key chip next to an action (it says **PRESS A KEY…**).
 2. Press the new key, with Ctrl / Shift / Alt if you like. **Esc** cancels.
-3. Changed keys show in orange with a **RESET** button; **RESET ALL** brings back the defaults.
+3. **+** adds a second key for the same action; **×** removes one.
+4. Changed actions get an orange edge and a **RESET** button; **RESET ALL** brings back the defaults.
 
-If the key you press was used by another action, it moves to the new one (Output tells you which). Your keymap is saved on your computer and kept across updates.
+If the key you press was used by another action, it moves to the new one (the line at the bottom tells you which). Type in the **search** box to find an action by name or by key (for example `ctrl` or `space`).
+
+![Selection and View shortcuts, with two keys on Redo](../assets/screens/keymap-groups.png)
+*Each group lists its shortcuts with a short description. Redo has two keys (Ctrl+Shift+Z and Ctrl+Y), each with its own ×.*
+
+### Keymap presets
+
+| Preset | For |
+| --- | --- |
+| **Blender** (default) | G / S / I / T, arrows for frames, Up / Down for keys |
+| **After Effects style** | J / K previous / next key, PgUp / PgDn frames, Home / End, B / N preview range, F9 interpolation, Ctrl+D duplicate, Shift+F3 graph |
+| **Studio-safe** | Alt combos instead of single letters, so keys never move Studio's camera (W A S D Q E) in the viewport window |
+
+Click a card to switch. **Save as preset** keeps your current keys under a name; your presets show next to the built-in ones (× deletes one). The header shows which preset is active, or **CUSTOM** after your own changes. Your keymap and presets are saved on your computer and kept across updates.
 
 ## Playback and navigation
 
