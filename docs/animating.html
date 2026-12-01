@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796126467">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796126467">
+<link rel="stylesheet" href="../assets/style.css?v=1796127347">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796127347">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.2</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.4</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -47,7 +47,8 @@
 <p>New objects get the common tracks (Position, Size, Rotation, transparency, colors…). The <strong>+</strong> on an object row opens a searchable <strong>property picker</strong> with more:</p>
 <table><thead><tr><th>Group</th><th>Properties</th></tr></thead><tbody><tr><td>Layout</td><td>Position, Size, AnchorPoint, Rotation, Visible</td></tr><tr><td>Appearance</td><td>Background color and transparency, group color and transparency (CanvasGroup)</td></tr><tr><td>Text</td><td>Text color, transparency, size, stroke, <strong>Visible Characters</strong> (typewriter), <strong>Text</strong> (swap), <strong>Number Counter</strong></td></tr><tr><td>Image</td><td>Image color, transparency, rect offset and size (sprite sheets)</td></tr><tr><td>Scrolling</td><td>CanvasPosition</td></tr><tr><td>Modifiers</td><td>UIStroke (color, thickness, transparency), UIGradient (offset, rotation, <strong>colors</strong>, <strong>transparency</strong>), UIScale, UICorner radius</td></tr><tr><td>Particles</td><td>See <a href="particles.html">UI particles</a></td></tr></tbody></table>
 <p>Picking a modifier property on an object without that modifier adds the modifier for you (undoable). Modifiers that already exist show as their own rows in the tree.</p>
-<p><strong>Right-click a property row</strong> to insert a key, mute the track, select its keys, split or merge axes, or remove the track (the original value comes back).</p>
+<p><strong>Removing:</strong> click the <strong>×</strong> at the end of a property row to remove that track; the property goes back to its original value. On a modifier row (for example UIStroke) the <strong>×</strong> removes all its tracks, or deletes the UIStroke itself too. Ctrl+Z undoes either.</p>
+<p><strong>Right-click a property row</strong> to insert a key, mute the track, select its keys, split or merge axes, or remove the track.</p>
 <h3 id="per-axis-tracks">Per-axis tracks<a class="anchor" href="#per-axis-tracks" aria-label="Link to this section">#</a></h3>
 <p>Split a compound property so each axis has its own keys and timing: right-click the row › <strong>Split into Axes</strong> (or the split button).</p>
 <table><thead><tr><th>Property</th><th>Splits into</th></tr></thead><tbody><tr><td>Position, Size</td><td>X Scale · X Offset · Y Scale · Y Offset</td></tr><tr><td>AnchorPoint, CanvasPosition, ImageRectOffset, Gradient Offset</td><td>X · Y</td></tr><tr><td>Corner Radius</td><td>Scale · Offset</td></tr></tbody></table>
@@ -84,8 +85,8 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.4 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796126467"></script>
+<script src="../assets/site.js?v=1796127347"></script>
 </body>
 </html>

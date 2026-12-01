@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796126467">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796126467">
+<link rel="stylesheet" href="../assets/style.css?v=1796127347">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796127347">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.2</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.4</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -47,6 +47,8 @@
 <ul><li>Pass the GUI's copy <strong>inside PlayerGui</strong>, not the one in StarterGui: <code>Players.LocalPlayer.PlayerGui:WaitForChild(&quot;ScreenGui&quot;)</code></li><li>Run it from a <strong>LocalScript</strong>.</li><li>Output warns <code>&#x27;&lt;name&gt;&#x27; not found under …</code> when an object was renamed or moved after exporting. Export again.</li><li>Siblings with the same name are ambiguous. Give them unique names.</li></ul>
 <h3 id="delete--backspace-deletes-my-frame-instead-of-keys">Delete / Backspace deletes my Frame instead of keys<a class="anchor" href="#delete--backspace-deletes-my-frame-instead-of-keys" aria-label="Link to this section">#</a></h3>
 <p>In the floating (viewport) window Studio also receives your keys, so Delete belongs to Studio there. Use <strong>X</strong> to delete keys, or switch to <strong>Studio dock</strong> mode in Settings.</p>
+<h3 id="a-gui-object-jumped-far-away--disappeared">A GUI object jumped far away / disappeared<a class="anchor" href="#a-gui-object-jumped-far-away--disappeared" aria-label="Link to this section">#</a></h3>
+<p>If it sat <strong>underneath the floating window</strong>, Studio's own GUI dragger may have moved it while you dragged something in KineticUI (before 2.0.3). Press <strong>Ctrl+Z</strong> to undo Studio's move, or fix its Position in the Properties panel. Since 2.0.3 KineticUI puts such accidental moves back automatically. Moving the KineticUI window so it doesn't cover your GUI also avoids it.</p>
 <h3 id="right-click-opens-studios-menu-cut-copy-group-as-model">Right-click opens Studio's menu (Cut, Copy, Group as Model…)<a class="anchor" href="#right-click-opens-studios-menu-cut-copy-group-as-model" aria-label="Link to this section">#</a></h3>
 <p>In the floating (viewport) window Studio receives the right-click too and shows its Explorer menu; plugins can't stop that. Use <strong>Alt + Click</strong> instead: it opens KineticUI's menu (keys, rows, ruler, markers, graph) without Studio's. Or switch to <strong>Studio dock</strong> mode in Settings, where right-click works normally.</p>
 <h3 id="s-a-or-d-moves-the-camera">S, A or D moves the camera<a class="anchor" href="#s-a-or-d-moves-the-camera" aria-label="Link to this section">#</a></h3>
@@ -70,13 +72,13 @@
 </article>
 <nav class="pager"><a class="prev" href="../docs/settings.html"><small>Previous</small>← Settings, saves & backups</a><span></span></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class="sub"><a href="#select-gui-objects-in-explorer-but-nothing-happens-when-i-press-new-animation">"Select GUI objects in Explorer", but nothing happens when I press NEW ANIMATION</a></li><li class="sub"><a href="#keys-dont-appear-when-i-move-my-gui">Keys don't appear when I move my GUI</a></li><li class="sub"><a href="#my-gui-looks-different-after-previewing">My GUI looks different after previewing</a></li><li class="sub"><a href="#the-exported-animation-doesnt-play-in-game">The exported animation doesn't play in game</a></li><li class="sub"><a href="#delete--backspace-deletes-my-frame-instead-of-keys">Delete / Backspace deletes my Frame instead of keys</a></li><li class="sub"><a href="#right-click-opens-studios-menu-cut-copy-group-as-model">Right-click opens Studio's menu (Cut, Copy, Group as Model…)</a></li><li class="sub"><a href="#s-a-or-d-moves-the-camera">S, A or D moves the camera</a></li><li class="sub"><a href="#ui-particles-cant-create-particleemitter2d">UI particles: "can't create ParticleEmitter2D"</a></li><li class="sub"><a href="#motion-path-isnt-showing">Motion path isn't showing</a></li><li class="sub"><a href="#the-motion-path-is-offset-from-my-gui">The motion path is offset from my GUI</a></li><li class="sub"><a href="#the-kineticui-button-doesnt-appear">The KineticUI button doesn't appear</a></li><li class="sub"><a href="#two-kineticui-buttons-in-the-toolbar">Two KineticUI buttons in the toolbar</a></li><li class="sub"><a href="#couldnt-check-for-updates">"Couldn't check for updates"</a></li><li class="sub"><a href="#i-lost-my-work">I lost my work!</a></li><li class="sub"><a href="#still-stuck">Still stuck?</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class="sub"><a href="#select-gui-objects-in-explorer-but-nothing-happens-when-i-press-new-animation">"Select GUI objects in Explorer", but nothing happens when I press NEW ANIMATION</a></li><li class="sub"><a href="#keys-dont-appear-when-i-move-my-gui">Keys don't appear when I move my GUI</a></li><li class="sub"><a href="#my-gui-looks-different-after-previewing">My GUI looks different after previewing</a></li><li class="sub"><a href="#the-exported-animation-doesnt-play-in-game">The exported animation doesn't play in game</a></li><li class="sub"><a href="#delete--backspace-deletes-my-frame-instead-of-keys">Delete / Backspace deletes my Frame instead of keys</a></li><li class="sub"><a href="#a-gui-object-jumped-far-away--disappeared">A GUI object jumped far away / disappeared</a></li><li class="sub"><a href="#right-click-opens-studios-menu-cut-copy-group-as-model">Right-click opens Studio's menu (Cut, Copy, Group as Model…)</a></li><li class="sub"><a href="#s-a-or-d-moves-the-camera">S, A or D moves the camera</a></li><li class="sub"><a href="#ui-particles-cant-create-particleemitter2d">UI particles: "can't create ParticleEmitter2D"</a></li><li class="sub"><a href="#motion-path-isnt-showing">Motion path isn't showing</a></li><li class="sub"><a href="#the-motion-path-is-offset-from-my-gui">The motion path is offset from my GUI</a></li><li class="sub"><a href="#the-kineticui-button-doesnt-appear">The KineticUI button doesn't appear</a></li><li class="sub"><a href="#two-kineticui-buttons-in-the-toolbar">Two KineticUI buttons in the toolbar</a></li><li class="sub"><a href="#couldnt-check-for-updates">"Couldn't check for updates"</a></li><li class="sub"><a href="#i-lost-my-work">I lost my work!</a></li><li class="sub"><a href="#still-stuck">Still stuck?</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.4 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796126467"></script>
+<script src="../assets/site.js?v=1796127347"></script>
 </body>
 </html>

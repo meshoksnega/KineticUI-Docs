@@ -31,7 +31,7 @@ DOCS = ROOT / "docs"
 
 SITE = {
     "name": "KineticUI",
-    "version": "2.0.2",
+    "version": "2.0.4",
     "store": "https://create.roblox.com/store/asset/124356921410313",
     "discord": "https://discord.gg/haRrghsgxS",
     "description": "KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.",
@@ -495,13 +495,21 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 })""",
   </div>
   <div class="split flip">
     <div>
+      <h2>Presets in one click</h2>
+      <p>Fade, Pop, Slide, Drop, Shake, Bounce, Pulse, Spin and more, built from each object's current values so they work anywhere. Save your own from any keys.</p>
+      <p><a href="docs/presets.html">Presets &amp; button states →</a></p>
+    </div>
+    <div><img src="assets/screens/presets.png" alt="The KineticUI presets window" loading="lazy"></div>
+  </div>
+  <div class="split">
+    <div>
       <h2>Easing made visual</h2>
       <p>Every Roblox easing style and direction with a live curve, so you see the motion before you apply it. Or switch keys to hold for snappy, frame-by-frame changes.</p>
       <p><a href="docs/animating.html#easing">Easing guide →</a></p>
     </div>
     <div><img src="assets/screens/easing.png" alt="The KineticUI easing editor" loading="lazy"></div>
   </div>
-  <div class="split">
+  <div class="split flip">
     <div>
       <h2>See the motion</h2>
       <p>Motion paths show where things travel and let you drag points right in the viewport. Onion skinning shows ghosts before and after the playhead, and children animate inside their parent.</p>
@@ -509,7 +517,7 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 })""",
     </div>
     <div><img src="assets/screens/motion-path.webp" alt="A KineticUI motion path in the viewport" loading="lazy"></div>
   </div>
-  <div class="split flip">
+  <div class="split">
     <div>
       <h2>Make it yours</h2>
       <p>Seven built-in themes, your own themes made from simple color attributes, and theme packs you can share or sell as DLC. Pick a font that suits you.</p>
@@ -517,7 +525,7 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 })""",
     </div>
     <div><img src="assets/screens/themes.png" alt="The KineticUI theme gallery" loading="lazy"></div>
   </div>
-  <div class="split">
+  <div class="split flip">
     <div>
       <h2>Home for every animation</h2>
       <p>All your animations saved in the place, with search, details and one-click new animations. Automatic backups mean you never lose work.</p>

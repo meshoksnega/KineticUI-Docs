@@ -6,6 +6,9 @@ Blender-style. In the floating (viewport) window, shortcuts work while the mouse
 
 Every key below can be changed in **Home › KEYMAP**:
 
+![The KEYMAP tab](../assets/screens/keymap.png)
+*Home › KEYMAP: click any key to change it. Mouse controls are listed at the bottom.*
+
 1. Click the key next to an action (it says **PRESS A KEY…**).
 2. Press the new key, with Ctrl / Shift / Alt if you like. **Esc** cancels.
 3. Changed keys show in orange with a **RESET** button; **RESET ALL** brings back the defaults.

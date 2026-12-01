@@ -32,8 +32,8 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
   - **×** removes it from the animation (its look is restored)
 - **Objects inside objects** show nested, like in the Explorer (see the second FRAME in [this screenshot](motion-paths.md#onion-skinning)). Children that aren't animated yet appear **dim** with an **ADD** button; right-click one for **Add With Everything Inside**, or right-click the parent › **Add All Children**.
 - **Click a name** to pick the object; **Ctrl/Shift-click** picks several. Edits then apply to all picked objects. See [multi-object editing](animating.md#editing-several-objects-at-once).
-- **Property rows:** live value (click it to type a new one), **◇/◆** keys this property at the playhead (◆ = keyed here), **✓** mutes the track.
-- **Modifier rows** (UC, US, UG, SC, PE): UICorner, UIStroke, UIGradient, UIScale and ParticleEmitter2D children, with their tracks below them.
+- **Property rows:** live value (click it to type a new one), **◇/◆** keys this property at the playhead (◆ = keyed here), **✓** mutes the track, **×** removes the track (its keys go and the property returns to its original value).
+- **Modifier rows** (UC, US, UG, SC, PE): UICorner, UIStroke, UIGradient, UIScale and ParticleEmitter2D children, with their tracks below them. Their **×** removes just the tracks, or deletes the modifier (e.g. the UIStroke) too.
 - **Right-click** object and property rows for more options.
 - Drag the line between the tree and the timeline to resize the tree. The width is remembered.
 

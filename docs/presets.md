@@ -4,6 +4,9 @@
 
 One-click animations for any object. Open them with **PRESETS** in the toolbar, **P**, **VIEW › Presets…**, or right-click an object row › **Presets…**.
 
+![The Presets window](../assets/screens/presets.png)
+*The Presets window: built-in Entrance, Exit and Attention presets, and your own below them.*
+
 A preset is added **at the playhead** to every [picked object](animating.md#editing-several-objects-at-once), or to the object you right-clicked. It's built from each object's **current** values, so it works wherever the object sits: *Slide In Left* slides from 200 px to the left back to where the object is now.
 
 | Group | Presets |

@@ -40,7 +40,9 @@ New objects get the common tracks (Position, Size, Rotation, transparency, color
 
 Picking a modifier property on an object without that modifier adds the modifier for you (undoable). Modifiers that already exist show as their own rows in the tree.
 
-**Right-click a property row** to insert a key, mute the track, select its keys, split or merge axes, or remove the track (the original value comes back).
+**Removing:** click the **×** at the end of a property row to remove that track; the property goes back to its original value. On a modifier row (for example UIStroke) the **×** removes all its tracks, or deletes the UIStroke itself too. Ctrl+Z undoes either.
+
+**Right-click a property row** to insert a key, mute the track, select its keys, split or merge axes, or remove the track.
 
 ### Per-axis tracks
 

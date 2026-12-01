@@ -30,6 +30,13 @@ Every change, including a whole drag, is one undo step.
 ## Animating particles
 
 - The property picker's **PARTICLES** group can animate Enabled, Rate, Brightness, Blend, Time Scale, Drag, Emission Angle, Spread Angle, Acceleration, Emission Offset and Emission Spread.
+
+  ![Particles Enabled keyed ON at the start](../assets/screens/particles-on.webp)
+  *Frame 0: **Particles Enabled** is ON, so the emitter on the button sparkles.*
+
+  ![Particles Enabled keyed OFF later](../assets/screens/particles-off.webp)
+  *Frame 38: the next key turns it OFF while the button fades out. Live particles finish their life and no new ones spawn.*
+
 - **Emit Burst track:** add it from the picker or with **+ BURST TRACK** in the panel. Each key fires `Emit(n)` when playback passes it, in the editor and in your game. Click the value to set how many particles. **I** (key all) never adds bursts.
 - **Stop** clears live particles.
 

@@ -45,6 +45,9 @@ Frames are read left to right, top to bottom.
 
 Animate a **UIGradient**'s colors and transparency, e.g. a shimmer or a color shift:
 
+![A button with an animated UIGradient, nested inside a Frame](../assets/screens/gradient.webp)
+*A TextButton (nested in a Frame) with a UIGradient row and its Gradient Colors track. Modifiers like UIGradient and UIScale get their own rows under the object.*
+
 - **Gradient Colors** and **Gradient Transparency** are in the picker's MODIFIERS group (a UIGradient is added if missing).
 - Key them by editing the UIGradient in the Properties panel with **REC** on.
 - Between keys the whole gradient blends smoothly, even when the two keys have a different number of stops.

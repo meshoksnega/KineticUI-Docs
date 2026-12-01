@@ -19,6 +19,9 @@ It shouldn't. **Stop (■)**, going **Home** or closing the window restores ever
 ### Delete / Backspace deletes my Frame instead of keys
 In the floating (viewport) window Studio also receives your keys, so Delete belongs to Studio there. Use **X** to delete keys, or switch to **Studio dock** mode in Settings.
 
+### A GUI object jumped far away / disappeared
+If it sat **underneath the floating window**, Studio's own GUI dragger may have moved it while you dragged something in KineticUI (before 2.0.3). Press **Ctrl+Z** to undo Studio's move, or fix its Position in the Properties panel. Since 2.0.3 KineticUI puts such accidental moves back automatically. Moving the KineticUI window so it doesn't cover your GUI also avoids it.
+
 ### Right-click opens Studio's menu (Cut, Copy, Group as Model…)
 In the floating (viewport) window Studio receives the right-click too and shows its Explorer menu; plugins can't stop that. Use **Alt + Click** instead: it opens KineticUI's menu (keys, rows, ruler, markers, graph) without Studio's. Or switch to **Studio dock** mode in Settings, where right-click works normally.
 

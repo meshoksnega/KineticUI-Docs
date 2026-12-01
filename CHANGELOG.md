@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.4
+
+- **Remove properties easily:** every property row has a **×**. It removes the track and its keys, and the property goes back to its original value.
+- **Remove modifiers:** the **×** on a UIStroke / UIGradient / UIScale / UICorner / particle row removes its tracks, or deletes the modifier itself too.
+
+## 2.0.3
+
+- **Fixed:** a GUI object sitting underneath the floating window could jump off-screen. Studio's own GUI dragger also received presses on KineticUI's window (for example while dragging keys). KineticUI now puts back anything Studio moves by accident during a press on its window, and auto-key pauses meanwhile so it's never keyed.
+
 ## 2.0.2
 
 - **Alt + Click opens KineticUI's menus** (same as right-click). In the floating window, Studio also opens its own Explorer menu on right-click, so Alt + Click avoids that. Works on keys, rows, ruler, markers, the graph and the particle editors. A one-time tip explains it.

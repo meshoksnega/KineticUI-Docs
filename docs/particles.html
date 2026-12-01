@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796126467">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796126467">
+<link rel="stylesheet" href="../assets/style.css?v=1796127347">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796127347">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.2</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.4</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -46,7 +46,9 @@
 <ul><li><strong>Drag a field's label</strong> left/right to change its value (Shift = fine steps), or type in the box.</li><li><strong>Curves</strong> (Size, Transparency, Squash): press near a point to drag it, or anywhere else to add a point and drag it. Right-click near a point to delete it (up to 20 points).</li><li><strong>Color gradient:</strong> press near a stop to drag it, or on empty space to add one. Right-click near a stop to delete it. Set the selected stop's color with a hex code or a swatch.</li><li><strong>Texture:</strong> quick picks (Sparkle, Fire, Sparks, Smoke, Glow, Ring, Square) or any asset id.</li><li><strong>EMIT</strong> (with a count) and <strong>CLEAR</strong> test the emitter.</li><li><strong>Presets:</strong> SPARKLE · CONFETTI · SMOKE · BURST · SNOW · FIRE.</li></ul>
 <p>Every change, including a whole drag, is one undo step.</p>
 <h2 id="animating-particles">Animating particles<a class="anchor" href="#animating-particles" aria-label="Link to this section">#</a></h2>
-<ul><li>The property picker's <strong>PARTICLES</strong> group can animate Enabled, Rate, Brightness, Blend, Time Scale, Drag, Emission Angle, Spread Angle, Acceleration, Emission Offset and Emission Spread.</li><li><strong>Emit Burst track:</strong> add it from the picker or with <strong>+ BURST TRACK</strong> in the panel. Each key fires <code>Emit(n)</code> when playback passes it, in the editor and in your game. Click the value to set how many particles. <strong>I</strong> (key all) never adds bursts.</li><li><strong>Stop</strong> clears live particles.</li></ul>
+<ul><li>The property picker's <strong>PARTICLES</strong> group can animate Enabled, Rate, Brightness, Blend, Time Scale, Drag, Emission Angle, Spread Angle, Acceleration, Emission Offset and Emission Spread.
+<figure class="shot-figure"><img src="../assets/screens/particles-on.webp" alt="Particles Enabled keyed ON at the start" loading="lazy"><figcaption>Frame 0: <strong>Particles Enabled</strong> is ON, so the emitter on the button sparkles.</figcaption></figure>
+<figure class="shot-figure"><img src="../assets/screens/particles-off.webp" alt="Particles Enabled keyed OFF later" loading="lazy"><figcaption>Frame 38: the next key turns it OFF while the button fades out. Live particles finish their life and no new ones spawn.</figcaption></figure></li><li><strong>Emit Burst track:</strong> add it from the picker or with <strong>+ BURST TRACK</strong> in the panel. Each key fires <code>Emit(n)</code> when playback passes it, in the editor and in your game. Click the value to set how many particles. <strong>I</strong> (key all) never adds bursts.</li><li><strong>Stop</strong> clears live particles.</li></ul>
 <p>Tip: the <strong>BURST</strong> preset sets Rate to 0, so the emitter only fires from burst keys.</p>
 </article>
 <nav class="pager"><a class="prev" href="../docs/effects.html"><small>Previous</small>← Text, sprites & gradients</a><a class="next" href="../docs/exporting.html"><small>Next</small>Exporting & runtime API →</a></nav>
@@ -56,8 +58,8 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.4 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796126467"></script>
+<script src="../assets/site.js?v=1796127347"></script>
 </body>
 </html>
