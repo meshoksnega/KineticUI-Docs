@@ -16,7 +16,7 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
 ## Timeline window
 
 ```
-┌ logo  HOME  TIMELINE  GRAPH │ FILE  EDIT  KEY  TRACK  VIEW  SETTINGS        ⚙ ─ ✕ ┐
+┌ logo  HOME  TIMELINE  GRAPH │ FILE  EDIT  KEY  TRACK  VIEW  SETTINGS  HELP  ⚙ ─ ✕ ┐
 │ TREE (objects + properties)      │ RULER (frames, markers, preview range)      │
 │  + [name]                        │                                              │
 │  ▾ F FRAME        〜 + ✓ ×       │  ◆────────◆        summary row               │
@@ -66,6 +66,10 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
 | REC | Auto-key on/off |
 
 The hint bar at the bottom right describes whatever you hover.
+
+### HELP menu
+
+**HELP** links straight to each page of this documentation and to the Discord. Plugins can't open a browser, so the link appears in a box: it's already selected, so press **Ctrl+C** and paste it into your browser.
 
 ### Graph tab
 
