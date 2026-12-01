@@ -16,6 +16,10 @@
 The easing on a key controls the motion **arriving** at that key.
 
 - **T** (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
+
+  ![The keyframe easing editor](../assets/screens/easing.png)
+  *Pick a style on the left and In / Out / InOut on top; the curve shows the motion arriving at the key.*
+
 - **Ctrl+E** sets just the direction (In / Out / InOut).
 - **H** makes the selected keys **hold** (constant): the value jumps at the key instead of gliding. See [hold keys](effects.md#hold-constant-keys).
 - For custom curves, use the [graph editor](graph-editor.md).

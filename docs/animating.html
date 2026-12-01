@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796125283">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796125283">
+<link rel="stylesheet" href="../assets/style.css?v=1796126092">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796126092">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.2</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -41,7 +41,8 @@
 <ul><li><strong>Auto-key (REC on):</strong> change a tracked object in the viewport or the Properties panel and a key is added at the playhead. Only the property that changed is keyed. With per-axis tracks, only the axis that changed.</li><li><strong>I</strong> keys every property of the objects selected in the Explorer (or of all objects if none are selected) at the playhead.</li><li><strong>◇</strong> on a property row keys just that property. <strong>Alt+I</strong> deletes the keys at the playhead.</li><li><strong>Type a value:</strong> click a property's value in the tree, type, press Enter. With REC on (or if the property is already animated) it's keyed at the playhead; otherwise it changes the object's base look.</li><li><strong>Select:</strong> click a key; Shift/Ctrl-click to add; drag on empty space to box-select; <strong>A</strong> selects all, <strong>Alt+A</strong> none, <strong>Ctrl+I</strong> inverts.</li><li><strong>Move:</strong> drag keys, or press <strong>G</strong> and move the mouse (click / Enter confirms, right-click / Esc cancels, hold Ctrl to toggle snapping).</li><li><strong>Duplicate:</strong> <strong>Shift+D</strong>. <strong>Copy/paste at the playhead:</strong> <strong>Ctrl+C / Ctrl+V</strong>. <strong>Delete:</strong> <strong>X</strong>.</li><li><strong>Snap:</strong> keys snap to frames while snapping is on (SETTINGS menu). <strong>Shift+S</strong> snaps the selected keys.</li></ul>
 <h2 id="easing">Easing<a class="anchor" href="#easing" aria-label="Link to this section">#</a></h2>
 <p>The easing on a key controls the motion <strong>arriving</strong> at that key.</p>
-<ul><li><strong>T</strong> (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.</li><li><strong>Ctrl+E</strong> sets just the direction (In / Out / InOut).</li><li><strong>H</strong> makes the selected keys <strong>hold</strong> (constant): the value jumps at the key instead of gliding. See <a href="effects.html#hold-constant-keys">hold keys</a>.</li><li>For custom curves, use the <a href="graph-editor.html">graph editor</a>.</li></ul>
+<ul><li><strong>T</strong> (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
+<figure class="shot-figure"><img src="../assets/screens/easing.png" alt="The keyframe easing editor" loading="lazy"><figcaption>Pick a style on the left and In / Out / InOut on top; the curve shows the motion arriving at the key.</figcaption></figure></li><li><strong>Ctrl+E</strong> sets just the direction (In / Out / InOut).</li><li><strong>H</strong> makes the selected keys <strong>hold</strong> (constant): the value jumps at the key instead of gliding. See <a href="effects.html#hold-constant-keys">hold keys</a>.</li><li>For custom curves, use the <a href="graph-editor.html">graph editor</a>.</li></ul>
 <h2 id="properties">Properties<a class="anchor" href="#properties" aria-label="Link to this section">#</a></h2>
 <p>New objects get the common tracks (Position, Size, Rotation, transparency, colors…). The <strong>+</strong> on an object row opens a searchable <strong>property picker</strong> with more:</p>
 <table><thead><tr><th>Group</th><th>Properties</th></tr></thead><tbody><tr><td>Layout</td><td>Position, Size, AnchorPoint, Rotation, Visible</td></tr><tr><td>Appearance</td><td>Background color and transparency, group color and transparency (CanvasGroup)</td></tr><tr><td>Text</td><td>Text color, transparency, size, stroke, <strong>Visible Characters</strong> (typewriter), <strong>Text</strong> (swap), <strong>Number Counter</strong></td></tr><tr><td>Image</td><td>Image color, transparency, rect offset and size (sprite sheets)</td></tr><tr><td>Scrolling</td><td>CanvasPosition</td></tr><tr><td>Modifiers</td><td>UIStroke (color, thickness, transparency), UIGradient (offset, rotation, <strong>colors</strong>, <strong>transparency</strong>), UIScale, UICorner radius</td></tr><tr><td>Particles</td><td>See <a href="particles.html">UI particles</a></td></tr></tbody></table>
@@ -83,8 +84,8 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796125283"></script>
+<script src="../assets/site.js?v=1796126092"></script>
 </body>
 </html>

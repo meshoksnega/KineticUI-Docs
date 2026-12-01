@@ -30,6 +30,7 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
   - **+** opens the property picker
   - **✓** mutes or unmutes the object (muted objects don't play or export)
   - **×** removes it from the animation (its look is restored)
+- **Objects inside objects** show nested, like in the Explorer (see the second FRAME in [this screenshot](motion-paths.md#onion-skinning)). Children that aren't animated yet appear **dim** with an **ADD** button; right-click one for **Add With Everything Inside**, or right-click the parent › **Add All Children**.
 - **Click a name** to pick the object; **Ctrl/Shift-click** picks several. Edits then apply to all picked objects. See [multi-object editing](animating.md#editing-several-objects-at-once).
 - **Property rows:** live value (click it to type a new one), **◇/◆** keys this property at the playhead (◆ = keyed here), **✓** mutes the track.
 - **Modifier rows** (UC, US, UG, SC, PE): UICorner, UIStroke, UIGradient, UIScale and ParticleEmitter2D children, with their tracks below them.
@@ -76,6 +77,7 @@ The hint bar at the bottom right describes whatever you hover.
 - **Viewport overlay** (default): a floating window drawn over the 3D view, with no Studio title bar. Drag the top bar to move it and the bottom-right corner to resize it. Position and size are remembered.
   - Shortcuts work while the mouse is over the window.
   - Studio still sees your key presses, so Delete/Backspace and Ctrl+V are not bound in this mode. Use **X** to delete keys and **EDIT › Paste**.
+  - Studio also sees right-clicks and opens its own menu. Use **Alt + Click** instead of right-click for KineticUI's menus.
 - **Studio dock:** a normal Studio panel you can dock anywhere.
 
 Switch under **SETTINGS › Window** in the menu bar, or in the Settings window.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2
+
+- **Alt + Click opens KineticUI's menus** (same as right-click). In the floating window, Studio also opens its own Explorer menu on right-click, so Alt + Click avoids that. Works on keys, rows, ruler, markers, the graph and the particle editors. A one-time tip explains it.
+
+## 2.0.1
+
+- **Nested objects in the tree:** GUI objects inside an animated object now show under it, like in the Explorer. Ones that aren't animated yet appear dim with **ADD**; right-click for **Add With Everything Inside**. Object rows also have **Add All Children**.
+- **Onion skinning** follows instantly while you scrub or move objects (ghosts are kept and updated instead of re-copied), and includes animated children.
+
 ## 2.0.0
 
 The big one.

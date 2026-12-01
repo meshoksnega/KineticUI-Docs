@@ -31,7 +31,7 @@ DOCS = ROOT / "docs"
 
 SITE = {
     "name": "KineticUI",
-    "version": "2.0.0",
+    "version": "2.0.2",
     "store": "https://create.roblox.com/store/asset/124356921410313",
     "discord": "https://discord.gg/haRrghsgxS",
     "description": "KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.",
@@ -471,7 +471,7 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 })""",
   </div>
   <p class="meta">v{SITE['version']} · Roblox Studio plugin · <a href="{SITE['discord']}">Join the Discord</a></p>
 </section>
-<div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screens/motion-path.webp" alt="KineticUI: a motion path drawn over a Frame in the Roblox Studio viewport, next to the timeline"></div></div>
+<div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screens/onion-nested.webp" alt="KineticUI: onion skinning and a motion path over a Frame in the Roblox Studio viewport, next to the timeline with a nested Frame"></div></div>
 
 <section class="section">
   <h2>Everything you need to animate UI</h2>
@@ -492,6 +492,22 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 })""",
       <p><a href="docs/graph-editor.html">Graph editor guide →</a></p>
     </div>
     <div><img src="assets/screens/graph-editor.png" alt="The KineticUI graph editor" loading="lazy"></div>
+  </div>
+  <div class="split flip">
+    <div>
+      <h2>Easing made visual</h2>
+      <p>Every Roblox easing style and direction with a live curve, so you see the motion before you apply it. Or switch keys to hold for snappy, frame-by-frame changes.</p>
+      <p><a href="docs/animating.html#easing">Easing guide →</a></p>
+    </div>
+    <div><img src="assets/screens/easing.png" alt="The KineticUI easing editor" loading="lazy"></div>
+  </div>
+  <div class="split">
+    <div>
+      <h2>See the motion</h2>
+      <p>Motion paths show where things travel and let you drag points right in the viewport. Onion skinning shows ghosts before and after the playhead, and children animate inside their parent.</p>
+      <p><a href="docs/motion-paths.html">Motion paths &amp; onion skin →</a></p>
+    </div>
+    <div><img src="assets/screens/motion-path.webp" alt="A KineticUI motion path in the viewport" loading="lazy"></div>
   </div>
   <div class="split flip">
     <div>

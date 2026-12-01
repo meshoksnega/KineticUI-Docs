@@ -65,6 +65,8 @@ If the key you press was used by another action, it moves to the new one (Output
 
 ## Mouse
 
+> **Alt + Click = right-click.** In the floating (viewport) window, Studio also opens its own Explorer menu when you right-click (plugins can't block it). **Alt + Click** opens KineticUI's menu without it, everywhere a right-click works. In the particle curve/gradient editors it deletes a point, like right-click.
+
 | Where | Action |
 | --- | --- |
 | Key | Click selects; Shift/Ctrl-click toggles; drag moves; right-click opens options |

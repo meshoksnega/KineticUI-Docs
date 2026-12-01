@@ -39,8 +39,11 @@ Paths need an unsplit **Position** track (not split into axes) inside a ScreenGu
 
 Faint **ghosts** of every animated object a few frames **before** (blue) and **after** (orange) the playhead, so you can see the motion and spacing without scrubbing, like in traditional animation.
 
+![Onion skinning ghosts and a motion path in the viewport, with a nested Frame in the timeline](../assets/screens/onion-nested.webp)
+*Onion ghosts before (blue) and after (orange) the playhead, along the motion path. The inner Frame is nested under its parent in the tree and moves inside the ghosts too.*
+
 - Turn it on with **ONION** in the toolbar, **O**, or **VIEW › Onion Skinning**.
-- Ghosts are shown 3 and 6 frames away and update as you scrub or edit.
+- Ghosts are shown 3 and 6 frames away and follow instantly as you scrub or move things. Animated children move inside their parent's ghost.
 - They're copies drawn over the viewport (never added to your place), without scripts or particles, and they hide while playing.
 
 [← Documentation index](README.md)

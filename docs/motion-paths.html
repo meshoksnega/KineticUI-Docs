@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796125283">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796125283">
+<link rel="stylesheet" href="../assets/style.css?v=1796126092">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796126092">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.2</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -51,7 +51,8 @@
 <p>Paths need an unsplit <strong>Position</strong> track (not split into axes) inside a ScreenGui.</p>
 <h2 id="onion-skinning">Onion skinning<a class="anchor" href="#onion-skinning" aria-label="Link to this section">#</a></h2>
 <p>Faint <strong>ghosts</strong> of every animated object a few frames <strong>before</strong> (blue) and <strong>after</strong> (orange) the playhead, so you can see the motion and spacing without scrubbing, like in traditional animation.</p>
-<ul><li>Turn it on with <strong>ONION</strong> in the toolbar, <strong>O</strong>, or <strong>VIEW › Onion Skinning</strong>.</li><li>Ghosts are shown 3 and 6 frames away and update as you scrub or edit.</li><li>They're copies drawn over the viewport (never added to your place), without scripts or particles, and they hide while playing.</li></ul>
+<figure class="shot-figure"><img src="../assets/screens/onion-nested.webp" alt="Onion skinning ghosts and a motion path in the viewport, with a nested Frame in the timeline" loading="lazy"><figcaption>Onion ghosts before (blue) and after (orange) the playhead, along the motion path. The inner Frame is nested under its parent in the tree and moves inside the ghosts too.</figcaption></figure>
+<ul><li>Turn it on with <strong>ONION</strong> in the toolbar, <strong>O</strong>, or <strong>VIEW › Onion Skinning</strong>.</li><li>Ghosts are shown 3 and 6 frames away and follow instantly as you scrub or move things. Animated children move inside their parent's ghost.</li><li>They're copies drawn over the viewport (never added to your place), without scripts or particles, and they hide while playing.</li></ul>
 </article>
 <nav class="pager"><a class="prev" href="../docs/graph-editor.html"><small>Previous</small>← Graph editor</a><a class="next" href="../docs/presets.html"><small>Next</small>Presets & button states →</a></nav>
 </main>
@@ -60,8 +61,8 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796125283"></script>
+<script src="../assets/site.js?v=1796126092"></script>
 </body>
 </html>
