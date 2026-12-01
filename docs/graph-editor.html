@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796127347">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796127347">
+<link rel="stylesheet" href="../assets/style.css?v=1796128441">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796128441">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.4</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.1.0</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -46,9 +46,11 @@
 <h2 id="editing-keys">Editing keys<a class="anchor" href="#editing-keys" aria-label="Link to this section">#</a></h2>
 <ul><li><strong>Drag a key</strong> to change its frame (snapped) and value. Hold <strong>Shift</strong> to change only the value.</li><li><strong>Double-click a key</strong> for the preset easing editor.</li></ul>
 <h2 id="bezier-curves">Bezier curves<a class="anchor" href="#bezier-curves" aria-label="Link to this section">#</a></h2>
-<p>Segments next to a selected key show <strong>two handles</strong>. Drag one to give that segment a <strong>custom cubic-bezier curve</strong>. It starts from the current easing's shape, so nothing jumps. <strong>Orange</strong> handles mean a custom curve, <strong>grey</strong> a preset.</p>
-<p>Right-click a key for:</p>
-<ul><li><strong>Bezier presets:</strong> Smooth, Ease Out, Ease In, Snappy, Overshoot, Linear</li><li><strong>Convert to Bezier (keep shape)</strong></li><li><strong>Back to Preset Easing</strong></li></ul>
+<p>Every key has bezier <strong>handles</strong>, like in Blender. They show around selected keys, or on <strong>every</strong> key with the <strong>HANDLES</strong> button. <strong>Orange</strong> handles mean a custom curve, <strong>grey</strong> a preset easing (dragging one turns it into a custom curve, starting from the same shape, so nothing jumps).</p>
+<ul><li><strong>Drag a handle</strong> to shape the curve. The handle on the key's <strong>other side turns with it</strong>, so the curve passes smoothly through the key with no corner.</li><li>Hold <strong>Alt</strong> while dragging to move just that side (a sharp corner, e.g. a bounce hitting the floor).</li><li>Handles can overshoot for anticipation and overshoot effects.</li></ul>
+<p>Right-click (or Alt + Click) a key for:</p>
+<ul><li><strong>Handles: Auto Smooth</strong>: handles set automatically for a smooth curve through the selected keys. Peaks and valleys get level handles, so the motion never overshoots (Blender's <em>Auto Clamped</em>).</li><li><strong>Handles: Flat</strong>: level handles, so the motion eases into and out of the key.</li><li><strong>Show Handles on All Keys</strong></li><li><strong>Bezier presets:</strong> Smooth, Ease Out, Ease In, Snappy, Overshoot, Linear</li><li><strong>Convert to Bezier (keep shape)</strong></li><li><strong>Back to Preset Easing</strong></li></ul>
+<p>Each key's handles shape the motion of the whole property (for Position, X and Y share the timing), so with split axes (<a href="animating.html#per-axis-tracks">per-axis tracks</a>) you can shape X and Y separately.</p>
 <p>Custom curves work everywhere: playback, undo, saves, backups and exports.</p>
 <h2 id="navigation">Navigation<a class="anchor" href="#navigation" aria-label="Link to this section">#</a></h2>
 <p>Time and values zoom separately, like Blender:</p>
@@ -62,8 +64,8 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.4 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796127347"></script>
+<script src="../assets/site.js?v=1796128441"></script>
 </body>
 </html>

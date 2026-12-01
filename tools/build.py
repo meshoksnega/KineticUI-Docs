@@ -31,7 +31,7 @@ DOCS = ROOT / "docs"
 
 SITE = {
     "name": "KineticUI",
-    "version": "2.0.4",
+    "version": "2.1.0",
     "store": "https://create.roblox.com/store/asset/124356921410313",
     "discord": "https://discord.gg/haRrghsgxS",
     "description": "KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.",

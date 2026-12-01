@@ -41,7 +41,7 @@ If the key you press was used by another action, it moves to the new one (Output
 | Shift + D | Duplicate selected keys, then grab |
 | X | Delete selected keys (Delete/Backspace also work in dock mode) |
 | Shift + S | Snap selected keys to frames |
-| T | Easing editor (also: double-click a key) |
+| T | Interpolation menu: Constant / Linear / Bézier / Easing… (double-click a key = easing editor) |
 | Ctrl + E | Easing direction (In / Out / InOut) |
 | H | Hold (constant) on/off for the selected keys |
 | Ctrl + R | Reverse selected keys |
@@ -64,7 +64,7 @@ If the key you press was used by another action, it moves to the new one (Output
 
 ## Undo
 
-**Ctrl + Z** is Studio's undo (it undoes timeline edits too). **Ctrl + Shift + Z** redoes.
+**Ctrl + Z** is Studio's undo (it undoes timeline edits too). **Ctrl + Shift + Z** or **Ctrl + Y** redoes. Both also work while the KineticUI window has focus.
 
 ## Mouse
 
@@ -78,5 +78,7 @@ If the key you press was used by another action, it moves to the new one (Output
 | Timeline | Wheel zooms; Ctrl + Wheel scrolls sideways; Shift + Wheel scrolls up/down; middle-drag pans |
 | Graph editor | See [Graph editor › Navigation](graph-editor.md#navigation) |
 | Object name | Click picks it; Ctrl/Shift-click picks several |
+| Red ring (viewport) | Drag to rotate the picked object; Shift = 15° steps |
+| Size cubes (viewport) | Drag to resize the picked object; Shift on a corner keeps proportions |
 
 [← Documentation index](README.md)

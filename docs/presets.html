@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796127347">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796127347">
+<link rel="stylesheet" href="../assets/style.css?v=1796128441">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796128441">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.4</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.1.0</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -49,20 +49,26 @@
 <h2 id="button-states">Button states<a class="anchor" href="#button-states" aria-label="Link to this section">#</a></h2>
 <p>Hover and press animations for <strong>TextButton / ImageButton</strong>, wired up for you with no scripting.</p>
 <p>Right-click a button's row › <strong>Button States…</strong> and set:</p>
-<table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>Hover size</td><td>1.06</td><td>Size while the mouse is over the button</td></tr><tr><td>Pressed size</td><td>0.94</td><td>Size while it's held down</td></tr><tr><td>Hover brighten</td><td>0.12</td><td>How much lighter the background gets on hover (0 = off)</td></tr><tr><td>Hover tilt</td><td>0</td><td>Rotation in degrees on hover</td></tr><tr><td>Speed</td><td>0.12</td><td>Seconds per change</td></tr></tbody></table>
+<table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>Hover size</td><td>1.06</td><td>Size while the mouse is over the button</td></tr><tr><td>Pressed size</td><td>0.94</td><td>Size while it's held down</td></tr><tr><td>Hover brighten</td><td>0.12</td><td>How much lighter the background gets on hover (0 = off)</td></tr><tr><td>Hover tilt</td><td>0</td><td>Rotation in degrees on hover</td></tr><tr><td>Speed</td><td>0.12</td><td>Seconds per change</td></tr><tr><td>Particles per click</td><td>0</td><td>Particles burst from the button's emitter on each click (0 = off); see <a href="#burst-on-click">Burst on Click</a></td></tr></tbody></table>
 <p>KineticUI puts a small <strong>LocalScript named <code>KineticUI_ButtonStates</code></strong> inside the button. It runs automatically in game (StarterGui → PlayerGui). Its settings are <strong>attributes on that script</strong>, so you can tweak them later in the Properties panel. It scales through a UIScale and also reacts to gamepad selection.</p>
 <ul><li>Several picked buttons get button states at once.</li><li><strong>Remove Button States</strong> (same menu) deletes the script.</li></ul>
 <blockquote><p>The first time, Studio may ask you to allow <strong>Script Injection</strong> for KineticUI (Plugins › Manage Plugins). Plugins need it to create scripts.</p></blockquote>
+<h2 id="burst-on-click">Burst on Click<a class="anchor" href="#burst-on-click" aria-label="Link to this section">#</a></h2>
+<p>Particles that play <strong>only when a player presses the button</strong>, e.g. confetti on a "Claim" button.</p>
+<ol><li>Right-click a <strong>TextButton / ImageButton</strong> row › <strong>Burst on Click…</strong></li><li>Pick a look: <strong>CONFETTI, SPARKLE, BURST, FIRE, SMOKE</strong> or <strong>SNOW</strong>.</li><li>Set how many particles per click (40 is a good confetti burst).</li></ol>
+<p>KineticUI adds a <strong>burst-only</strong> ParticleEmitter2D to the button (its Rate is 0, so it never emits by itself) and sets the button's <strong>Particles per click</strong> (<a href="#button-states">button states</a> <code>ClickBurst</code>). You see one test burst right away. Press <strong>Play (F5)</strong> and click the button to try it in game.</p>
+<ul><li>Change the look in the particle panel (⚙ on the <strong>PE</strong> row). Keep <strong>Rate at 0</strong> so it stays burst-only.</li><li>Change the amount, or set it to 0 to turn it off, in <strong>Button States…</strong> or the <code>ClickBurst</code> attribute.</li><li>To burst at a moment in an animation instead (not on click), use an <a href="particles.html#animating-particles">Emit Burst track</a>.</li></ul>
+<blockquote><p>UI particles are a Studio beta (File › Beta Features › UI Particles), and games using them can't be published until it leaves beta.</p></blockquote>
 </article>
 <nav class="pager"><a class="prev" href="../docs/motion-paths.html"><small>Previous</small>← Motion paths & onion skin</a><a class="next" href="../docs/effects.html"><small>Next</small>Text, sprites & gradients →</a></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#presets">Presets</a></li><li class="sub"><a href="#your-own-presets">Your own presets</a></li><li class=""><a href="#button-states">Button states</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#presets">Presets</a></li><li class="sub"><a href="#your-own-presets">Your own presets</a></li><li class=""><a href="#button-states">Button states</a></li><li class=""><a href="#burst-on-click">Burst on Click</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.4 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796127347"></script>
+<script src="../assets/site.js?v=1796128441"></script>
 </body>
 </html>

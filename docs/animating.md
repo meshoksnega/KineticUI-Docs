@@ -11,11 +11,20 @@
 - **Duplicate:** **Shift+D**. **Copy/paste at the playhead:** **Ctrl+C / Ctrl+V**. **Delete:** **X**.
 - **Snap:** keys snap to frames while snapping is on (SETTINGS menu). **Shift+S** snaps the selected keys.
 
+## Interpolation (T)
+
+The interpolation on a key controls the motion **arriving** at that key. Select keys and press **T** (like Blender), or right-click a key:
+
+| Choice | What it does |
+| --- | --- |
+| **Constant** | Hold: the value jumps at the key instead of gliding (same as **H**) |
+| **Linear** | Straight, even speed |
+| **Bézier** | Smooth through the key, with handles you can drag in the [graph editor](graph-editor.md#bezier-curves) |
+| **Easing…** | Every Roblox easing style and direction (Back, Bounce, Elastic…) |
+
 ## Easing
 
-The easing on a key controls the motion **arriving** at that key.
-
-- **T** (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
+- **Easing…** in the T menu (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
 
   ![The keyframe easing editor](../assets/screens/easing.png)
   *Pick a style on the left and In / Out / InOut on top; the curve shows the motion arriving at the key.*
@@ -118,6 +127,8 @@ Both are editor-only and don't affect exports.
 
 ## Undo
 
-Every edit is a normal Studio undo step: **Ctrl+Z** undoes, **Ctrl+Shift+Z** redoes.
+Every edit is a normal Studio undo step: **Ctrl+Z** undoes, **Ctrl+Shift+Z** or **Ctrl+Y** redoes. This works with the KineticUI window focused too.
+
+If you delete an animated GUI object and bring it back with **Ctrl+Z**, its animation comes back with it.
 
 [← Documentation index](README.md)

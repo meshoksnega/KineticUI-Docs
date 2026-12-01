@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.0
+
+- **[Burst on Click](docs/presets.md#burst-on-click):** right-click a button › **Burst on Click…**, pick a look (Confetti, Sparkle, Burst, Fire…) and how many particles. Every click in game bursts them, and nothing plays otherwise.
+- **Button States** got a **Particles per click** setting (the `ClickBurst` attribute).
+- **[Graph editor bezier handles](docs/graph-editor.md#bezier-curves), Blender style:** dragging a handle turns the one on the key's other side too, so curves stay smooth through keys (hold **Alt** to break). New **Handles: Auto Smooth** and **Handles: Flat** for selected keys, and a **HANDLES** button to show handles on every key.
+- **[Interpolation menu](docs/animating.md#interpolation-t) (T), like Blender:** **Constant** (hold), **Linear**, **Bézier** (smooth, with handles you can drag in the graph editor) or **Easing…** for every Roblox easing style. The key right-click menu starts with the same choices.
+- **[Rotate ring](docs/motion-paths.md#rotate-ring):** picked objects get a red circle in the viewport. Drag it to rotate (**Shift** = 15° steps). With REC on it keys Rotation at the playhead; with REC off it just turns the design.
+- **[Size cubes](docs/motion-paths.md#size-cubes):** small squares on the corners and edges of picked objects. Drag to resize; the opposite side stays put, even on rotated objects. **Shift** on a corner keeps the proportions. VIEW › Rotate & Size Handles hides the ring and cubes.
+- **Fixed:** **Ctrl+Z / Ctrl+Y** didn't undo while the KineticUI window had focus. They now always undo/redo.
+- **Fixed:** deleting a GUI object and bringing it back with Ctrl+Z erased its animation. Its tracks are now kept aside and come back with it.
+
 ## 2.0.4
 
 - **Remove properties easily:** every property row has a **×**. It removes the track and its keys, and the property goes back to its original value.

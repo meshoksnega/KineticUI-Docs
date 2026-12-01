@@ -25,13 +25,22 @@ Select keys to see only their curves; clear the selection to see everything. A l
 
 ## Bezier curves
 
-Segments next to a selected key show **two handles**. Drag one to give that segment a **custom cubic-bezier curve**. It starts from the current easing's shape, so nothing jumps. **Orange** handles mean a custom curve, **grey** a preset.
+Every key has bezier **handles**, like in Blender. They show around selected keys, or on **every** key with the **HANDLES** button. **Orange** handles mean a custom curve, **grey** a preset easing (dragging one turns it into a custom curve, starting from the same shape, so nothing jumps).
 
-Right-click a key for:
+- **Drag a handle** to shape the curve. The handle on the key's **other side turns with it**, so the curve passes smoothly through the key with no corner.
+- Hold **Alt** while dragging to move just that side (a sharp corner, e.g. a bounce hitting the floor).
+- Handles can overshoot for anticipation and overshoot effects.
 
+Right-click (or Alt + Click) a key for:
+
+- **Handles: Auto Smooth**: handles set automatically for a smooth curve through the selected keys. Peaks and valleys get level handles, so the motion never overshoots (Blender's *Auto Clamped*).
+- **Handles: Flat**: level handles, so the motion eases into and out of the key.
+- **Show Handles on All Keys**
 - **Bezier presets:** Smooth, Ease Out, Ease In, Snappy, Overshoot, Linear
 - **Convert to Bezier (keep shape)**
 - **Back to Preset Easing**
+
+Each key's handles shape the motion of the whole property (for Position, X and Y share the timing), so with split axes ([per-axis tracks](animating.md#per-axis-tracks)) you can shape X and Y separately.
 
 Custom curves work everywhere: playback, undo, saves, backups and exports.
 

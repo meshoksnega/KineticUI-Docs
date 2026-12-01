@@ -40,6 +40,7 @@ Right-click a button's row › **Button States…** and set:
 | Hover brighten | 0.12 | How much lighter the background gets on hover (0 = off) |
 | Hover tilt | 0 | Rotation in degrees on hover |
 | Speed | 0.12 | Seconds per change |
+| Particles per click | 0 | Particles burst from the button's emitter on each click (0 = off); see [Burst on Click](#burst-on-click) |
 
 KineticUI puts a small **LocalScript named `KineticUI_ButtonStates`** inside the button. It runs automatically in game (StarterGui → PlayerGui). Its settings are **attributes on that script**, so you can tweak them later in the Properties panel. It scales through a UIScale and also reacts to gamepad selection.
 
@@ -47,5 +48,21 @@ KineticUI puts a small **LocalScript named `KineticUI_ButtonStates`** inside the
 - **Remove Button States** (same menu) deletes the script.
 
 > The first time, Studio may ask you to allow **Script Injection** for KineticUI (Plugins › Manage Plugins). Plugins need it to create scripts.
+
+## Burst on Click
+
+Particles that play **only when a player presses the button**, e.g. confetti on a "Claim" button.
+
+1. Right-click a **TextButton / ImageButton** row › **Burst on Click…**
+2. Pick a look: **CONFETTI, SPARKLE, BURST, FIRE, SMOKE** or **SNOW**.
+3. Set how many particles per click (40 is a good confetti burst).
+
+KineticUI adds a **burst-only** ParticleEmitter2D to the button (its Rate is 0, so it never emits by itself) and sets the button's **Particles per click** ([button states](#button-states) `ClickBurst`). You see one test burst right away. Press **Play (F5)** and click the button to try it in game.
+
+- Change the look in the particle panel (⚙ on the **PE** row). Keep **Rate at 0** so it stays burst-only.
+- Change the amount, or set it to 0 to turn it off, in **Button States…** or the `ClickBurst` attribute.
+- To burst at a moment in an animation instead (not on click), use an [Emit Burst track](particles.md#animating-particles).
+
+> UI particles are a Studio beta (File › Beta Features › UI Particles), and games using them can't be published until it leaves beta.
 
 [← Documentation index](README.md)

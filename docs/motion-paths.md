@@ -35,6 +35,30 @@ By default the object moves in straight lines between keys. Right-click the **Po
 
 Paths need an unsplit **Position** track (not split into axes) inside a ScreenGui.
 
+## Rotate ring
+
+Click an object's name in the tree to pick it, and a **red circle** appears around it in the viewport. It's the rotation tool: one circle, because GUI only rotates in 2D.
+
+- **Drag the circle** around the object to turn it. The red dot shows the current angle (top = 0°), and the angle is shown under the circle while you hover or drag.
+- Hold **Shift** to snap to 15° steps. Keep going around for spins past 360°.
+- **REC on:** keys **Rotation** at the playhead (the Rotation row is added if needed, with a frame-0 key at the old angle).
+- **REC off:** turns the object's design, nothing is keyed. If Rotation already has keys, the key at the playhead is changed instead.
+- Each drag is one undo step.
+
+You can also type an angle on the **Rotation** row in the tree (degrees, clockwise).
+
+## Size cubes
+
+Picked objects also get small **white squares** on their corners and edges.
+
+- **Drag a cube** to resize. The opposite side stays where it is, like Studio's own resize handles, and this works on rotated objects too.
+- **Corners** change width and height; **edges** change one of them. Hold **Shift** on a corner to keep the proportions.
+- Keying works like the ring: **REC on** keys **Size** (and **Position** when the object has to move to keep its other side in place) at the playhead. **REC off** changes the design.
+- Sizes in Scale stay in Scale, sizes in Offset stay in Offset.
+- Edge cubes hide on very small objects so the corners stay easy to grab. Cubes need an unsplit **Size** track.
+
+**VIEW › Rotate & Size Handles** hides the ring and the cubes.
+
 ## Onion skinning
 
 Faint **ghosts** of every animated object a few frames **before** (blue) and **after** (orange) the playhead, so you can see the motion and spacing without scrubbing, like in traditional animation.

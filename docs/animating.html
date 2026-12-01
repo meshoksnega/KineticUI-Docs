@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796127347">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796127347">
+<link rel="stylesheet" href="../assets/style.css?v=1796128441">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796128441">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.4</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.1.0</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -39,9 +39,11 @@
 <h1 id="animating">Animating</h1>
 <h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
 <ul><li><strong>Auto-key (REC on):</strong> change a tracked object in the viewport or the Properties panel and a key is added at the playhead. Only the property that changed is keyed. With per-axis tracks, only the axis that changed.</li><li><strong>I</strong> keys every property of the objects selected in the Explorer (or of all objects if none are selected) at the playhead.</li><li><strong>◇</strong> on a property row keys just that property. <strong>Alt+I</strong> deletes the keys at the playhead.</li><li><strong>Type a value:</strong> click a property's value in the tree, type, press Enter. With REC on (or if the property is already animated) it's keyed at the playhead; otherwise it changes the object's base look.</li><li><strong>Select:</strong> click a key; Shift/Ctrl-click to add; drag on empty space to box-select; <strong>A</strong> selects all, <strong>Alt+A</strong> none, <strong>Ctrl+I</strong> inverts.</li><li><strong>Move:</strong> drag keys, or press <strong>G</strong> and move the mouse (click / Enter confirms, right-click / Esc cancels, hold Ctrl to toggle snapping).</li><li><strong>Duplicate:</strong> <strong>Shift+D</strong>. <strong>Copy/paste at the playhead:</strong> <strong>Ctrl+C / Ctrl+V</strong>. <strong>Delete:</strong> <strong>X</strong>.</li><li><strong>Snap:</strong> keys snap to frames while snapping is on (SETTINGS menu). <strong>Shift+S</strong> snaps the selected keys.</li></ul>
+<h2 id="interpolation-t">Interpolation (T)<a class="anchor" href="#interpolation-t" aria-label="Link to this section">#</a></h2>
+<p>The interpolation on a key controls the motion <strong>arriving</strong> at that key. Select keys and press <strong>T</strong> (like Blender), or right-click a key:</p>
+<table><thead><tr><th>Choice</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Constant</strong></td><td>Hold: the value jumps at the key instead of gliding (same as <strong>H</strong>)</td></tr><tr><td><strong>Linear</strong></td><td>Straight, even speed</td></tr><tr><td><strong>Bézier</strong></td><td>Smooth through the key, with handles you can drag in the <a href="graph-editor.html#bezier-curves">graph editor</a></td></tr><tr><td><strong>Easing…</strong></td><td>Every Roblox easing style and direction (Back, Bounce, Elastic…)</td></tr></tbody></table>
 <h2 id="easing">Easing<a class="anchor" href="#easing" aria-label="Link to this section">#</a></h2>
-<p>The easing on a key controls the motion <strong>arriving</strong> at that key.</p>
-<ul><li><strong>T</strong> (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
+<ul><li><strong>Easing…</strong> in the T menu (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
 <figure class="shot-figure"><img src="../assets/screens/easing.png" alt="The keyframe easing editor" loading="lazy"><figcaption>Pick a style on the left and In / Out / InOut on top; the curve shows the motion arriving at the key.</figcaption></figure></li><li><strong>Ctrl+E</strong> sets just the direction (In / Out / InOut).</li><li><strong>H</strong> makes the selected keys <strong>hold</strong> (constant): the value jumps at the key instead of gliding. See <a href="effects.html#hold-constant-keys">hold keys</a>.</li><li>For custom curves, use the <a href="graph-editor.html">graph editor</a>.</li></ul>
 <h2 id="properties">Properties<a class="anchor" href="#properties" aria-label="Link to this section">#</a></h2>
 <p>New objects get the common tracks (Position, Size, Rotation, transparency, colors…). The <strong>+</strong> on an object row opens a searchable <strong>property picker</strong> with more:</p>
@@ -76,17 +78,18 @@
 <ul><li><strong><code>[</code> / <code>]</code></strong> set the preview range at the playhead; <strong>Alt+P</strong> clears it. Play and loop stay inside it.</li><li>The <strong>1×</strong> toolbar button sets the preview speed (0.1× to 2×).</li></ul>
 <p>Both are editor-only and don't affect exports.</p>
 <h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
-<p>Every edit is a normal Studio undo step: <strong>Ctrl+Z</strong> undoes, <strong>Ctrl+Shift+Z</strong> redoes.</p>
+<p>Every edit is a normal Studio undo step: <strong>Ctrl+Z</strong> undoes, <strong>Ctrl+Shift+Z</strong> or <strong>Ctrl+Y</strong> redoes. This works with the KineticUI window focused too.</p>
+<p>If you delete an animated GUI object and bring it back with <strong>Ctrl+Z</strong>, its animation comes back with it.</p>
 </article>
 <nav class="pager"><a class="prev" href="../docs/interface.html"><small>Previous</small>← The interface</a><a class="next" href="../docs/graph-editor.html"><small>Next</small>Graph editor →</a></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#easing">Easing</a></li><li class=""><a href="#properties">Properties</a></li><li class="sub"><a href="#per-axis-tracks">Per-axis tracks</a></li><li class=""><a href="#markers">Markers</a></li><li class=""><a href="#key-tools">Key tools</a></li><li class=""><a href="#text-sprites-gradients-and-hold-keys">Text, sprites, gradients and hold keys</a></li><li class=""><a href="#reusing-animations">Reusing animations</a></li><li class=""><a href="#editing-several-objects-at-once">Editing several objects at once</a></li><li class=""><a href="#pose-tools">Pose tools</a></li><li class=""><a href="#preview-range-and-speed">Preview range and speed</a></li><li class=""><a href="#undo">Undo</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#interpolation-t">Interpolation (T)</a></li><li class=""><a href="#easing">Easing</a></li><li class=""><a href="#properties">Properties</a></li><li class="sub"><a href="#per-axis-tracks">Per-axis tracks</a></li><li class=""><a href="#markers">Markers</a></li><li class=""><a href="#key-tools">Key tools</a></li><li class=""><a href="#text-sprites-gradients-and-hold-keys">Text, sprites, gradients and hold keys</a></li><li class=""><a href="#reusing-animations">Reusing animations</a></li><li class=""><a href="#editing-several-objects-at-once">Editing several objects at once</a></li><li class=""><a href="#pose-tools">Pose tools</a></li><li class=""><a href="#preview-range-and-speed">Preview range and speed</a></li><li class=""><a href="#undo">Undo</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.4 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796127347"></script>
+<script src="../assets/site.js?v=1796128441"></script>
 </body>
 </html>

@@ -10,13 +10,13 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796127347">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796127347">
+<link rel="stylesheet" href="../assets/style.css?v=1796128441">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796128441">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.4</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.1.0</span></a>
   <div class="search" data-root="../">
     <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
     <div class="search-results" role="listbox"></div>
@@ -49,6 +49,14 @@
 <h2 id="showing-and-hiding">Showing and hiding<a class="anchor" href="#showing-and-hiding" aria-label="Link to this section">#</a></h2>
 <ul><li><strong>PATH</strong> in the bottom toolbar (or <strong>VIEW › Motion Paths</strong>) turns all paths on or off.</li><li>The <strong>〜</strong> icon on an object row hides or shows just that object's path.</li></ul>
 <p>Paths need an unsplit <strong>Position</strong> track (not split into axes) inside a ScreenGui.</p>
+<h2 id="rotate-ring">Rotate ring<a class="anchor" href="#rotate-ring" aria-label="Link to this section">#</a></h2>
+<p>Click an object's name in the tree to pick it, and a <strong>red circle</strong> appears around it in the viewport. It's the rotation tool: one circle, because GUI only rotates in 2D.</p>
+<ul><li><strong>Drag the circle</strong> around the object to turn it. The red dot shows the current angle (top = 0°), and the angle is shown under the circle while you hover or drag.</li><li>Hold <strong>Shift</strong> to snap to 15° steps. Keep going around for spins past 360°.</li><li><strong>REC on:</strong> keys <strong>Rotation</strong> at the playhead (the Rotation row is added if needed, with a frame-0 key at the old angle).</li><li><strong>REC off:</strong> turns the object's design, nothing is keyed. If Rotation already has keys, the key at the playhead is changed instead.</li><li>Each drag is one undo step.</li></ul>
+<p>You can also type an angle on the <strong>Rotation</strong> row in the tree (degrees, clockwise).</p>
+<h2 id="size-cubes">Size cubes<a class="anchor" href="#size-cubes" aria-label="Link to this section">#</a></h2>
+<p>Picked objects also get small <strong>white squares</strong> on their corners and edges.</p>
+<ul><li><strong>Drag a cube</strong> to resize. The opposite side stays where it is, like Studio's own resize handles, and this works on rotated objects too.</li><li><strong>Corners</strong> change width and height; <strong>edges</strong> change one of them. Hold <strong>Shift</strong> on a corner to keep the proportions.</li><li>Keying works like the ring: <strong>REC on</strong> keys <strong>Size</strong> (and <strong>Position</strong> when the object has to move to keep its other side in place) at the playhead. <strong>REC off</strong> changes the design.</li><li>Sizes in Scale stay in Scale, sizes in Offset stay in Offset.</li><li>Edge cubes hide on very small objects so the corners stay easy to grab. Cubes need an unsplit <strong>Size</strong> track.</li></ul>
+<p><strong>VIEW › Rotate &amp; Size Handles</strong> hides the ring and the cubes.</p>
 <h2 id="onion-skinning">Onion skinning<a class="anchor" href="#onion-skinning" aria-label="Link to this section">#</a></h2>
 <p>Faint <strong>ghosts</strong> of every animated object a few frames <strong>before</strong> (blue) and <strong>after</strong> (orange) the playhead, so you can see the motion and spacing without scrubbing, like in traditional animation.</p>
 <figure class="shot-figure"><img src="../assets/screens/onion-nested.webp" alt="Onion skinning ghosts and a motion path in the viewport, with a nested Frame in the timeline" loading="lazy"><figcaption>Onion ghosts before (blue) and after (orange) the playhead, along the motion path. The inner Frame is nested under its parent in the tree and moves inside the ghosts too.</figcaption></figure>
@@ -56,13 +64,13 @@
 </article>
 <nav class="pager"><a class="prev" href="../docs/graph-editor.html"><small>Previous</small>← Graph editor</a><a class="next" href="../docs/presets.html"><small>Next</small>Presets & button states →</a></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#reading-a-path">Reading a path</a></li><li class=""><a href="#editing">Editing</a></li><li class=""><a href="#smooth-curved-paths">Smooth (curved) paths</a></li><li class=""><a href="#showing-and-hiding">Showing and hiding</a></li><li class=""><a href="#onion-skinning">Onion skinning</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#reading-a-path">Reading a path</a></li><li class=""><a href="#editing">Editing</a></li><li class=""><a href="#smooth-curved-paths">Smooth (curved) paths</a></li><li class=""><a href="#showing-and-hiding">Showing and hiding</a></li><li class=""><a href="#rotate-ring">Rotate ring</a></li><li class=""><a href="#size-cubes">Size cubes</a></li><li class=""><a href="#onion-skinning">Onion skinning</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v2.0.4 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796127347"></script>
+<script src="../assets/site.js?v=1796128441"></script>
 </body>
 </html>
