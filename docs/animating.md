@@ -17,6 +17,7 @@ The easing on a key controls the motion **arriving** at that key.
 
 - **T** (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
 - **Ctrl+E** sets just the direction (In / Out / InOut).
+- **H** makes the selected keys **hold** (constant): the value jumps at the key instead of gliding. See [hold keys](effects.md#hold-constant-keys).
 - For custom curves, use the [graph editor](graph-editor.md).
 
 ## Properties
@@ -27,10 +28,10 @@ New objects get the common tracks (Position, Size, Rotation, transparency, color
 | --- | --- |
 | Layout | Position, Size, AnchorPoint, Rotation, Visible |
 | Appearance | Background color and transparency, group color and transparency (CanvasGroup) |
-| Text | Text color, transparency, size, stroke, **Visible Characters** (typewriter) |
-| Image | Image color, transparency, rect offset |
+| Text | Text color, transparency, size, stroke, **Visible Characters** (typewriter), **Text** (swap), **Number Counter** |
+| Image | Image color, transparency, rect offset and size (sprite sheets) |
 | Scrolling | CanvasPosition |
-| Modifiers | UIStroke (color, thickness, transparency), UIGradient (offset, rotation), UIScale, UICorner radius |
+| Modifiers | UIStroke (color, thickness, transparency), UIGradient (offset, rotation, **colors**, **transparency**), UIScale, UICorner radius |
 | Particles | See [UI particles](particles.md) |
 
 Picking a modifier property on an object without that modifier adds the modifier for you (undoable). Modifiers that already exist show as their own rows in the tree.
@@ -55,6 +56,7 @@ Named moments in the animation that fire an event in your game.
 
 - **M** adds a marker at the playhead (or right-click the ruler).
 - Drag to move it, double-click to rename it, right-click to delete it.
+- **Sounds:** right-click a marker › **Sound…** and paste a sound asset id. It plays when playback passes the marker, both while you preview and in game. **Remove Sound** takes it off.
 - In game: `controller.MarkerReached:Connect(function(name) … end)` (see [Exporting](exporting.md)).
 
 ## Key tools
@@ -70,11 +72,18 @@ In the **KEY** menu or by right-clicking selected keys:
 | **Stretch** | Drag the left/right edge of the selection box to make the selected keys faster or slower |
 | **Scale** (S) | Scale the selected keys' times around the playhead |
 
-## Typewriter text
+## Text, sprites, gradients and hold keys
 
-Right-click a TextLabel, TextButton or TextBox row › **Typewriter · Letters…** or **Typewriter · Words…**, then enter the speed (letters or words per second). The text types itself in from the playhead. In Words mode each word pops in whole.
+Typewriter, number counters, text swaps, sprite sheets, gradient animation and hold (constant) keys have their own page: **[Text, sprites & gradients](effects.md)**.
 
-It animates the **Visible Characters** property (`MaxVisibleGraphemes`). Running it again replaces the old typewriter keys.
+For one-click animations (Fade, Pop, Slide, Shake…) see **[Presets & button states](presets.md)**.
+
+## Reusing animations
+
+- **Copy Animation / Paste Animation:** right-click an object row › **Copy Animation**, then right-click other objects (or pick several) › **Paste Animation**. Every track and key is copied.
+  - **Paste Animation (relative, in place)** moves the copied motion to where each object is now. For example, a bounce copied from one card works on cards placed elsewhere.
+- **Insert Saved Animation…** (FILE menu) merges another saved animation into this one **at the playhead**, matching objects and markers. Use it to build sequences from pieces: an intro here, a loop after it.
+- In game, `Anim.PlaySequence(gui, { OtherAnim })` plays animations one after another. See [Exporting](exporting.md#animplaysequencegui-others-options).
 
 ## Editing several objects at once
 
@@ -83,7 +92,7 @@ It animates the **Visible Characters** property (`MaxVisibleGraphemes`). Running
 - typing a value in the tree
 - keying a property with ◇
 - adding a track from the property picker
-- Typewriter and Smooth Motion Path
+- Typewriter, Smooth Motion Path, presets, sprite sheets, button states and Paste Animation
 
 Picking also selects them in the Explorer, so **I** keys all of them.
 

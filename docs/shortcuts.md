@@ -2,6 +2,16 @@
 
 Blender-style. In the floating (viewport) window, shortcuts work while the mouse is over the window.
 
+## Changing shortcuts
+
+Every key below can be changed in **Home › KEYMAP**:
+
+1. Click the key next to an action (it says **PRESS A KEY…**).
+2. Press the new key, with Ctrl / Shift / Alt if you like. **Esc** cancels.
+3. Changed keys show in orange with a **RESET** button; **RESET ALL** brings back the defaults.
+
+If the key you press was used by another action, it moves to the new one (Output tells you which). Your keymap is saved on your computer and kept across updates.
+
 ## Playback and navigation
 
 | Keys | Action |
@@ -12,6 +22,8 @@ Blender-style. In the floating (viewport) window, shortcuts work while the mouse
 | ↑ / ↓ | Next / previous keyframe |
 | Home | View all (graph editor: frame all) |
 | Tab | Timeline ↔ graph editor |
+| P | Presets |
+| O | Onion skinning on/off |
 | `[` / `]` | Preview range start / end at the playhead |
 | Alt + P | Clear the preview range |
 
@@ -28,6 +40,7 @@ Blender-style. In the floating (viewport) window, shortcuts work while the mouse
 | Shift + S | Snap selected keys to frames |
 | T | Easing editor (also: double-click a key) |
 | Ctrl + E | Easing direction (In / Out / InOut) |
+| H | Hold (constant) on/off for the selected keys |
 | Ctrl + R | Reverse selected keys |
 | Ctrl + M | Mirror selected keys (bounce back) |
 | Ctrl + C / Ctrl + V | Copy / paste at the playhead (paste: EDIT menu in viewport mode) |

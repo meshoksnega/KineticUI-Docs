@@ -14,6 +14,7 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
 - If the name is already taken, the new animation is called `Name1`, `Name2`, … Nothing gets overwritten.
 - With unsaved changes, going Home asks **SAVE / DON'T SAVE / CANCEL**.
 - **RECOVERY** lists automatic backups. See [Settings, saves & backups](settings.md#recovery-backups).
+- **KEYMAP** lists every shortcut; click one to change it. See [Shortcuts](shortcuts.md#changing-shortcuts).
 - **ABOUT** shows the version, update status (**CHECK NOW**) and the Discord link.
 
 ## Timeline window
@@ -53,6 +54,8 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
 | KEY | Insert a keyframe for every property (I) |
 | EASE | Easing editor for the selected keys (T) |
 | PATH | Motion paths on/off |
+| ONION | [Onion skinning](motion-paths.md#onion-skinning) on/off (O) |
+| PRESETS | [Preset library](presets.md) (P) |
 | \|◀ ◆◀ ▶ ▶◆ ▶\| ■ ↻ | Start, previous key, play/pause, next key, end, stop, loop |
 | 1× | Preview speed (0.1× … 2×, editor only) |
 | time / length / FPS | Current time, animation length (type to change), frames per second |

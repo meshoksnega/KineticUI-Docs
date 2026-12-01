@@ -8,7 +8,8 @@ KineticUI has two exports:
 | Creates | `ReplicatedStorage.<Name>` | `ReplicatedStorage.<Name>_Tweens` |
 | Contents | Animation data + a tiny player (no dependencies) | Plain `TweenService:Create` calls you can read and edit |
 | Exact playback | Yes, including custom curves and smooth paths | Close: curves become the nearest easing |
-| Loop, speed, reverse, ping-pong, relative, batch | Yes | No |
+| Loop, speed, reverse, ping-pong, relative, batch, sequences | Yes | No |
+| Gradient animation | Smooth | Switches at each key |
 
 Exporting again replaces the module. Muted objects and tracks are left out.
 
@@ -76,6 +77,20 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 }) -- 0.06 s apart
 
 `Stagger` defaults to 0.05; every other `Play` option works too.
 
+### `Anim.PlaySequence(gui, others, options?)`
+
+Plays this animation, then the others in order, on the same GUI. Pass other exported modules (or their `.Data`):
+
+```lua
+local Intro = require(ReplicatedStorage.MenuIntro)
+local Idle = require(ReplicatedStorage.MenuIdle)
+
+local seq = Intro.PlaySequence(gui, { Idle }, { LoopLast = true }) -- intro once, then idle forever
+-- seq.Completed:Wait()   seq.Stop()   seq.Current() -> the playing controller
+```
+
+Every `Play` option works; `LoopLast = true` keeps the last animation looping.
+
 ### `Anim.Apply(gui, t)`
 
 Poses the GUI at `t` seconds without playing, for example to set the first frame before showing the GUI.
@@ -85,6 +100,8 @@ Poses the GUI at `t` seconds without playing, for example to set the first frame
 - `Anim.Data`: the raw animation data
 - `Anim.Player`: the player itself (`Anim.Player.Play(gui, Anim.Data, options)`)
 - Particle bursts (`Emit`) fire during playback, including in reverse, ping-pong and loops.
+- **Marker sounds** play when a marker is passed (a Sound is created in SoundService and cleaned up).
+- Hold keys, text swaps, number counters, sprite sheets and gradient animation all play exactly as in the editor.
 
 ## TweenService export
 

@@ -10,13 +10,17 @@
 <meta property="og:image" content="assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/pygments.css">
+<link rel="stylesheet" href="assets/style.css?v=1796125283">
+<link rel="stylesheet" href="assets/pygments.css?v=1796125283">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="index.html"><img src="assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.2</span></a>
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <div class="search" data-root="">
+    <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
+    <div class="search-results" role="listbox"></div>
+  </div>
   <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
   <nav class="topnav">
     <a href="docs/getting-started.html">Getting started</a>
@@ -35,14 +39,14 @@
     <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get it on the Creator Store</a>
     <a class="btn" href="docs/getting-started.html">Read the docs</a>
   </div>
-  <p class="meta">v1.3.2 · Roblox Studio plugin · <a href="https://discord.gg/haRrghsgxS">Join the Discord</a></p>
+  <p class="meta">v2.0.0 · Roblox Studio plugin · <a href="https://discord.gg/haRrghsgxS">Join the Discord</a></p>
 </section>
 <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screens/motion-path.webp" alt="KineticUI: a motion path drawn over a Frame in the Roblox Studio viewport, next to the timeline"></div></div>
 
 <section class="section">
   <h2>Everything you need to animate UI</h2>
   <p class="lead">Built for Roblox GUI from the ground up, with the tools animators know.</p>
-  <div class="grid features"><div class="card"><div class="ic"></div><h3>Timeline & auto-key</h3><p>Move your GUI in the viewport and keys appear. Summary rows, markers and no length limit.</p></div><div class="card"><div class="ic"></div><h3>Graph editor</h3><p>Value curves with custom bezier handles. Zoom time and values separately, like Blender.</p></div><div class="card"><div class="ic"></div><h3>Motion paths</h3><p>See where things travel, right over your GUI. Drag points to reshape the path.</p></div><div class="card"><div class="ic"></div><h3>Blender shortcuts</h3><p>G to grab, S to scale, I to key, T for easing, Shift+D to duplicate, B to box select.</p></div><div class="card"><div class="ic"></div><h3>Key tools</h3><p>Reverse, mirror (bounce back), repeat (loop), stagger and stretch the selected keys.</p></div><div class="card"><div class="ic"></div><h3>Modifiers & particles</h3><p>Animate UIStroke, UIGradient, UICorner, UIScale and UI Particles with a full emitter editor.</p></div><div class="card"><div class="ic"></div><h3>Typewriter & multi-edit</h3><p>One-click typewriter text. Pick several objects and edit them all at once.</p></div><div class="card"><div class="ic"></div><h3>Two kinds of export</h3><p>A tiny runtime with loop, speed, reverse, ping-pong and relative playback, or plain TweenService code.</p></div><div class="card"><div class="ic"></div><h3>Safe by default</h3><p>Previewing never changes your GUI for good. Autosave backups and recovery are built in.</p></div></div>
+  <div class="grid features"><div class="card"><div class="ic"></div><h3>Timeline & auto-key</h3><p>Move your GUI in the viewport and keys appear. Summary rows, markers and no length limit.</p></div><div class="card"><div class="ic"></div><h3>Graph editor</h3><p>Value curves with custom bezier handles. Zoom time and values separately, like Blender.</p></div><div class="card"><div class="ic"></div><h3>Motion paths</h3><p>See where things travel, right over your GUI. Drag points to reshape the path.</p></div><div class="card"><div class="ic"></div><h3>Key tools</h3><p>Reverse, mirror (bounce back), repeat (loop), stagger and stretch the selected keys.</p></div><div class="card"><div class="ic"></div><h3>Modifiers & particles</h3><p>Animate UIStroke, UIGradient, UICorner, UIScale and UI Particles with a full emitter editor.</p></div><div class="card"><div class="ic"></div><h3>Presets</h3><p>Fade, Pop, Slide, Shake, Bounce, Pulse, Spin… in one click. Save your own and reuse them anywhere.</p></div><div class="card"><div class="ic"></div><h3>Button states</h3><p>Hover and press animations for buttons, wired up automatically. No scripting.</p></div><div class="card"><div class="ic"></div><h3>Onion skinning</h3><p>Ghosts before and after the playhead show your spacing, like traditional animation.</p></div><div class="card"><div class="ic"></div><h3>Text, sprites & gradients</h3><p>Typewriter, number counters, text swaps, sprite sheets and animated gradients.</p></div><div class="card"><div class="ic"></div><h3>Edit many at once</h3><p>Pick several objects and edit them together. Copy whole animations between objects.</p></div><div class="card"><div class="ic"></div><h3>Two kinds of export</h3><p>A tiny runtime with loop, speed, reverse, ping-pong, sequences and relative playback, or plain TweenService code.</p></div><div class="card"><div class="ic"></div><h3>Blender shortcuts, your way</h3><p>G, S, I, T, Shift+D, B… and you can remap every key. Themes, fonts, autosave and recovery built in.</p></div></div>
 </section>
 
 <section class="section tour">
@@ -107,7 +111,7 @@
 <section class="section">
   <h2>Documentation</h2>
   <p class="lead">From your first keyframe to the runtime API.</p>
-  <div class="grid"><a class="card" href="docs/getting-started.html"><h3>Getting started</h3><p>Install, make your first animation and play it in game.</p></a><a class="card" href="docs/interface.html"><h3>The interface</h3><p>The Home screen, timeline, tree, toolbar and window modes.</p></a><a class="card" href="docs/animating.html"><h3>Animating</h3><p>Keys, easing, properties, markers, key tools and typewriter.</p></a><a class="card" href="docs/graph-editor.html"><h3>Graph editor</h3><p>Curves, bezier handles and Blender-style zooming.</p></a><a class="card" href="docs/motion-paths.html"><h3>Motion paths</h3><p>See and drag movement right in the viewport.</p></a><a class="card" href="docs/particles.html"><h3>UI particles</h3><p>The UI particles editor, presets and burst tracks.</p></a><a class="card" href="docs/exporting.html"><h3>Exporting & runtime API</h3><p>Play(), options, controllers and TweenService export.</p></a><a class="card" href="docs/shortcuts.html"><h3>Shortcuts</h3><p>Every key and mouse action on one page.</p></a><a class="card" href="docs/themes.html"><h3>Themes & fonts</h3><p>Built-in themes, fonts and making your own.</p></a><a class="card" href="docs/settings.html"><h3>Settings, saves & backups</h3><p>Settings, saves, recovery backups and updates.</p></a><a class="card" href="docs/troubleshooting.html"><h3>Troubleshooting</h3><p>Common problems and how to fix them.</p></a></div>
+  <div class="grid"><a class="card" href="docs/getting-started.html"><h3>Getting started</h3><p>Install, make your first animation and play it in game.</p></a><a class="card" href="docs/interface.html"><h3>The interface</h3><p>The Home screen, timeline, tree, toolbar and window modes.</p></a><a class="card" href="docs/animating.html"><h3>Animating</h3><p>Keys, easing, properties, markers, key tools and typewriter.</p></a><a class="card" href="docs/graph-editor.html"><h3>Graph editor</h3><p>Curves, bezier handles and Blender-style zooming.</p></a><a class="card" href="docs/motion-paths.html"><h3>Motion paths & onion skin</h3><p>See and drag movement in the viewport, plus onion skinning.</p></a><a class="card" href="docs/presets.html"><h3>Presets & button states</h3><p>One-click animations, your own presets and auto-wired button states.</p></a><a class="card" href="docs/effects.html"><h3>Text, sprites & gradients</h3><p>Hold keys, typewriter, number counter, text swap, sprite sheets, gradients.</p></a><a class="card" href="docs/particles.html"><h3>UI particles</h3><p>The UI particles editor, presets and burst tracks.</p></a><a class="card" href="docs/exporting.html"><h3>Exporting & runtime API</h3><p>Play(), options, controllers and TweenService export.</p></a><a class="card" href="docs/shortcuts.html"><h3>Shortcuts</h3><p>Every key and mouse action on one page.</p></a><a class="card" href="docs/themes.html"><h3>Themes & fonts</h3><p>Built-in themes, fonts and making your own.</p></a><a class="card" href="docs/settings.html"><h3>Settings, saves & backups</h3><p>Settings, saves, recovery backups and updates.</p></a><a class="card" href="docs/troubleshooting.html"><h3>Troubleshooting</h3><p>Common problems and how to fix them.</p></a></div>
 </section>
 
 <section class="cta">
@@ -118,8 +122,8 @@
 
 <footer class="site-footer">
   <div><a href="index.html">Home</a> <a href="docs/index.html">Docs</a> <a href="changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v1.3.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=1796125283"></script>
 </body>
 </html>

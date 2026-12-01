@@ -1,4 +1,4 @@
-# Motion paths
+# Motion paths & onion skinning
 
 Every object with **2 or more Position keys** shows the path its **center** travels, drawn right over your GUI in the viewport while the editor is open.
 
@@ -34,5 +34,13 @@ By default the object moves in straight lines between keys. Right-click the **Po
 - The **〜** icon on an object row hides or shows just that object's path.
 
 Paths need an unsplit **Position** track (not split into axes) inside a ScreenGui.
+
+## Onion skinning
+
+Faint **ghosts** of every animated object a few frames **before** (blue) and **after** (orange) the playhead, so you can see the motion and spacing without scrubbing, like in traditional animation.
+
+- Turn it on with **ONION** in the toolbar, **O**, or **VIEW › Onion Skinning**.
+- Ghosts are shown 3 and 6 frames away and update as you scrub or edit.
+- They're copies drawn over the viewport (never added to your place), without scripts or particles, and they hide while playing.
 
 [← Documentation index](README.md)

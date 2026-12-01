@@ -26,7 +26,11 @@
 - **Motion paths** drawn over your GUI. Drag points right in the viewport
 - **Blender-style shortcuts:** G, S, I, T, Shift+D, box select and more
 - **Key tools:** reverse, mirror (bounce back), repeat (loop), stagger, stretch
-- **Typewriter text** effect, per-axis tracks, copy/paste poses
+- **Presets** (Fade, Pop, Slide, Shake, Bounce…) and **your own presets**
+- **Button states:** hover / press animations wired up automatically
+- **Onion skinning**, **hold keys**, **remappable shortcuts**
+- **Text & images:** typewriter, number counter, text swap, sprite sheets, gradient animation
+- **Reuse:** copy/paste whole animations between objects, insert saved animations, marker sounds
 - **Modifiers:** UIStroke, UIGradient, UICorner, UIScale, and **UI Particles** (ParticleEmitter2D, Studio beta)
 - **Edit several objects at once**
 - **Export** as a ModuleScript with a tiny runtime (loop, speed, reverse, ping-pong, relative, stagger lists), or as **plain TweenService code**
@@ -55,7 +59,9 @@ Full walkthrough: **[Getting started](docs/getting-started.md)**.
 | [The interface](docs/interface.md) | Home screen, timeline, tree, toolbar, window modes |
 | [Animating](docs/animating.md) | Keys, auto-key, properties, modifiers, markers, key tools, typewriter |
 | [Graph editor](docs/graph-editor.md) | Curves, bezier handles, zooming |
-| [Motion paths](docs/motion-paths.md) | Seeing and editing movement in the viewport |
+| [Motion paths & onion skinning](docs/motion-paths.md) | Seeing and editing movement in the viewport |
+| [Presets & button states](docs/presets.md) | One-click animations, your own presets, hover/press buttons |
+| [Text, sprites & gradients](docs/effects.md) | Hold keys, typewriter, number counter, text swap, sprite sheets, gradients |
 | [UI particles](docs/particles.md) | ParticleEmitter2D settings, presets, burst tracks |
 | [Exporting & runtime API](docs/exporting.md) | `Play`, options, controllers, TweenService export |
 | [Shortcuts](docs/shortcuts.md) | Every key and mouse action |

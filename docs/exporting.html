@@ -10,13 +10,17 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/pygments.css">
+<link rel="stylesheet" href="../assets/style.css?v=1796125283">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796125283">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.2</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <div class="search" data-root="../">
+    <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
+    <div class="search-results" role="listbox"></div>
+  </div>
   <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
   <nav class="topnav">
     <a href="../docs/getting-started.html">Getting started</a>
@@ -28,13 +32,13 @@
   </nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html" class="active">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths & onion skin</a></li><li><a href="../docs/presets.html">Presets & button states</a></li><li><a href="../docs/effects.html">Text, sprites & gradients</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html" class="active">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
 <main class="content">
 <button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
 <article>
 <h1 id="exporting--runtime-api">Exporting &amp; runtime API</h1>
 <p>KineticUI has two exports:</p>
-<table><thead><tr><th></th><th><strong>Module export</strong></th><th><strong>TweenService export</strong></th></tr></thead><tbody><tr><td>Menu</td><td>FILE › Export to ReplicatedStorage</td><td>FILE › Export as TweenService Code</td></tr><tr><td>Creates</td><td><code>ReplicatedStorage.&lt;Name&gt;</code></td><td><code>ReplicatedStorage.&lt;Name&gt;_Tweens</code></td></tr><tr><td>Contents</td><td>Animation data + a tiny player (no dependencies)</td><td>Plain <code>TweenService:Create</code> calls you can read and edit</td></tr><tr><td>Exact playback</td><td>Yes, including custom curves and smooth paths</td><td>Close: curves become the nearest easing</td></tr><tr><td>Loop, speed, reverse, ping-pong, relative, batch</td><td>Yes</td><td>No</td></tr></tbody></table>
+<table><thead><tr><th></th><th><strong>Module export</strong></th><th><strong>TweenService export</strong></th></tr></thead><tbody><tr><td>Menu</td><td>FILE › Export to ReplicatedStorage</td><td>FILE › Export as TweenService Code</td></tr><tr><td>Creates</td><td><code>ReplicatedStorage.&lt;Name&gt;</code></td><td><code>ReplicatedStorage.&lt;Name&gt;_Tweens</code></td></tr><tr><td>Contents</td><td>Animation data + a tiny player (no dependencies)</td><td>Plain <code>TweenService:Create</code> calls you can read and edit</td></tr><tr><td>Exact playback</td><td>Yes, including custom curves and smooth paths</td><td>Close: curves become the nearest easing</td></tr><tr><td>Loop, speed, reverse, ping-pong, relative, batch, sequences</td><td>Yes</td><td>No</td></tr><tr><td>Gradient animation</td><td>Smooth</td><td>Switches at each key</td></tr></tbody></table>
 <p>Exporting again replaces the module. Muted objects and tracks are left out.</p>
 <h2 id="module-export">Module export<a class="anchor" href="#module-export" aria-label="Link to this section">#</a></h2>
 <pre class="highlight"><code><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">Anim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="py">ReplicatedStorage</span><span class="p">.</span><span class="py">MyAnimation</span><span class="p">)</span>
@@ -70,10 +74,20 @@
 </code></pre>
 
 <p><code>Stagger</code> defaults to 0.05; every other <code>Play</code> option works too.</p>
+<h3 id="animplaysequencegui-others-options"><code>Anim.PlaySequence(gui, others, options?)</code><a class="anchor" href="#animplaysequencegui-others-options" aria-label="Link to this section">#</a></h3>
+<p>Plays this animation, then the others in order, on the same GUI. Pass other exported modules (or their <code>.Data</code>):</p>
+<pre class="highlight"><code><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">Intro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="p">(</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="py">MenuIntro</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">Idle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="p">(</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="py">MenuIdle</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">seq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Intro</span><span class="p">.</span><span class="nf">PlaySequence</span><span class="p">(</span><span class="nv">gui</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Idle</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">LoopLast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- intro once, then idle forever</span>
+<span class="c1">-- seq.Completed:Wait()   seq.Stop()   seq.Current() -&gt; the playing controller</span>
+</code></pre>
+
+<p>Every <code>Play</code> option works; <code>LoopLast = true</code> keeps the last animation looping.</p>
 <h3 id="animapplygui-t"><code>Anim.Apply(gui, t)</code><a class="anchor" href="#animapplygui-t" aria-label="Link to this section">#</a></h3>
 <p>Poses the GUI at <code>t</code> seconds without playing, for example to set the first frame before showing the GUI.</p>
 <h3 id="also-included">Also included<a class="anchor" href="#also-included" aria-label="Link to this section">#</a></h3>
-<ul><li><code>Anim.Data</code>: the raw animation data</li><li><code>Anim.Player</code>: the player itself (<code>Anim.Player.Play(gui, Anim.Data, options)</code>)</li><li>Particle bursts (<code>Emit</code>) fire during playback, including in reverse, ping-pong and loops.</li></ul>
+<ul><li><code>Anim.Data</code>: the raw animation data</li><li><code>Anim.Player</code>: the player itself (<code>Anim.Player.Play(gui, Anim.Data, options)</code>)</li><li>Particle bursts (<code>Emit</code>) fire during playback, including in reverse, ping-pong and loops.</li><li><strong>Marker sounds</strong> play when a marker is passed (a Sound is created in SoundService and cleaned up).</li><li>Hold keys, text swaps, number counters, sprite sheets and gradient animation all play exactly as in the editor.</li></ul>
 <h2 id="tweenservice-export">TweenService export<a class="anchor" href="#tweenservice-export" aria-label="Link to this section">#</a></h2>
 <pre class="highlight"><code><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">Anim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="py">ReplicatedStorage</span><span class="p">.</span><span class="py">MyAnimation_Tweens</span><span class="p">)</span>
 <span class="kd">local</span><span class="w"> </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">marker</span><span class="p">)</span>
@@ -87,13 +101,13 @@
 </article>
 <nav class="pager"><a class="prev" href="../docs/particles.html"><small>Previous</small>← UI particles</a><a class="next" href="../docs/shortcuts.html"><small>Next</small>Shortcuts →</a></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#module-export">Module export</a></li><li class="sub"><a href="#which-gui-to-pass">Which GUI to pass</a></li><li class="sub"><a href="#animplaygui-options--controller">Anim.Play(gui, options?) → controller</a></li><li class="sub"><a href="#controller">Controller</a></li><li class="sub"><a href="#animplaybatchguis-options---controller-">Anim.PlayBatch(guis, options?) → { controller }</a></li><li class="sub"><a href="#animapplygui-t">Anim.Apply(gui, t)</a></li><li class="sub"><a href="#also-included">Also included</a></li><li class=""><a href="#tweenservice-export">TweenService export</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#module-export">Module export</a></li><li class="sub"><a href="#which-gui-to-pass">Which GUI to pass</a></li><li class="sub"><a href="#animplaygui-options--controller">Anim.Play(gui, options?) → controller</a></li><li class="sub"><a href="#controller">Controller</a></li><li class="sub"><a href="#animplaybatchguis-options---controller-">Anim.PlayBatch(guis, options?) → { controller }</a></li><li class="sub"><a href="#animplaysequencegui-others-options">Anim.PlaySequence(gui, others, options?)</a></li><li class="sub"><a href="#animapplygui-t">Anim.Apply(gui, t)</a></li><li class="sub"><a href="#also-included">Also included</a></li><li class=""><a href="#tweenservice-export">TweenService export</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v1.3.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=1796125283"></script>
 </body>
 </html>

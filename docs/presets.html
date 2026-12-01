@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presets &amp; button states · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Presets &amp; button states · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=1796125283">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796125283">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <div class="search" data-root="../">
+    <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
+    <div class="search-results" role="listbox"></div>
+  </div>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths & onion skin</a></li><li><a href="../docs/presets.html" class="active">Presets & button states</a></li><li><a href="../docs/effects.html">Text, sprites & gradients</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="presets--button-states">Presets &amp; button states</h1>
+<h2 id="presets">Presets<a class="anchor" href="#presets" aria-label="Link to this section">#</a></h2>
+<p>One-click animations for any object. Open them with <strong>PRESETS</strong> in the toolbar, <strong>P</strong>, <strong>VIEW › Presets…</strong>, or right-click an object row › <strong>Presets…</strong>.</p>
+<p>A preset is added <strong>at the playhead</strong> to every <a href="animating.html#editing-several-objects-at-once">picked object</a>, or to the object you right-clicked. It's built from each object's <strong>current</strong> values, so it works wherever the object sits: <em>Slide In Left</em> slides from 200 px to the left back to where the object is now.</p>
+<table><thead><tr><th>Group</th><th>Presets</th></tr></thead><tbody><tr><td>Entrance</td><td>Fade In, Pop In, Slide In Left / Right / Up, Drop In</td></tr><tr><td>Exit</td><td>Fade Out, Pop Out, Slide Out Left / Down</td></tr><tr><td>Attention</td><td>Pulse, Heartbeat, Shake, Bounce, Wiggle, Spin, Flash</td></tr></tbody></table>
+<ul><li><strong>Fade</strong> animates whichever transparencies the object shows (background, text, image) and leaves an invisible background alone.</li><li><strong>Pop</strong>, <strong>Pulse</strong> and <strong>Heartbeat</strong> scale through a <strong>UIScale</strong>, which is added for you, so layouts don't move.</li><li>Applying a preset is one undo step. The keys are normal keys: move, retime or ease them like any other.</li></ul>
+<h3 id="your-own-presets">Your own presets<a class="anchor" href="#your-own-presets" aria-label="Link to this section">#</a></h3>
+<ol><li>Animate something you like, then <strong>select its keys</strong>.</li><li>In the Presets window, click <strong>SAVE SELECTED KEYS AS PRESET…</strong> (or <strong>KEY › Save Selected Keys as Preset…</strong>) and give it a name.</li><li>It appears under <strong>YOUR PRESETS</strong>. Right-click it there to delete it.</li></ol>
+<p>Positions, sizes and numbers are stored <strong>relative</strong> (as changes from the first key), so your preset also works on other objects. Colors, on/off values and text are stored as they are. Your presets are saved on your computer and are available in every place.</p>
+<h2 id="button-states">Button states<a class="anchor" href="#button-states" aria-label="Link to this section">#</a></h2>
+<p>Hover and press animations for <strong>TextButton / ImageButton</strong>, wired up for you with no scripting.</p>
+<p>Right-click a button's row › <strong>Button States…</strong> and set:</p>
+<table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>Hover size</td><td>1.06</td><td>Size while the mouse is over the button</td></tr><tr><td>Pressed size</td><td>0.94</td><td>Size while it's held down</td></tr><tr><td>Hover brighten</td><td>0.12</td><td>How much lighter the background gets on hover (0 = off)</td></tr><tr><td>Hover tilt</td><td>0</td><td>Rotation in degrees on hover</td></tr><tr><td>Speed</td><td>0.12</td><td>Seconds per change</td></tr></tbody></table>
+<p>KineticUI puts a small <strong>LocalScript named <code>KineticUI_ButtonStates</code></strong> inside the button. It runs automatically in game (StarterGui → PlayerGui). Its settings are <strong>attributes on that script</strong>, so you can tweak them later in the Properties panel. It scales through a UIScale and also reacts to gamepad selection.</p>
+<ul><li>Several picked buttons get button states at once.</li><li><strong>Remove Button States</strong> (same menu) deletes the script.</li></ul>
+<blockquote><p>The first time, Studio may ask you to allow <strong>Script Injection</strong> for KineticUI (Plugins › Manage Plugins). Plugins need it to create scripts.</p></blockquote>
+</article>
+<nav class="pager"><a class="prev" href="../docs/motion-paths.html"><small>Previous</small>← Motion paths & onion skin</a><a class="next" href="../docs/effects.html"><small>Next</small>Text, sprites & gradients →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#presets">Presets</a></li><li class="sub"><a href="#your-own-presets">Your own presets</a></li><li class=""><a href="#button-states">Button states</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js?v=1796125283"></script>
+</body>
+</html>

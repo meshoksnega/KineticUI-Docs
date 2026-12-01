@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.0.0
+
+The big one.
+
+- **[Presets](docs/presets.md):** one-click Fade In/Out, Pop, Slide, Drop, Pulse, Heartbeat, Shake, Bounce, Wiggle, Spin, Flash. **Save your own** from selected keys (P).
+- **[Button states](docs/presets.md#button-states):** hover / press animations for buttons, wired up automatically by a small LocalScript.
+- **[Onion skinning](docs/motion-paths.md#onion-skinning):** ghosts before and after the playhead (O).
+- **[Hold (constant) keys](docs/effects.md#hold-constant-keys):** values jump at the key instead of gliding (H).
+- **[Number counter](docs/effects.md#number-counter)** and **[text swap](docs/effects.md#text-swap)** tracks.
+- **[Sprite-sheet animation](docs/effects.md#sprite-sheet-animation)** for ImageLabels and ImageButtons.
+- **[Gradient animation](docs/effects.md#gradient-animation):** keyframe UIGradient colors and transparency.
+- **Copy / Paste Animation** between objects (also relative, in place), **Insert Saved Animation** at the playhead.
+- **Sounds on markers**, in the editor and in game. **`PlaySequence`** chains animations.
+- **[Remappable shortcuts](docs/shortcuts.md#changing-shortcuts)** in Home › KEYMAP.
+- **What's New** window after each update.
+- **Docs:** search box, better layout on phones.
+
 ## 1.3.2
 
 - **HELP menu:** links straight to every page of the [online documentation](https://meshoksnega.github.io/KineticUI-Docs/) and to the Discord.

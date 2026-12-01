@@ -10,13 +10,17 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/pygments.css">
+<link rel="stylesheet" href="../assets/style.css?v=1796125283">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796125283">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.2</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <div class="search" data-root="../">
+    <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
+    <div class="search-results" role="listbox"></div>
+  </div>
   <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
   <nav class="topnav">
     <a href="../docs/getting-started.html">Getting started</a>
@@ -28,7 +32,7 @@
   </nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html" class="active">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html" class="active">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths & onion skin</a></li><li><a href="../docs/presets.html">Presets & button states</a></li><li><a href="../docs/effects.html">Text, sprites & gradients</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
 <main class="content">
 <button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
 <article>
@@ -37,7 +41,7 @@
 <p>Opens first, and whenever you press <strong>HOME</strong>. Tabs: <strong>HOME · RECOVERY · KEYMAP · ABOUT</strong>. The ⚙ button opens Settings.</p>
 <figure class="shot-figure"><img src="../assets/screens/home.png" alt="The KineticUI Home screen" loading="lazy"><figcaption>The Home screen: your saved animations, their details, and a new animation.</figcaption></figure>
 <table><thead><tr><th>ANIMATIONS</th><th>DETAILS</th><th>NEW</th></tr></thead><tbody><tr><td>Your saved animations in this place. Search, click to select, double-click to open.</td><td>Length, FPS, frames, objects, keys, last change. <strong>OPEN</strong> / <strong>DELETE</strong> (click twice to confirm).</td><td>Name, length and FPS. <strong>NEW ANIMATION</strong> adds the GUI objects selected in the Explorer; <strong>NEW BLANK ANIMATION</strong> starts empty.</td></tr></tbody></table>
-<ul><li>If the name is already taken, the new animation is called <code>Name1</code>, <code>Name2</code>, … Nothing gets overwritten.</li><li>With unsaved changes, going Home asks <strong>SAVE / DON'T SAVE / CANCEL</strong>.</li><li><strong>RECOVERY</strong> lists automatic backups. See <a href="settings.html#recovery-backups">Settings, saves &amp; backups</a>.</li><li><strong>ABOUT</strong> shows the version, update status (<strong>CHECK NOW</strong>) and the Discord link.</li></ul>
+<ul><li>If the name is already taken, the new animation is called <code>Name1</code>, <code>Name2</code>, … Nothing gets overwritten.</li><li>With unsaved changes, going Home asks <strong>SAVE / DON'T SAVE / CANCEL</strong>.</li><li><strong>RECOVERY</strong> lists automatic backups. See <a href="settings.html#recovery-backups">Settings, saves &amp; backups</a>.</li><li><strong>KEYMAP</strong> lists every shortcut; click one to change it. See <a href="shortcuts.html#changing-shortcuts">Shortcuts</a>.</li><li><strong>ABOUT</strong> shows the version, update status (<strong>CHECK NOW</strong>) and the Discord link.</li></ul>
 <h2 id="timeline-window">Timeline window<a class="anchor" href="#timeline-window" aria-label="Link to this section">#</a></h2>
 <figure class="shot-figure"><img src="../assets/screens/timeline.png" alt="The KineticUI timeline window" loading="lazy"><figcaption>Top: tabs and menus. Left: the tree (objects and their properties). Right: the ruler and keys. Bottom: tools, playback and REC.</figcaption></figure>
 <h3 id="tree-left">Tree (left)<a class="anchor" href="#tree-left" aria-label="Link to this section">#</a></h3>
@@ -46,7 +50,7 @@
 <h3 id="timeline-right">Timeline (right)<a class="anchor" href="#timeline-right" aria-label="Link to this section">#</a></h3>
 <ul><li><strong>Ruler:</strong> click or drag to move the playhead. Right-click it for markers, the preview range and <strong>Set End Here</strong>.</li><li><strong>Keys:</strong> diamonds, joined by bars. Selected keys are highlighted. The object row shows a summary of all its keys.</li><li><strong>Selection box:</strong> with keys at two or more times selected, drag the box's left or right edge to stretch or squash them.</li><li><strong>End handle</strong> (purple, on the ruler): drag it to set the animation's length. There's no length limit; keying past the end extends it.</li><li><strong>Preview range:</strong> <code>[</code> and <code>]</code> brackets on the ruler. Playback stays inside them (editor only).</li></ul>
 <h3 id="bottom-toolbar">Bottom toolbar<a class="anchor" href="#bottom-toolbar" aria-label="Link to this section">#</a></h3>
-<table><thead><tr><th>Button</th><th>Does</th></tr></thead><tbody><tr><td>BOX</td><td>Box-select keys (B)</td></tr><tr><td>MOVE</td><td>Grab selected keys (G)</td></tr><tr><td>SCALE</td><td>Scale key times around the playhead (S)</td></tr><tr><td>KEY</td><td>Insert a keyframe for every property (I)</td></tr><tr><td>EASE</td><td>Easing editor for the selected keys (T)</td></tr><tr><td>PATH</td><td>Motion paths on/off</td></tr><tr><td>|◀ ◆◀ ▶ ▶◆ ▶| ■ ↻</td><td>Start, previous key, play/pause, next key, end, stop, loop</td></tr><tr><td>1×</td><td>Preview speed (0.1× … 2×, editor only)</td></tr><tr><td>time / length / FPS</td><td>Current time, animation length (type to change), frames per second</td></tr><tr><td>REC</td><td>Auto-key on/off</td></tr></tbody></table>
+<table><thead><tr><th>Button</th><th>Does</th></tr></thead><tbody><tr><td>BOX</td><td>Box-select keys (B)</td></tr><tr><td>MOVE</td><td>Grab selected keys (G)</td></tr><tr><td>SCALE</td><td>Scale key times around the playhead (S)</td></tr><tr><td>KEY</td><td>Insert a keyframe for every property (I)</td></tr><tr><td>EASE</td><td>Easing editor for the selected keys (T)</td></tr><tr><td>PATH</td><td>Motion paths on/off</td></tr><tr><td>ONION</td><td><a href="motion-paths.html#onion-skinning">Onion skinning</a> on/off (O)</td></tr><tr><td>PRESETS</td><td><a href="presets.html">Preset library</a> (P)</td></tr><tr><td>|◀ ◆◀ ▶ ▶◆ ▶| ■ ↻</td><td>Start, previous key, play/pause, next key, end, stop, loop</td></tr><tr><td>1×</td><td>Preview speed (0.1× … 2×, editor only)</td></tr><tr><td>time / length / FPS</td><td>Current time, animation length (type to change), frames per second</td></tr><tr><td>REC</td><td>Auto-key on/off</td></tr></tbody></table>
 <p>The hint bar at the bottom right describes whatever you hover.</p>
 <h3 id="help-menu">HELP menu<a class="anchor" href="#help-menu" aria-label="Link to this section">#</a></h3>
 <p><strong>HELP</strong> links straight to each page of this documentation and to the Discord. Plugins can't open a browser, so the link appears in a box: it's already selected, so press <strong>Ctrl+C</strong> and paste it into your browser.</p>
@@ -64,8 +68,8 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v1.3.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=1796125283"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@ DOCS = ROOT / "docs"
 
 SITE = {
     "name": "KineticUI",
-    "version": "1.3.2",
+    "version": "2.0.0",
     "store": "https://create.roblox.com/store/asset/124356921410313",
     "discord": "https://discord.gg/haRrghsgxS",
     "description": "KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.",
@@ -44,7 +44,9 @@ PAGES = [
     ("interface.md", "The interface"),
     ("animating.md", "Animating"),
     ("graph-editor.md", "Graph editor"),
-    ("motion-paths.md", "Motion paths"),
+    ("motion-paths.md", "Motion paths & onion skin"),
+    ("presets.md", "Presets & button states"),
+    ("effects.md", "Text, sprites & gradients"),
     ("particles.md", "UI particles"),
     ("exporting.md", "Exporting & runtime API"),
     ("shortcuts.md", "Shortcuts"),
@@ -52,6 +54,11 @@ PAGES = [
     ("settings.md", "Settings, saves & backups"),
     ("troubleshooting.md", "Troubleshooting"),
 ]
+
+
+# Changes on every build, so browsers fetch fresh CSS/JS after an update.
+import time as _time
+ASSET_VERSION = str(int(_time.time()))
 
 
 def out_name(md_name: str) -> str:
@@ -311,6 +318,10 @@ def topbar(root: str, active: str) -> str:
     return f"""
 <header class="topbar">
   <a class="brand" href="{root}index.html"><img src="{root}assets/icon.png" alt=""> KineticUI <span class="ver">v{SITE['version']}</span></a>
+  <div class="search" data-root="{root}">
+    <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
+    <div class="search-results" role="listbox"></div>
+  </div>
   <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
   <nav class="topnav">
     {nav('docs/getting-started.html', 'Getting started', 'start')}
@@ -344,8 +355,8 @@ def head(title: str, root: str, description: str) -> str:
 <meta property="og:image" content="{root}assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="{root}assets/icon.png">
-<link rel="stylesheet" href="{root}assets/style.css">
-<link rel="stylesheet" href="{root}assets/pygments.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={ASSET_VERSION}">
+<link rel="stylesheet" href="{root}assets/pygments.css?v={ASSET_VERSION}">
 </head>"""
 
 
@@ -406,7 +417,7 @@ def doc_page(md_path: Path, out_path: Path, root: str, current: str, active_top:
 {toc}
 </div>
 {footer(root)}
-<script src="{root}assets/site.js"></script>
+<script src="{root}assets/site.js?v={ASSET_VERSION}"></script>
 </body>
 </html>
 """
@@ -421,12 +432,15 @@ FEATURES = [
     ("Timeline & auto-key", "Move your GUI in the viewport and keys appear. Summary rows, markers and no length limit."),
     ("Graph editor", "Value curves with custom bezier handles. Zoom time and values separately, like Blender."),
     ("Motion paths", "See where things travel, right over your GUI. Drag points to reshape the path."),
-    ("Blender shortcuts", "G to grab, S to scale, I to key, T for easing, Shift+D to duplicate, B to box select."),
     ("Key tools", "Reverse, mirror (bounce back), repeat (loop), stagger and stretch the selected keys."),
     ("Modifiers & particles", "Animate UIStroke, UIGradient, UICorner, UIScale and UI Particles with a full emitter editor."),
-    ("Typewriter & multi-edit", "One-click typewriter text. Pick several objects and edit them all at once."),
-    ("Two kinds of export", "A tiny runtime with loop, speed, reverse, ping-pong and relative playback, or plain TweenService code."),
-    ("Safe by default", "Previewing never changes your GUI for good. Autosave backups and recovery are built in."),
+    ("Presets", "Fade, Pop, Slide, Shake, Bounce, Pulse, Spin… in one click. Save your own and reuse them anywhere."),
+    ("Button states", "Hover and press animations for buttons, wired up automatically. No scripting."),
+    ("Onion skinning", "Ghosts before and after the playhead show your spacing, like traditional animation."),
+    ("Text, sprites & gradients", "Typewriter, number counters, text swaps, sprite sheets and animated gradients."),
+    ("Edit many at once", "Pick several objects and edit them together. Copy whole animations between objects."),
+    ("Two kinds of export", "A tiny runtime with loop, speed, reverse, ping-pong, sequences and relative playback, or plain TweenService code."),
+    ("Blender shortcuts, your way", "G, S, I, T, Shift+D, B… and you can remap every key. Themes, fonts, autosave and recovery built in."),
 ]
 
 
@@ -526,7 +540,7 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 })""",
   <div class="hero actions" style="padding:0;background:none"><a class="btn primary" href="{SITE['store']}">Get the plugin</a> <a class="btn" href="{SITE['discord']}">Join the Discord</a></div>
 </section>
 {footer("")}
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={ASSET_VERSION}"></script>
 </body>
 </html>
 """
@@ -537,7 +551,9 @@ DOC_BLURBS = {
     "interface.md": "The Home screen, timeline, tree, toolbar and window modes.",
     "animating.md": "Keys, easing, properties, markers, key tools and typewriter.",
     "graph-editor.md": "Curves, bezier handles and Blender-style zooming.",
-    "motion-paths.md": "See and drag movement right in the viewport.",
+    "motion-paths.md": "See and drag movement in the viewport, plus onion skinning.",
+    "presets.md": "One-click animations, your own presets and auto-wired button states.",
+    "effects.md": "Hold keys, typewriter, number counter, text swap, sprite sheets, gradients.",
     "particles.md": "The UI particles editor, presets and burst tracks.",
     "exporting.md": "Play(), options, controllers and TweenService export.",
     "shortcuts.md": "Every key and mouse action on one page.",
@@ -545,6 +561,52 @@ DOC_BLURBS = {
     "settings.md": "Settings, saves, recovery backups and updates.",
     "troubleshooting.md": "Common problems and how to fix them.",
 }
+
+
+def plain(text: str) -> str:
+    """Markdown line -> plain text for the search index."""
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"[`*_>|#]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def search_entries(md_path: Path, url: str) -> list[dict]:
+    """One entry per page section (h1 intro, then each h2/h3)."""
+    entries: list[dict] = []
+    page_title = ""
+    heading, anchor, buf = "", "", []
+    in_code = False
+
+    def flush() -> None:
+        body = " ".join(b for b in buf if b)
+        if heading or body:
+            entries.append({
+                "t": page_title,
+                "h": heading,
+                "u": url + (("#" + anchor) if anchor else ""),
+                "x": body[:600],
+            })
+
+    for line in md_path.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code or re.match(r"^\[←", line.strip()):
+            continue
+        h = re.match(r"^(#{1,3})\s+(.*)$", line)
+        if h:
+            level, text = len(h.group(1)), plain(h.group(2))
+            if level == 1:
+                page_title = text
+                continue
+            flush()
+            heading, anchor, buf = text, slugify(h.group(2)), []
+            continue
+        buf.append(plain(line))
+    flush()
+    return entries
 
 
 def main() -> None:
@@ -569,6 +631,15 @@ def main() -> None:
     )
     (ROOT / "index.html").write_text(landing(cards), encoding="utf-8")
     print("built index.html")
+
+    # Search index for the search box (paths relative to the site root).
+    import json
+    index: list[dict] = []
+    for md, _ in PAGES:
+        index += search_entries(DOCS / md, "docs/" + out_name(md))
+    index += search_entries(ROOT / "CHANGELOG.md", "changelog.html")
+    (ROOT / "assets" / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    print(f"built assets/search.json ({len(index)} sections)")
 
 
 if __name__ == "__main__":

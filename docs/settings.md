@@ -26,6 +26,7 @@ Stored **per user on your computer** (Studio plugin settings), not in the place,
 - motion paths on/off
 - tree width and timeline zoom
 - window mode, position and size
+- your shortcuts (Home › KEYMAP) and your presets
 - recovery backups
 
 If you install from a file, keep the file name `KineticUI.rbxmx` when updating. Studio stores a file plugin's settings under its file name. (Switching between the file and the Creator Store version starts with default settings once.)
@@ -62,6 +63,6 @@ About 5 seconds after Studio starts, KineticUI checks whether a newer version is
 - Turn checks off in **Settings › UPDATES**.
 - Creator Store installs update themselves. File installs: replace `KineticUI.rbxmx` (same name) and restart Studio.
 
-The first launch of a new version prints `[KineticUI] Updated … Your settings, saves and recovery backups were kept.` in Output.
+The first time you open the editor after an update, a **What's New** window lists the changes (once per version). Output also prints `[KineticUI] Updated … Your settings, saves and recovery backups were kept.`
 
 [← Documentation index](README.md)

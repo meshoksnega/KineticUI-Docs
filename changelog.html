@@ -10,13 +10,17 @@
 <meta property="og:image" content="assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/pygments.css">
+<link rel="stylesheet" href="assets/style.css?v=1796125283">
+<link rel="stylesheet" href="assets/pygments.css?v=1796125283">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="index.html"><img src="assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.2</span></a>
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <div class="search" data-root="">
+    <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
+    <div class="search-results" role="listbox"></div>
+  </div>
   <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
   <nav class="topnav">
     <a href="docs/getting-started.html">Getting started</a>
@@ -28,11 +32,14 @@
   </nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="docs/index.html">Overview</a></li><li><a href="docs/getting-started.html">Getting started</a></li><li><a href="docs/interface.html">The interface</a></li><li><a href="docs/animating.html">Animating</a></li><li><a href="docs/graph-editor.html">Graph editor</a></li><li><a href="docs/motion-paths.html">Motion paths</a></li><li><a href="docs/particles.html">UI particles</a></li><li><a href="docs/exporting.html">Exporting & runtime API</a></li><li><a href="docs/shortcuts.html">Shortcuts</a></li><li><a href="docs/themes.html">Themes & fonts</a></li><li><a href="docs/settings.html">Settings, saves & backups</a></li><li><a href="docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="changelog.html" class="active">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="docs/index.html">Overview</a></li><li><a href="docs/getting-started.html">Getting started</a></li><li><a href="docs/interface.html">The interface</a></li><li><a href="docs/animating.html">Animating</a></li><li><a href="docs/graph-editor.html">Graph editor</a></li><li><a href="docs/motion-paths.html">Motion paths & onion skin</a></li><li><a href="docs/presets.html">Presets & button states</a></li><li><a href="docs/effects.html">Text, sprites & gradients</a></li><li><a href="docs/particles.html">UI particles</a></li><li><a href="docs/exporting.html">Exporting & runtime API</a></li><li><a href="docs/shortcuts.html">Shortcuts</a></li><li><a href="docs/themes.html">Themes & fonts</a></li><li><a href="docs/settings.html">Settings, saves & backups</a></li><li><a href="docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="changelog.html" class="active">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
 <main class="content">
 <button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
 <article>
 <h1 id="changelog">Changelog</h1>
+<h2 id="200">2.0.0<a class="anchor" href="#200" aria-label="Link to this section">#</a></h2>
+<p>The big one.</p>
+<ul><li><strong><a href="docs/presets.html">Presets</a>:</strong> one-click Fade In/Out, Pop, Slide, Drop, Pulse, Heartbeat, Shake, Bounce, Wiggle, Spin, Flash. <strong>Save your own</strong> from selected keys (P).</li><li><strong><a href="docs/presets.html#button-states">Button states</a>:</strong> hover / press animations for buttons, wired up automatically by a small LocalScript.</li><li><strong><a href="docs/motion-paths.html#onion-skinning">Onion skinning</a>:</strong> ghosts before and after the playhead (O).</li><li><strong><a href="docs/effects.html#hold-constant-keys">Hold (constant) keys</a>:</strong> values jump at the key instead of gliding (H).</li><li><strong><a href="docs/effects.html#number-counter">Number counter</a></strong> and <strong><a href="docs/effects.html#text-swap">text swap</a></strong> tracks.</li><li><strong><a href="docs/effects.html#sprite-sheet-animation">Sprite-sheet animation</a></strong> for ImageLabels and ImageButtons.</li><li><strong><a href="docs/effects.html#gradient-animation">Gradient animation</a>:</strong> keyframe UIGradient colors and transparency.</li><li><strong>Copy / Paste Animation</strong> between objects (also relative, in place), <strong>Insert Saved Animation</strong> at the playhead.</li><li><strong>Sounds on markers</strong>, in the editor and in game. <strong><code>PlaySequence</code></strong> chains animations.</li><li><strong><a href="docs/shortcuts.html#changing-shortcuts">Remappable shortcuts</a></strong> in Home › KEYMAP.</li><li><strong>What's New</strong> window after each update.</li><li><strong>Docs:</strong> search box, better layout on phones.</li></ul>
 <h2 id="132">1.3.2<a class="anchor" href="#132" aria-label="Link to this section">#</a></h2>
 <ul><li><strong>HELP menu:</strong> links straight to every page of the <a href="https://meshoksnega.github.io/KineticUI-Docs/">online documentation</a> and to the Discord.</li><li><strong>Home › ABOUT</strong> shows the documentation and Discord links.</li></ul>
 <h2 id="131">1.3.1<a class="anchor" href="#131" aria-label="Link to this section">#</a></h2>
@@ -44,13 +51,13 @@
 </article>
 
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#132">1.3.2</a></li><li class=""><a href="#131">1.3.1</a></li><li class=""><a href="#130">1.3.0</a></li><li class=""><a href="#12">1.2</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#200">2.0.0</a></li><li class=""><a href="#132">1.3.2</a></li><li class=""><a href="#131">1.3.1</a></li><li class=""><a href="#130">1.3.0</a></li><li class=""><a href="#12">1.2</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="index.html">Home</a> <a href="docs/index.html">Docs</a> <a href="changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v1.3.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=1796125283"></script>
 </body>
 </html>

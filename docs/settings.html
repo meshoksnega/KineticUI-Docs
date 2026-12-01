@@ -10,13 +10,17 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/pygments.css">
+<link rel="stylesheet" href="../assets/style.css?v=1796125283">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796125283">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.2</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v2.0.0</span></a>
+  <div class="search" data-root="../">
+    <input type="search" placeholder="Search docs…  ( / )" aria-label="Search the documentation" autocomplete="off">
+    <div class="search-results" role="listbox"></div>
+  </div>
   <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
   <nav class="topnav">
     <a href="../docs/getting-started.html">Getting started</a>
@@ -28,7 +32,7 @@
   </nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html" class="active">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths & onion skin</a></li><li><a href="../docs/presets.html">Presets & button states</a></li><li><a href="../docs/effects.html">Text, sprites & gradients</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html" class="active">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
 <main class="content">
 <button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
 <article>
@@ -39,7 +43,7 @@
 <table><thead><tr><th>Section</th><th>Settings</th></tr></thead><tbody><tr><td>Theme</td><td>Theme, accent color, your themes, theme packs</td></tr><tr><td>Window</td><td>Viewport overlay or Studio dock, floating tooltips, font</td></tr><tr><td>Keys &amp; easing</td><td>Default easing style and direction, snap, auto-key, graph normalize</td></tr><tr><td>New animations</td><td>Default FPS and length</td></tr><tr><td>Backups</td><td>Recovery autosave interval (off, 30 s, 1 m, 2 m, 5 m)</td></tr><tr><td>Updates</td><td>Check for updates, skipped version</td></tr><tr><td>Reset</td><td>Restore every default</td></tr></tbody></table>
 <h2 id="what-gets-remembered">What gets remembered<a class="anchor" href="#what-gets-remembered" aria-label="Link to this section">#</a></h2>
 <p>Stored <strong>per user on your computer</strong> (Studio plugin settings), not in the place, so they survive restarting Studio and updating KineticUI:</p>
-<ul><li>everything in Settings</li><li>snap, auto-key and loop toggles</li><li>motion paths on/off</li><li>tree width and timeline zoom</li><li>window mode, position and size</li><li>recovery backups</li></ul>
+<ul><li>everything in Settings</li><li>snap, auto-key and loop toggles</li><li>motion paths on/off</li><li>tree width and timeline zoom</li><li>window mode, position and size</li><li>your shortcuts (Home › KEYMAP) and your presets</li><li>recovery backups</li></ul>
 <p>If you install from a file, keep the file name <code>KineticUI.rbxmx</code> when updating. Studio stores a file plugin's settings under its file name. (Switching between the file and the Creator Store version starts with default settings once.)</p>
 <h2 id="saves">Saves<a class="anchor" href="#saves" aria-label="Link to this section">#</a></h2>
 <p><strong>Save</strong> (⤓ or <strong>FILE › Save</strong>) stores the animation <strong>in the place</strong>:</p>
@@ -53,7 +57,7 @@
 <p>About 5 seconds after Studio starts, KineticUI checks whether a newer version is out.</p>
 <ul><li>If there is one, the editor shows <strong>Update available</strong> with what's new and the Discord link (click the link, then <strong>Ctrl+C</strong>).
 <ul><li><strong>LATER</strong> reminds you next time.</li><li><strong>SKIP THIS VERSION</strong> stays quiet until the next one. Undo it in <strong>Settings › UPDATES › REMIND ME</strong>.</li></ul></li><li><strong>Home › ABOUT</strong> shows the status and has <strong>CHECK NOW</strong>.</li><li>Turn checks off in <strong>Settings › UPDATES</strong>.</li><li>Creator Store installs update themselves. File installs: replace <code>KineticUI.rbxmx</code> (same name) and restart Studio.</li></ul>
-<p>The first launch of a new version prints <code>[KineticUI] Updated … Your settings, saves and recovery backups were kept.</code> in Output.</p>
+<p>The first time you open the editor after an update, a <strong>What's New</strong> window lists the changes (once per version). Output also prints <code>[KineticUI] Updated … Your settings, saves and recovery backups were kept.</code></p>
 </article>
 <nav class="pager"><a class="prev" href="../docs/themes.html"><small>Previous</small>← Themes & fonts</a><a class="next" href="../docs/troubleshooting.html"><small>Next</small>Troubleshooting →</a></nav>
 </main>
@@ -62,8 +66,8 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v1.3.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v2.0.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=1796125283"></script>
 </body>
 </html>
