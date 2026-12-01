@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+
+- **HELP menu:** links straight to every page of the [online documentation](https://meshoksnega.github.io/KineticUI-Docs/) and to the Discord.
+- **Home › ABOUT** shows the documentation and Discord links.
+
 ## 1.3.1
 
 - **Fixed:** right-clicking empty space on the Home screen opened the timeline's key menu behind it.

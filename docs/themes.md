@@ -2,6 +2,9 @@
 
 Open **Settings** (⚙) › **THEME**. Each card is a live miniature of the editor.
 
+![The theme gallery in Settings](../assets/screens/themes.png)
+*Built-in themes, your own themes (extensions), and a theme pack (DLC) with its own section.*
+
 ## Built-in themes
 
 | Theme | Look |

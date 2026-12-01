@@ -2,6 +2,9 @@
 
 Open it with the **GRAPH** tab, **Tab**, or **VIEW › Graph Editor**.
 
+![The graph editor with Position curves](../assets/screens/graph-editor.png)
+*Position split into X/Y scale and offset curves, normalized. Selected keys are blue; the grey dots are bezier handles.*
+
 ## Curves
 
 Every animated property is drawn as a value-over-time curve. Compound values get one curve per axis or channel:

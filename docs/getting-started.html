@@ -16,7 +16,7 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.2</span></a>
   <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
   <nav class="topnav">
     <a href="../docs/getting-started.html" class="active">Getting started</a>
@@ -40,7 +40,8 @@
 <p>(In Studio: <strong>Plugins › Plugins Folder</strong> opens it.) Restart Studio. When you update, replace the file and <strong>keep the same file name</strong>, so your preferences carry over.</p>
 <blockquote><p>Use one or the other. Having both installed gives you two KineticUI buttons.</p></blockquote>
 <h2 id="your-first-animation">Your first animation<a class="anchor" href="#your-first-animation" aria-label="Link to this section">#</a></h2>
-<ol><li><strong>Make something to animate.</strong> In <strong>StarterGui</strong>, add a <strong>ScreenGui</strong> and put a <strong>Frame</strong> in it.</li><li><strong>Open KineticUI</strong> with its toolbar button. The <strong>Home</strong> screen opens.</li><li><strong>Select the Frame</strong> in the Explorer. Home says <em>1 GUI OBJECT SELECTED</em>.</li><li>Type a name (for example <code>PopIn</code>), keep <strong>2.00</strong> seconds and <strong>30 FPS</strong>, then press <strong>NEW ANIMATION</strong>.</li><li>The timeline opens with the Frame and its properties (Position, Size, Rotation, transparency, color…).</li><li><strong>Key the start:</strong> with the playhead at frame 0, press <strong>I</strong> (insert keyframe). Every property gets a key.</li><li><strong>Key the end:</strong> click the ruler at frame 15 to move the playhead. With <strong>REC</strong> on (auto-key, the default), move or resize the Frame in the viewport. Keys appear automatically.</li><li>Press <strong>Space</strong> to play. Press <strong>T</strong> with keys selected to change the easing (for example <em>Back Out</em> for a bouncy pop).</li><li><strong>Save:</strong> the ⤓ button or <strong>FILE › Save</strong>. Saves live in your place, in <code>ServerStorage › KineticUI Saves</code>.</li></ol>
+<ol><li><strong>Make something to animate.</strong> In <strong>StarterGui</strong>, add a <strong>ScreenGui</strong> and put a <strong>Frame</strong> in it.</li><li><strong>Open KineticUI</strong> with its toolbar button. The <strong>Home</strong> screen opens.</li><li><strong>Select the Frame</strong> in the Explorer. Home says <em>1 GUI OBJECT SELECTED</em>.</li><li>Type a name (for example <code>PopIn</code>), keep <strong>2.00</strong> seconds and <strong>30 FPS</strong>, then press <strong>NEW ANIMATION</strong>.</li><li>The timeline opens with the Frame and its properties (Position, Size, Rotation, transparency, color…).
+<figure class="shot-figure"><img src="../assets/screens/timeline.png" alt="A new animation in the timeline" loading="lazy"></figure></li><li><strong>Key the start:</strong> with the playhead at frame 0, press <strong>I</strong> (insert keyframe). Every property gets a key.</li><li><strong>Key the end:</strong> click the ruler at frame 15 to move the playhead. With <strong>REC</strong> on (auto-key, the default), move or resize the Frame in the viewport. Keys appear automatically.</li><li>Press <strong>Space</strong> to play. Press <strong>T</strong> with keys selected to change the easing (for example <em>Back Out</em> for a bouncy pop).</li><li><strong>Save:</strong> the ⤓ button or <strong>FILE › Save</strong>. Saves live in your place, in <code>ServerStorage › KineticUI Saves</code>.</li></ol>
 <p>Previewing never changes your GUI for good. Stop, going Home or closing the window puts every value back.</p>
 <h2 id="play-it-in-your-game">Play it in your game<a class="anchor" href="#play-it-in-your-game" aria-label="Link to this section">#</a></h2>
 <ol><li><strong>FILE › Export to ReplicatedStorage</strong>. This creates a ModuleScript named after your animation.</li><li>Add a <strong>LocalScript</strong> (for example in StarterPlayerScripts):</li></ol>
@@ -67,7 +68,7 @@
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
-  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+  <p>KineticUI v1.3.2 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
 <script src="../assets/site.js"></script>
 </body>

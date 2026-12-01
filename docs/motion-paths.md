@@ -2,6 +2,9 @@
 
 Every object with **2 or more Position keys** shows the path its **center** travels, drawn right over your GUI in the viewport while the editor is open.
 
+![A motion path over a Frame in the viewport, next to the timeline](../assets/screens/motion-path.webp)
+*A curved path with keys at frames 0, 15, 30, 45 and 60. The selected key (45) is highlighted in both the viewport and the timeline.*
+
 ## Reading a path
 
 | Mark | Meaning |

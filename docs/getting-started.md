@@ -21,6 +21,8 @@
 3. **Select the Frame** in the Explorer. Home says *1 GUI OBJECT SELECTED*.
 4. Type a name (for example `PopIn`), keep **2.00** seconds and **30 FPS**, then press **NEW ANIMATION**.
 5. The timeline opens with the Frame and its properties (Position, Size, Rotation, transparency, color…).
+
+   ![A new animation in the timeline](../assets/screens/timeline.png)
 6. **Key the start:** with the playhead at frame 0, press **I** (insert keyframe). Every property gets a key.
 7. **Key the end:** click the ruler at frame 15 to move the playhead. With **REC** on (auto-key, the default), move or resize the Frame in the viewport. Keys appear automatically.
 8. Press **Space** to play. Press **T** with keys selected to change the easing (for example *Back Out* for a bouncy pop).

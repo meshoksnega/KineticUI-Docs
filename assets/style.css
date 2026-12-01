@@ -153,6 +153,25 @@ kbd {
   border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px;
 }
 
+/* Screenshots in the docs */
+.shot-figure { margin: 22px 0 26px; }
+.shot-figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  background: var(--panel);
+}
+.shot-figure figcaption { margin-top: 10px; color: var(--text-muted); font-size: 14px; text-align: center; }
+
+/* Landing page tour (screenshot + text, alternating) */
+.tour { display: grid; gap: 70px; }
+.tour .split img {
+  display: block; width: 100%; border-radius: 12px; border: 1px solid var(--border);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.tour .split.flip > :first-child { order: 2; }
+@media (max-width: 860px) { .tour .split.flip > :first-child { order: 0; } }
+
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; max-width: 780px; }
 .pager a {
   flex: 1; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius);

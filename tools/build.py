@@ -31,7 +31,7 @@ DOCS = ROOT / "docs"
 
 SITE = {
     "name": "KineticUI",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "store": "https://create.roblox.com/store/asset/124356921410313",
     "discord": "https://discord.gg/haRrghsgxS",
     "description": "KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.",
@@ -101,6 +101,12 @@ def inline(text: str) -> str:
 
     text = re.sub(r"</?(?:b|br|kbd|img|sub|sup)\b[^>]*>", keep_tag, text)
     text = html.escape(text, quote=False)
+    # Images: ![alt](src)  (before links, which share the [..](..) syntax)
+    text = re.sub(
+        r"!\[([^\]]*)\]\(([^)\s]+)\)",
+        lambda m: f'<img src="{html.escape(m.group(2))}" alt="{m.group(1)}" loading="lazy">',
+        text,
+    )
     text = re.sub(
         r"\[([^\]]+)\]\(([^)\s]+)\)",
         lambda m: f'<a href="{html.escape(rewrite_link(m.group(2)))}">{m.group(1)}</a>',
@@ -223,7 +229,15 @@ class Doc:
                     break
                 para.append(s)
                 i += 1
-            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            text = inline(" ".join(para))
+            # A paragraph that is only an image becomes a figure; a following
+            # *italic* line in the same paragraph becomes its caption.
+            fig = re.match(r'^(<img [^>]+>)\s*(?:<em>(.*)</em>)?$', text)
+            if fig:
+                caption = f"<figcaption>{fig.group(2)}</figcaption>" if fig.group(2) else ""
+                out.append(f'<figure class="shot-figure">{fig.group(1)}{caption}</figure>')
+            else:
+                out.append("<p>" + text + "</p>")
         return "\n".join(out)
 
     def table(self, rows: list[str]) -> str:
@@ -443,12 +457,44 @@ Anim.PlayBatch({ card1, card2, card3 }, { Stagger = 0.06 })""",
   </div>
   <p class="meta">v{SITE['version']} · Roblox Studio plugin · <a href="{SITE['discord']}">Join the Discord</a></p>
 </section>
-<div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screenshot-timeline.png" alt="KineticUI timeline next to an animated Frame in Roblox Studio"></div></div>
+<div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screens/motion-path.webp" alt="KineticUI: a motion path drawn over a Frame in the Roblox Studio viewport, next to the timeline"></div></div>
 
 <section class="section">
   <h2>Everything you need to animate UI</h2>
   <p class="lead">Built for Roblox GUI from the ground up, with the tools animators know.</p>
   <div class="grid features">{feats}</div>
+</section>
+
+<section class="section tour">
+  <div class="split">
+    <div>
+      <h2>A real graph editor</h2>
+      <p>Every property as a curve. Drag keys, pull bezier handles for custom easing, and zoom time and values separately, just like Blender.</p>
+      <ul>
+        <li>Per-axis curves for Position, Size and colors</li>
+        <li>Bezier presets, or shape your own</li>
+        <li>Normalize to compare very different values</li>
+      </ul>
+      <p><a href="docs/graph-editor.html">Graph editor guide →</a></p>
+    </div>
+    <div><img src="assets/screens/graph-editor.png" alt="The KineticUI graph editor" loading="lazy"></div>
+  </div>
+  <div class="split flip">
+    <div>
+      <h2>Make it yours</h2>
+      <p>Seven built-in themes, your own themes made from simple color attributes, and theme packs you can share or sell as DLC. Pick a font that suits you.</p>
+      <p><a href="docs/themes.html">Themes &amp; fonts →</a></p>
+    </div>
+    <div><img src="assets/screens/themes.png" alt="The KineticUI theme gallery" loading="lazy"></div>
+  </div>
+  <div class="split">
+    <div>
+      <h2>Home for every animation</h2>
+      <p>All your animations saved in the place, with search, details and one-click new animations. Automatic backups mean you never lose work.</p>
+      <p><a href="docs/interface.html">Tour the interface →</a></p>
+    </div>
+    <div><img src="assets/screens/home.png" alt="The KineticUI Home screen" loading="lazy"></div>
+  </div>
 </section>
 
 <section class="section">

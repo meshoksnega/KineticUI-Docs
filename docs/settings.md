@@ -4,6 +4,9 @@
 
 Open with **⚙** (timeline or Home top bar) or **SETTINGS › All Settings…**. Settings open in their **own window**, so your animation stays exactly as it is.
 
+![The Settings window](../assets/screens/settings.png)
+*The Settings window (theme gallery above, scrolled out of view). Every change applies instantly.*
+
 | Section | Settings |
 | --- | --- |
 | Theme | Theme, accent color, your themes, theme packs |

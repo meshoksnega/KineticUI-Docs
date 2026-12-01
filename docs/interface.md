@@ -4,6 +4,9 @@
 
 Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP · ABOUT**. The ⚙ button opens Settings.
 
+![The KineticUI Home screen](../assets/screens/home.png)
+*The Home screen: your saved animations, their details, and a new animation.*
+
 | ANIMATIONS | DETAILS | NEW |
 | --- | --- | --- |
 | Your saved animations in this place. Search, click to select, double-click to open. | Length, FPS, frames, objects, keys, last change. **OPEN** / **DELETE** (click twice to confirm). | Name, length and FPS. **NEW ANIMATION** adds the GUI objects selected in the Explorer; **NEW BLANK ANIMATION** starts empty. |
@@ -15,18 +18,8 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
 
 ## Timeline window
 
-```
-┌ logo  HOME  TIMELINE  GRAPH │ FILE  EDIT  KEY  TRACK  VIEW  SETTINGS  HELP  ⚙ ─ ✕ ┐
-│ TREE (objects + properties)      │ RULER (frames, markers, preview range)      │
-│  + [name]                        │                                              │
-│  ▾ F FRAME        〜 + ✓ ×       │  ◆────────◆        summary row               │
-│     POSITION   0.5+0 0.5+0 ◇ ✓   │  ◇────────◇        property keys             │
-│     SIZE       0+100 0+100 ◇ ✓   │                                              │
-│  UC UICORNER          + ⚙        │                                              │
-├──────────────────────────────────┴──────────────────────────────────────────────┤
-│ BOX MOVE SCALE KEY EASE PATH │ |◀ ◆◀ ▶ ▶◆ ▶| ■ ↻ 1× │ 00:00.00 / 2.00  30 FPS  REC │
-└──────────────────────────────────────────────────────────────────────────────────┘
-```
+![The KineticUI timeline window](../assets/screens/timeline.png)
+*Top: tabs and menus. Left: the tree (objects and their properties). Right: the ruler and keys. Bottom: tools, playback and REC.*
 
 ### Tree (left)
 
