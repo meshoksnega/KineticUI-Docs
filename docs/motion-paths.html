@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion paths · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Motion paths · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html" class="active">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="motion-paths">Motion paths</h1>
+<p>Every object with <strong>2 or more Position keys</strong> shows the path its <strong>center</strong> travels, drawn right over your GUI in the viewport while the editor is open.</p>
+<h2 id="reading-a-path">Reading a path<a class="anchor" href="#reading-a-path" aria-label="Link to this section">#</a></h2>
+<table><thead><tr><th>Mark</th><th>Meaning</th></tr></thead><tbody><tr><td>◆ diamond (with frame number)</td><td>A key</td></tr><tr><td>＋ circle</td><td>Halfway between two keys</td></tr><tr><td>◎ ring</td><td>Where the object is at the playhead</td></tr><tr><td>· white ticks</td><td>One per frame: close together = slow, far apart = fast</td></tr></tbody></table>
+<h2 id="editing">Editing<a class="anchor" href="#editing" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Drag a ◆</strong> to move that key's position. Click it (without dragging) to jump the playhead there.</li><li><strong>Drag a ＋</strong> to add a new key there and bend the path in one move.</li><li><strong>Drag the ◎ ring</strong> to move the object at the current frame. A key is added if there isn't one.</li><li>Hold <strong>Shift</strong> to move along one axis only.</li><li>Each drag is one undo step. Positions that use Scale only stay in Scale.</li></ul>
+<p>Handles grow when you hover them and can be grabbed from about 11 px away.</p>
+<h2 id="smooth-curved-paths">Smooth (curved) paths<a class="anchor" href="#smooth-curved-paths" aria-label="Link to this section">#</a></h2>
+<p>By default the object moves in straight lines between keys. Right-click the <strong>Position</strong> row (or the object row) › <strong>Smooth Motion Path (curved)</strong> to make it travel along a smooth curve through its keys. Add points with the ＋ handles to shape the curve. Exported animations play the curve exactly the same.</p>
+<h2 id="showing-and-hiding">Showing and hiding<a class="anchor" href="#showing-and-hiding" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>PATH</strong> in the bottom toolbar (or <strong>VIEW › Motion Paths</strong>) turns all paths on or off.</li><li>The <strong>〜</strong> icon on an object row hides or shows just that object's path.</li></ul>
+<p>Paths need an unsplit <strong>Position</strong> track (not split into axes) inside a ScreenGui.</p>
+</article>
+<nav class="pager"><a class="prev" href="../docs/graph-editor.html"><small>Previous</small>← Graph editor</a><a class="next" href="../docs/particles.html"><small>Next</small>UI particles →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#reading-a-path">Reading a path</a></li><li class=""><a href="#editing">Editing</a></li><li class=""><a href="#smooth-curved-paths">Smooth (curved) paths</a></li><li class=""><a href="#showing-and-hiding">Showing and hiding</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

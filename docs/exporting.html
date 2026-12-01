@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporting &amp; runtime API · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Exporting &amp; runtime API · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/exporting.html" class="active">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html" class="active">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="exporting--runtime-api">Exporting &amp; runtime API</h1>
+<p>KineticUI has two exports:</p>
+<table><thead><tr><th></th><th><strong>Module export</strong></th><th><strong>TweenService export</strong></th></tr></thead><tbody><tr><td>Menu</td><td>FILE › Export to ReplicatedStorage</td><td>FILE › Export as TweenService Code</td></tr><tr><td>Creates</td><td><code>ReplicatedStorage.&lt;Name&gt;</code></td><td><code>ReplicatedStorage.&lt;Name&gt;_Tweens</code></td></tr><tr><td>Contents</td><td>Animation data + a tiny player (no dependencies)</td><td>Plain <code>TweenService:Create</code> calls you can read and edit</td></tr><tr><td>Exact playback</td><td>Yes, including custom curves and smooth paths</td><td>Close: curves become the nearest easing</td></tr><tr><td>Loop, speed, reverse, ping-pong, relative, batch</td><td>Yes</td><td>No</td></tr></tbody></table>
+<p>Exporting again replaces the module. Muted objects and tracks are left out.</p>
+<h2 id="module-export">Module export<a class="anchor" href="#module-export" aria-label="Link to this section">#</a></h2>
+<pre class="highlight"><code><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">Anim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="py">ReplicatedStorage</span><span class="p">.</span><span class="py">MyAnimation</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">gui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">game</span><span class="p">.</span><span class="py">Players</span><span class="p">.</span><span class="py">LocalPlayer</span><span class="p">:</span><span class="nf">WaitForChild</span><span class="p">(</span><span class="s2">&quot;PlayerGui&quot;</span><span class="p">):</span><span class="nf">WaitForChild</span><span class="p">(</span><span class="s2">&quot;MainMenu&quot;</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">)</span>
+<span class="nv">controller</span><span class="p">.</span><span class="py">Completed</span><span class="p">:</span><span class="nf">Wait</span><span class="p">()</span>
+</code></pre>
+
+<h3 id="which-gui-to-pass">Which GUI to pass<a class="anchor" href="#which-gui-to-pass" aria-label="Link to this section">#</a></h3>
+<p>Objects are found by <strong>name, relative to the ScreenGui / SurfaceGui / BillboardGui</strong> that holds them (the root is printed in the module's header). Pass that GUI's runtime copy, which is usually the clone inside <strong>PlayerGui</strong>, not the one in StarterGui. Avoid two siblings with the same name.</p>
+<h3 id="animplaygui-options--controller"><code>Anim.Play(gui, options?)</code> → controller<a class="anchor" href="#animplaygui-options--controller" aria-label="Link to this section">#</a></h3>
+<table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Does</th></tr></thead><tbody><tr><td><code>Looped</code></td><td>boolean</td><td>false</td><td>Repeat forever</td></tr><tr><td><code>Speed</code></td><td>number</td><td>1</td><td>2 = twice as fast, 0.5 = half speed</td></tr><tr><td><code>StartTime</code></td><td>number</td><td>0</td><td>Start this many seconds in</td></tr><tr><td><code>Reverse</code></td><td>boolean</td><td>false</td><td>Play from the end to the start</td></tr><tr><td><code>PingPong</code></td><td>boolean</td><td>false</td><td>Forward, then backward (forever with <code>Looped</code>)</td></tr><tr><td><code>Delay</code></td><td>number</td><td>0</td><td>Seconds to wait before starting</td></tr><tr><td><code>Relative</code></td><td>boolean</td><td>false</td><td>Values become <strong>offsets from the GUI's current values</strong></td></tr></tbody></table>
+<pre class="highlight"><code><span></span><span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Looped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5</span><span class="w"> </span><span class="p">})</span>
+<span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Reverse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">PingPong</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Looped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">button</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Relative</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- one &quot;pop&quot; animation works on any button</span>
+</code></pre>
+
+<p><strong>Relative:</strong> Position, Size, Rotation, transparency and other numbers are added to where the object is now, so one animation can be reused anywhere. Colors and on/off values stay absolute.</p>
+<h3 id="controller">Controller<a class="anchor" href="#controller" aria-label="Link to this section">#</a></h3>
+<table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>controller:Stop()</code></td><td>Stop playing</td></tr><tr><td><code>controller:Pause()</code> / <code>controller:Resume()</code></td><td>Pause and continue</td></tr><tr><td><code>controller:IsPlaying()</code></td><td><code>true</code> while playing</td></tr><tr><td><code>controller:GetTime()</code></td><td>Current time in seconds</td></tr><tr><td><code>controller.Completed</code></td><td>Fires when it finishes (not while looping)</td></tr><tr><td><code>controller.MarkerReached</code></td><td>Fires <code>(name)</code> at every <a href="animating.html#markers">marker</a>, in both directions</td></tr></tbody></table>
+<pre class="highlight"><code><span></span><span class="nv">controller</span><span class="p">.</span><span class="py">MarkerReached</span><span class="p">:</span><span class="nf">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">name</span><span class="p">)</span>
+<span class="w">	</span><span class="kr">if</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;Impact&quot;</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">		</span><span class="nv">script</span><span class="p">.</span><span class="py">Hit</span><span class="p">:</span><span class="nf">Play</span><span class="p">()</span>
+<span class="w">	</span><span class="kr">end</span>
+<span class="kr">end</span><span class="p">)</span>
+</code></pre>
+
+<h3 id="animplaybatchguis-options---controller-"><code>Anim.PlayBatch(guis, options?)</code> → { controller }<a class="anchor" href="#animplaybatchguis-options---controller-" aria-label="Link to this section">#</a></h3>
+<p>Plays the same animation on several GUIs with the same layout, one after another:</p>
+<pre class="highlight"><code><span></span><span class="nv">Anim</span><span class="p">.</span><span class="nf">PlayBatch</span><span class="p">({</span><span class="w"> </span><span class="nv">card1</span><span class="p">,</span><span class="w"> </span><span class="nv">card2</span><span class="p">,</span><span class="w"> </span><span class="nv">card3</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Stagger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.06</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- 0.06 s apart</span>
+</code></pre>
+
+<p><code>Stagger</code> defaults to 0.05; every other <code>Play</code> option works too.</p>
+<h3 id="animapplygui-t"><code>Anim.Apply(gui, t)</code><a class="anchor" href="#animapplygui-t" aria-label="Link to this section">#</a></h3>
+<p>Poses the GUI at <code>t</code> seconds without playing, for example to set the first frame before showing the GUI.</p>
+<h3 id="also-included">Also included<a class="anchor" href="#also-included" aria-label="Link to this section">#</a></h3>
+<ul><li><code>Anim.Data</code>: the raw animation data</li><li><code>Anim.Player</code>: the player itself (<code>Anim.Player.Play(gui, Anim.Data, options)</code>)</li><li>Particle bursts (<code>Emit</code>) fire during playback, including in reverse, ping-pong and loops.</li></ul>
+<h2 id="tweenservice-export">TweenService export<a class="anchor" href="#tweenservice-export" aria-label="Link to this section">#</a></h2>
+<pre class="highlight"><code><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">Anim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="py">ReplicatedStorage</span><span class="p">.</span><span class="py">MyAnimation_Tweens</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">marker</span><span class="p">)</span>
+<span class="w">	</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;marker&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">marker</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+<span class="nv">handle</span><span class="p">.</span><span class="py">Completed</span><span class="p">:</span><span class="nf">Wait</span><span class="p">()</span><span class="w"> </span><span class="c1">-- or handle.Cancel()</span>
+</code></pre>
+
+<ul><li>Every segment between two keys is one tween, started at the right moment.</li><li>Custom bezier curves become the closest TweenService easing. Curved motion paths become short linear tweens along the curve. The module's header says when that happened.</li><li>Per-axis tracks, particle bursts and markers work.</li></ul>
+<p>Use the module export when you need loop, speed, reverse, ping-pong, relative or batch playback.</p>
+</article>
+<nav class="pager"><a class="prev" href="../docs/particles.html"><small>Previous</small>← UI particles</a><a class="next" href="../docs/shortcuts.html"><small>Next</small>Shortcuts →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#module-export">Module export</a></li><li class="sub"><a href="#which-gui-to-pass">Which GUI to pass</a></li><li class="sub"><a href="#animplaygui-options--controller">Anim.Play(gui, options?) → controller</a></li><li class="sub"><a href="#controller">Controller</a></li><li class="sub"><a href="#animplaybatchguis-options---controller-">Anim.PlayBatch(guis, options?) → { controller }</a></li><li class="sub"><a href="#animapplygui-t">Anim.Apply(gui, t)</a></li><li class="sub"><a href="#also-included">Also included</a></li><li class=""><a href="#tweenservice-export">TweenService export</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

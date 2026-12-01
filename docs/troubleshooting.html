@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Troubleshooting · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html" class="active">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<h3 id="select-gui-objects-in-explorer-but-nothing-happens-when-i-press-new-animation">"Select GUI objects in Explorer", but nothing happens when I press NEW ANIMATION<a class="anchor" href="#select-gui-objects-in-explorer-but-nothing-happens-when-i-press-new-animation" aria-label="Link to this section">#</a></h3>
+<p>Select a <strong>GuiObject</strong> (Frame, TextLabel, ImageButton…), not the ScreenGui itself. Or use <strong>NEW BLANK ANIMATION</strong> and add objects later with the <strong>+</strong> next to the name box.</p>
+<h3 id="keys-dont-appear-when-i-move-my-gui">Keys don't appear when I move my GUI<a class="anchor" href="#keys-dont-appear-when-i-move-my-gui" aria-label="Link to this section">#</a></h3>
+<p>Check that <strong>REC</strong> (bottom right) is on, that the object is in the animation (it has a row in the tree), and that the window isn't on the Home screen.</p>
+<h3 id="my-gui-looks-different-after-previewing">My GUI looks different after previewing<a class="anchor" href="#my-gui-looks-different-after-previewing" aria-label="Link to this section">#</a></h3>
+<p>It shouldn't. <strong>Stop (■)</strong>, going <strong>Home</strong> or closing the window restores every original value. If something stayed changed, press Stop, then report it on the Discord.</p>
+<h3 id="the-exported-animation-doesnt-play-in-game">The exported animation doesn't play in game<a class="anchor" href="#the-exported-animation-doesnt-play-in-game" aria-label="Link to this section">#</a></h3>
+<ul><li>Pass the GUI's copy <strong>inside PlayerGui</strong>, not the one in StarterGui: <code>Players.LocalPlayer.PlayerGui:WaitForChild(&quot;ScreenGui&quot;)</code></li><li>Run it from a <strong>LocalScript</strong>.</li><li>Output warns <code>&#x27;&lt;name&gt;&#x27; not found under …</code> when an object was renamed or moved after exporting. Export again.</li><li>Siblings with the same name are ambiguous. Give them unique names.</li></ul>
+<h3 id="delete--backspace-deletes-my-frame-instead-of-keys">Delete / Backspace deletes my Frame instead of keys<a class="anchor" href="#delete--backspace-deletes-my-frame-instead-of-keys" aria-label="Link to this section">#</a></h3>
+<p>In the floating (viewport) window Studio also receives your keys, so Delete belongs to Studio there. Use <strong>X</strong> to delete keys, or switch to <strong>Studio dock</strong> mode in Settings.</p>
+<h3 id="s-a-or-d-moves-the-camera">S, A or D moves the camera<a class="anchor" href="#s-a-or-d-moves-the-camera" aria-label="Link to this section">#</a></h3>
+<p>Same reason: in the viewport window Studio sees those keys too. Keep the mouse over the KineticUI window, or use dock mode.</p>
+<h3 id="ui-particles-cant-create-particleemitter2d">UI particles: "can't create ParticleEmitter2D"<a class="anchor" href="#ui-particles-cant-create-particleemitter2d" aria-label="Link to this section">#</a></h3>
+<p>UI Particles is a Studio beta: <strong>File › Beta Features › UI Particles</strong>, then restart Studio.</p>
+<h3 id="motion-path-isnt-showing">Motion path isn't showing<a class="anchor" href="#motion-path-isnt-showing" aria-label="Link to this section">#</a></h3>
+<ul><li>The object needs <strong>2+ keys</strong> on an unsplit <strong>Position</strong> track.</li><li>Check <strong>PATH</strong> in the toolbar and the <strong>〜</strong> icon on the object row.</li><li>Paths only show while the editor is open (not on the Home screen).</li></ul>
+<h3 id="the-motion-path-is-offset-from-my-gui">The motion path is offset from my GUI<a class="anchor" href="#the-motion-path-is-offset-from-my-gui" aria-label="Link to this section">#</a></h3>
+<p>Paths follow the object's center and match the ScreenGui's inset settings. Layouts that move objects themselves (UIListLayout, UIGridLayout) override Position, so their paths can't line up.</p>
+<h3 id="two-kineticui-buttons-in-the-toolbar">Two KineticUI buttons in the toolbar<a class="anchor" href="#two-kineticui-buttons-in-the-toolbar" aria-label="Link to this section">#</a></h3>
+<p>You have both the Creator Store plugin and a file in your Plugins folder. Remove one (<strong>Plugins › Plugins Folder</strong> opens the folder).</p>
+<h3 id="couldnt-check-for-updates">"Couldn't check for updates"<a class="anchor" href="#couldnt-check-for-updates" aria-label="Link to this section">#</a></h3>
+<p>Roblox may be slow or briefly unreachable. Press <strong>CHECK NOW</strong> in <strong>Home › ABOUT</strong> later. Checking never affects your work.</p>
+<h3 id="i-lost-my-work">I lost my work!<a class="anchor" href="#i-lost-my-work" aria-label="Link to this section">#</a></h3>
+<p>Open <strong>Home › RECOVERY</strong>. Backups are written a few seconds after every change and when Studio closes.</p>
+<h3 id="still-stuck">Still stuck?<a class="anchor" href="#still-stuck" aria-label="Link to this section">#</a></h3>
+<p>Ask on the <strong><a href="https://discord.gg/haRrghsgxS">Discord</a></strong>. Include a screenshot and any red text from the Output window.</p>
+</article>
+<nav class="pager"><a class="prev" href="../docs/settings.html"><small>Previous</small>← Settings, saves & backups</a><span></span></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class="sub"><a href="#select-gui-objects-in-explorer-but-nothing-happens-when-i-press-new-animation">"Select GUI objects in Explorer", but nothing happens when I press NEW ANIMATION</a></li><li class="sub"><a href="#keys-dont-appear-when-i-move-my-gui">Keys don't appear when I move my GUI</a></li><li class="sub"><a href="#my-gui-looks-different-after-previewing">My GUI looks different after previewing</a></li><li class="sub"><a href="#the-exported-animation-doesnt-play-in-game">The exported animation doesn't play in game</a></li><li class="sub"><a href="#delete--backspace-deletes-my-frame-instead-of-keys">Delete / Backspace deletes my Frame instead of keys</a></li><li class="sub"><a href="#s-a-or-d-moves-the-camera">S, A or D moves the camera</a></li><li class="sub"><a href="#ui-particles-cant-create-particleemitter2d">UI particles: "can't create ParticleEmitter2D"</a></li><li class="sub"><a href="#motion-path-isnt-showing">Motion path isn't showing</a></li><li class="sub"><a href="#the-motion-path-is-offset-from-my-gui">The motion path is offset from my GUI</a></li><li class="sub"><a href="#two-kineticui-buttons-in-the-toolbar">Two KineticUI buttons in the toolbar</a></li><li class="sub"><a href="#couldnt-check-for-updates">"Couldn't check for updates"</a></li><li class="sub"><a href="#i-lost-my-work">I lost my work!</a></li><li class="sub"><a href="#still-stuck">Still stuck?</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KineticUI · Keyframe animator for Roblox GUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="KineticUI · Keyframe animator for Roblox GUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="docs/getting-started.html">Getting started</a>
+    <a href="docs/index.html">Docs</a>
+    <a href="docs/exporting.html">API</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<section class="hero">
+  <img class="logo" src="assets/icon.png" alt="KineticUI icon">
+  <h1><span>KineticUI</span></h1>
+  <p class="tagline">A keyframe animator for Roblox GUI. Animate on a timeline in Studio, then play it in your game with one line of code.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get it on the Creator Store</a>
+    <a class="btn" href="docs/getting-started.html">Read the docs</a>
+  </div>
+  <p class="meta">v1.3.1 · Roblox Studio plugin · <a href="https://discord.gg/haRrghsgxS">Join the Discord</a></p>
+</section>
+<div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screenshot-timeline.png" alt="KineticUI timeline next to an animated Frame in Roblox Studio"></div></div>
+
+<section class="section">
+  <h2>Everything you need to animate UI</h2>
+  <p class="lead">Built for Roblox GUI from the ground up, with the tools animators know.</p>
+  <div class="grid features"><div class="card"><div class="ic"></div><h3>Timeline & auto-key</h3><p>Move your GUI in the viewport and keys appear. Summary rows, markers and no length limit.</p></div><div class="card"><div class="ic"></div><h3>Graph editor</h3><p>Value curves with custom bezier handles. Zoom time and values separately, like Blender.</p></div><div class="card"><div class="ic"></div><h3>Motion paths</h3><p>See where things travel, right over your GUI. Drag points to reshape the path.</p></div><div class="card"><div class="ic"></div><h3>Blender shortcuts</h3><p>G to grab, S to scale, I to key, T for easing, Shift+D to duplicate, B to box select.</p></div><div class="card"><div class="ic"></div><h3>Key tools</h3><p>Reverse, mirror (bounce back), repeat (loop), stagger and stretch the selected keys.</p></div><div class="card"><div class="ic"></div><h3>Modifiers & particles</h3><p>Animate UIStroke, UIGradient, UICorner, UIScale and UI Particles with a full emitter editor.</p></div><div class="card"><div class="ic"></div><h3>Typewriter & multi-edit</h3><p>One-click typewriter text. Pick several objects and edit them all at once.</p></div><div class="card"><div class="ic"></div><h3>Two kinds of export</h3><p>A tiny runtime with loop, speed, reverse, ping-pong and relative playback, or plain TweenService code.</p></div><div class="card"><div class="ic"></div><h3>Safe by default</h3><p>Previewing never changes your GUI for good. Autosave backups and recovery are built in.</p></div></div>
+</section>
+
+<section class="section">
+  <div class="split">
+    <div>
+      <h2>One line to play it</h2>
+      <p>Export your animation as a ModuleScript with a tiny built-in player. No dependencies, works on any copy of your GUI.</p>
+      <ul>
+        <li>Loop, speed, reverse, ping-pong, delay</li>
+        <li><b>Relative</b>: one "pop" animation for every button</li>
+        <li>Markers fire events you can listen to</li>
+        <li>Or export plain TweenService code instead</li>
+      </ul>
+      <p><a href="docs/exporting.html">Runtime API reference →</a></p>
+    </div>
+    <div><pre class="highlight"><code><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">Anim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="py">ReplicatedStorage</span><span class="p">.</span><span class="py">PopIn</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">gui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">game</span><span class="p">.</span><span class="py">Players</span><span class="p">.</span><span class="py">LocalPlayer</span><span class="p">.</span><span class="py">PlayerGui</span><span class="p">:</span><span class="nf">WaitForChild</span><span class="p">(</span><span class="s2">&quot;ScreenGui&quot;</span><span class="p">)</span>
+
+<span class="c1">-- play it once…</span>
+<span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">)</span>
+
+<span class="c1">-- …or loop it at double speed, or play it on a list of cards</span>
+<span class="nv">Anim</span><span class="p">.</span><span class="nf">Play</span><span class="p">(</span><span class="nv">gui</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Looped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nv">Speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">})</span>
+<span class="nv">Anim</span><span class="p">.</span><span class="nf">PlayBatch</span><span class="p">({</span><span class="w"> </span><span class="nv">card1</span><span class="p">,</span><span class="w"> </span><span class="nv">card2</span><span class="p">,</span><span class="w"> </span><span class="nv">card3</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Stagger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.06</span><span class="w"> </span><span class="p">})</span>
+</code></pre>
+</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Documentation</h2>
+  <p class="lead">From your first keyframe to the runtime API.</p>
+  <div class="grid"><a class="card" href="docs/getting-started.html"><h3>Getting started</h3><p>Install, make your first animation and play it in game.</p></a><a class="card" href="docs/interface.html"><h3>The interface</h3><p>The Home screen, timeline, tree, toolbar and window modes.</p></a><a class="card" href="docs/animating.html"><h3>Animating</h3><p>Keys, easing, properties, markers, key tools and typewriter.</p></a><a class="card" href="docs/graph-editor.html"><h3>Graph editor</h3><p>Curves, bezier handles and Blender-style zooming.</p></a><a class="card" href="docs/motion-paths.html"><h3>Motion paths</h3><p>See and drag movement right in the viewport.</p></a><a class="card" href="docs/particles.html"><h3>UI particles</h3><p>The UI particles editor, presets and burst tracks.</p></a><a class="card" href="docs/exporting.html"><h3>Exporting & runtime API</h3><p>Play(), options, controllers and TweenService export.</p></a><a class="card" href="docs/shortcuts.html"><h3>Shortcuts</h3><p>Every key and mouse action on one page.</p></a><a class="card" href="docs/themes.html"><h3>Themes & fonts</h3><p>Built-in themes, fonts and making your own.</p></a><a class="card" href="docs/settings.html"><h3>Settings, saves & backups</h3><p>Settings, saves, recovery backups and updates.</p></a><a class="card" href="docs/troubleshooting.html"><h3>Troubleshooting</h3><p>Common problems and how to fix them.</p></a></div>
+</section>
+
+<section class="cta">
+  <h2>Start animating</h2>
+  <p>Free on the Roblox Creator Store. Questions, ideas and updates on Discord.</p>
+  <div class="hero actions" style="padding:0;background:none"><a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a> <a class="btn" href="https://discord.gg/haRrghsgxS">Join the Discord</a></div>
+</section>
+
+<footer class="site-footer">
+  <div><a href="index.html">Home</a> <a href="docs/index.html">Docs</a> <a href="changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

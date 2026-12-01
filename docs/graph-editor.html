@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph editor · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Graph editor · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html" class="active">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="graph-editor">Graph editor</h1>
+<p>Open it with the <strong>GRAPH</strong> tab, <strong>Tab</strong>, or <strong>VIEW › Graph Editor</strong>.</p>
+<h2 id="curves">Curves<a class="anchor" href="#curves" aria-label="Link to this section">#</a></h2>
+<p>Every animated property is drawn as a value-over-time curve. Compound values get one curve per axis or channel:</p>
+<table><thead><tr><th>Property</th><th>Curves</th></tr></thead><tbody><tr><td>Position, Size</td><td>X scale, X offset, Y scale, Y offset</td></tr><tr><td>AnchorPoint and other Vector2</td><td>X, Y</td></tr><tr><td>Corner Radius (UDim)</td><td>scale, offset</td></tr><tr><td>Colors</td><td>R, G, B</td></tr></tbody></table>
+<p>Select keys to see only their curves; clear the selection to see everything. A legend shows which color is which curve.</p>
+<h2 id="editing-keys">Editing keys<a class="anchor" href="#editing-keys" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Drag a key</strong> to change its frame (snapped) and value. Hold <strong>Shift</strong> to change only the value.</li><li><strong>Double-click a key</strong> for the preset easing editor.</li></ul>
+<h2 id="bezier-curves">Bezier curves<a class="anchor" href="#bezier-curves" aria-label="Link to this section">#</a></h2>
+<p>Segments next to a selected key show <strong>two handles</strong>. Drag one to give that segment a <strong>custom cubic-bezier curve</strong>. It starts from the current easing's shape, so nothing jumps. <strong>Orange</strong> handles mean a custom curve, <strong>grey</strong> a preset.</p>
+<p>Right-click a key for:</p>
+<ul><li><strong>Bezier presets:</strong> Smooth, Ease Out, Ease In, Snappy, Overshoot, Linear</li><li><strong>Convert to Bezier (keep shape)</strong></li><li><strong>Back to Preset Easing</strong></li></ul>
+<p>Custom curves work everywhere: playback, undo, saves, backups and exports.</p>
+<h2 id="navigation">Navigation<a class="anchor" href="#navigation" aria-label="Link to this section">#</a></h2>
+<p>Time and values zoom separately, like Blender:</p>
+<table><thead><tr><th>Input</th><th>Does</th></tr></thead><tbody><tr><td>Wheel</td><td>Zoom time and values around the mouse</td></tr><tr><td>Ctrl + Wheel</td><td>Zoom time only (stretch/squash horizontally)</td></tr><tr><td>Shift + Wheel</td><td>Zoom values only (stretch/squash vertically)</td></tr><tr><td>Middle-drag</td><td>Pan</td></tr><tr><td>Ctrl + Middle-drag</td><td>Stretch freely: left/right = time, up/down = values</td></tr><tr><td><strong>T- T+ V- V+</strong></td><td>The same zooms as buttons; <strong>FIT V</strong> resets the vertical zoom</td></tr><tr><td><strong>FRAME ALL</strong> / Home</td><td>Fit everything</td></tr></tbody></table>
+<p><strong>NORMALIZE</strong> fits every curve to the same height, so very different numbers (Offset 300 and Scale 0.5) stay readable.</p>
+</article>
+<nav class="pager"><a class="prev" href="../docs/animating.html"><small>Previous</small>← Animating</a><a class="next" href="../docs/motion-paths.html"><small>Next</small>Motion paths →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#curves">Curves</a></li><li class=""><a href="#editing-keys">Editing keys</a></li><li class=""><a href="#bezier-curves">Bezier curves</a></li><li class=""><a href="#navigation">Navigation</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI particles (ParticleEmitter2D) · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="UI particles (ParticleEmitter2D) · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html" class="active">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="ui-particles-particleemitter2d">UI particles (ParticleEmitter2D)</h1>
+<blockquote><p><strong>Studio beta.</strong> Enable <strong>File › Beta Features › UI Particles</strong> and restart Studio. While it's in beta, Roblox doesn't allow publishing games that use <code>ParticleEmitter2D</code>. The rest of KineticUI works without it.</p></blockquote>
+<h2 id="opening-the-particle-settings">Opening the particle settings<a class="anchor" href="#opening-the-particle-settings" aria-label="Link to this section">#</a></h2>
+<ul><li>Click <strong>⚙</strong> on a <strong>PE</strong> row in the tree (emitters already under an object show up there), or</li><li>right-click an object row › <strong>Particle Emitter… (beta)</strong>. An emitter is added if there isn't one.</li></ul>
+<p>Several emitters on one object (for example sparks + smoke): <strong>EMITTER n/m</strong> switches between them and <strong>+ EMITTER</strong> adds another.</p>
+<h2 id="editing">Editing<a class="anchor" href="#editing" aria-label="Link to this section">#</a></h2>
+<table><thead><tr><th>Section</th><th>Properties</th></tr></thead><tbody><tr><td>Emission</td><td>Enabled, Rate, Lifetime (min–max), Emission Mode, Offset / Spread (X, Y), Emission Angle, Spread Angle</td></tr><tr><td>Motion</td><td>Speed (min–max), Acceleration (X, Y), Drag, Rotation / Rot Speed (min–max), Locked To Parent, Time Scale</td></tr><tr><td>Appearance</td><td>Texture, Size / Transparency / Squash curves, Color gradient, Blend, Brightness, Light Influence, ZIndex</td></tr><tr><td>Flipbook</td><td>Layout, Grid X/Y, Mode, Framerate, Blend Frames, Start Random</td></tr></tbody></table>
+<ul><li><strong>Drag a field's label</strong> left/right to change its value (Shift = fine steps), or type in the box.</li><li><strong>Curves</strong> (Size, Transparency, Squash): press near a point to drag it, or anywhere else to add a point and drag it. Right-click near a point to delete it (up to 20 points).</li><li><strong>Color gradient:</strong> press near a stop to drag it, or on empty space to add one. Right-click near a stop to delete it. Set the selected stop's color with a hex code or a swatch.</li><li><strong>Texture:</strong> quick picks (Sparkle, Fire, Sparks, Smoke, Glow, Ring, Square) or any asset id.</li><li><strong>EMIT</strong> (with a count) and <strong>CLEAR</strong> test the emitter.</li><li><strong>Presets:</strong> SPARKLE · CONFETTI · SMOKE · BURST · SNOW · FIRE.</li></ul>
+<p>Every change, including a whole drag, is one undo step.</p>
+<h2 id="animating-particles">Animating particles<a class="anchor" href="#animating-particles" aria-label="Link to this section">#</a></h2>
+<ul><li>The property picker's <strong>PARTICLES</strong> group can animate Enabled, Rate, Brightness, Blend, Time Scale, Drag, Emission Angle, Spread Angle, Acceleration, Emission Offset and Emission Spread.</li><li><strong>Emit Burst track:</strong> add it from the picker or with <strong>+ BURST TRACK</strong> in the panel. Each key fires <code>Emit(n)</code> when playback passes it, in the editor and in your game. Click the value to set how many particles. <strong>I</strong> (key all) never adds bursts.</li><li><strong>Stop</strong> clears live particles.</li></ul>
+<p>Tip: the <strong>BURST</strong> preset sets Rate to 0, so the emitter only fires from burst keys.</p>
+</article>
+<nav class="pager"><a class="prev" href="../docs/motion-paths.html"><small>Previous</small>← Motion paths</a><a class="next" href="../docs/exporting.html"><small>Next</small>Exporting & runtime API →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#opening-the-particle-settings">Opening the particle settings</a></li><li class=""><a href="#editing">Editing</a></li><li class=""><a href="#animating-particles">Animating particles</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

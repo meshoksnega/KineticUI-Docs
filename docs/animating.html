@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animating · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Animating · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html" class="active">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="animating">Animating</h1>
+<h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Auto-key (REC on):</strong> change a tracked object in the viewport or the Properties panel and a key is added at the playhead. Only the property that changed is keyed. With per-axis tracks, only the axis that changed.</li><li><strong>I</strong> keys every property of the objects selected in the Explorer (or of all objects if none are selected) at the playhead.</li><li><strong>◇</strong> on a property row keys just that property. <strong>Alt+I</strong> deletes the keys at the playhead.</li><li><strong>Type a value:</strong> click a property's value in the tree, type, press Enter. With REC on (or if the property is already animated) it's keyed at the playhead; otherwise it changes the object's base look.</li><li><strong>Select:</strong> click a key; Shift/Ctrl-click to add; drag on empty space to box-select; <strong>A</strong> selects all, <strong>Alt+A</strong> none, <strong>Ctrl+I</strong> inverts.</li><li><strong>Move:</strong> drag keys, or press <strong>G</strong> and move the mouse (click / Enter confirms, right-click / Esc cancels, hold Ctrl to toggle snapping).</li><li><strong>Duplicate:</strong> <strong>Shift+D</strong>. <strong>Copy/paste at the playhead:</strong> <strong>Ctrl+C / Ctrl+V</strong>. <strong>Delete:</strong> <strong>X</strong>.</li><li><strong>Snap:</strong> keys snap to frames while snapping is on (SETTINGS menu). <strong>Shift+S</strong> snaps the selected keys.</li></ul>
+<h2 id="easing">Easing<a class="anchor" href="#easing" aria-label="Link to this section">#</a></h2>
+<p>The easing on a key controls the motion <strong>arriving</strong> at that key.</p>
+<ul><li><strong>T</strong> (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.</li><li><strong>Ctrl+E</strong> sets just the direction (In / Out / InOut).</li><li>For custom curves, use the <a href="graph-editor.html">graph editor</a>.</li></ul>
+<h2 id="properties">Properties<a class="anchor" href="#properties" aria-label="Link to this section">#</a></h2>
+<p>New objects get the common tracks (Position, Size, Rotation, transparency, colors…). The <strong>+</strong> on an object row opens a searchable <strong>property picker</strong> with more:</p>
+<table><thead><tr><th>Group</th><th>Properties</th></tr></thead><tbody><tr><td>Layout</td><td>Position, Size, AnchorPoint, Rotation, Visible</td></tr><tr><td>Appearance</td><td>Background color and transparency, group color and transparency (CanvasGroup)</td></tr><tr><td>Text</td><td>Text color, transparency, size, stroke, <strong>Visible Characters</strong> (typewriter)</td></tr><tr><td>Image</td><td>Image color, transparency, rect offset</td></tr><tr><td>Scrolling</td><td>CanvasPosition</td></tr><tr><td>Modifiers</td><td>UIStroke (color, thickness, transparency), UIGradient (offset, rotation), UIScale, UICorner radius</td></tr><tr><td>Particles</td><td>See <a href="particles.html">UI particles</a></td></tr></tbody></table>
+<p>Picking a modifier property on an object without that modifier adds the modifier for you (undoable). Modifiers that already exist show as their own rows in the tree.</p>
+<p><strong>Right-click a property row</strong> to insert a key, mute the track, select its keys, split or merge axes, or remove the track (the original value comes back).</p>
+<h3 id="per-axis-tracks">Per-axis tracks<a class="anchor" href="#per-axis-tracks" aria-label="Link to this section">#</a></h3>
+<p>Split a compound property so each axis has its own keys and timing: right-click the row › <strong>Split into Axes</strong> (or the split button).</p>
+<table><thead><tr><th>Property</th><th>Splits into</th></tr></thead><tbody><tr><td>Position, Size</td><td>X Scale · X Offset · Y Scale · Y Offset</td></tr><tr><td>AnchorPoint, CanvasPosition, ImageRectOffset, Gradient Offset</td><td>X · Y</td></tr><tr><td>Corner Radius</td><td>Scale · Offset</td></tr></tbody></table>
+<p><strong>Merge Axes</strong> joins them back without changing the motion.</p>
+<h2 id="markers">Markers<a class="anchor" href="#markers" aria-label="Link to this section">#</a></h2>
+<p>Named moments in the animation that fire an event in your game.</p>
+<ul><li><strong>M</strong> adds a marker at the playhead (or right-click the ruler).</li><li>Drag to move it, double-click to rename it, right-click to delete it.</li><li>In game: <code>controller.MarkerReached:Connect(function(name) … end)</code> (see <a href="exporting.html">Exporting</a>).</li></ul>
+<h2 id="key-tools">Key tools<a class="anchor" href="#key-tools" aria-label="Link to this section">#</a></h2>
+<p>In the <strong>KEY</strong> menu or by right-clicking selected keys:</p>
+<table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Reverse</strong> (Ctrl+R)</td><td>Plays the selected keys backwards; easings flip so it still looks right</td></tr><tr><td><strong>Mirror / Bounce back</strong> (Ctrl+M)</td><td>Adds a reversed copy after the selection: A → B becomes A → B → A</td></tr><tr><td><strong>Repeat (Loop)…</strong></td><td>Adds N more cycles after the selection. If the first and last keys match, the loop is seamless</td></tr><tr><td><strong>Stagger by Object…</strong></td><td>Each object's selected keys start N frames after the object above it (negative = reverse order)</td></tr><tr><td><strong>Stretch</strong></td><td>Drag the left/right edge of the selection box to make the selected keys faster or slower</td></tr><tr><td><strong>Scale</strong> (S)</td><td>Scale the selected keys' times around the playhead</td></tr></tbody></table>
+<h2 id="typewriter-text">Typewriter text<a class="anchor" href="#typewriter-text" aria-label="Link to this section">#</a></h2>
+<p>Right-click a TextLabel, TextButton or TextBox row › <strong>Typewriter · Letters…</strong> or <strong>Typewriter · Words…</strong>, then enter the speed (letters or words per second). The text types itself in from the playhead. In Words mode each word pops in whole.</p>
+<p>It animates the <strong>Visible Characters</strong> property (<code>MaxVisibleGraphemes</code>). Running it again replaces the old typewriter keys.</p>
+<h2 id="editing-several-objects-at-once">Editing several objects at once<a class="anchor" href="#editing-several-objects-at-once" aria-label="Link to this section">#</a></h2>
+<p><strong>Ctrl/Shift-click</strong> object names in the tree to pick several (they're highlighted). Then these apply to <strong>all picked objects</strong>:</p>
+<ul><li>typing a value in the tree</li><li>keying a property with ◇</li><li>adding a track from the property picker</li><li>Typewriter and Smooth Motion Path</li></ul>
+<p>Picking also selects them in the Explorer, so <strong>I</strong> keys all of them.</p>
+<h2 id="pose-tools">Pose tools<a class="anchor" href="#pose-tools" aria-label="Link to this section">#</a></h2>
+<p>Right-click an object row:</p>
+<ul><li><strong>Copy Pose</strong> / <strong>Paste Pose at Playhead</strong>: copy every value of one object and key it onto another.</li><li><strong>Reset to Original at Playhead</strong>: key the object's un-animated look.</li></ul>
+<h2 id="preview-range-and-speed">Preview range and speed<a class="anchor" href="#preview-range-and-speed" aria-label="Link to this section">#</a></h2>
+<ul><li><strong><code>[</code> / <code>]</code></strong> set the preview range at the playhead; <strong>Alt+P</strong> clears it. Play and loop stay inside it.</li><li>The <strong>1×</strong> toolbar button sets the preview speed (0.1× to 2×).</li></ul>
+<p>Both are editor-only and don't affect exports.</p>
+<h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
+<p>Every edit is a normal Studio undo step: <strong>Ctrl+Z</strong> undoes, <strong>Ctrl+Shift+Z</strong> redoes.</p>
+</article>
+<nav class="pager"><a class="prev" href="../docs/interface.html"><small>Previous</small>← The interface</a><a class="next" href="../docs/graph-editor.html"><small>Next</small>Graph editor →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#easing">Easing</a></li><li class=""><a href="#properties">Properties</a></li><li class="sub"><a href="#per-axis-tracks">Per-axis tracks</a></li><li class=""><a href="#markers">Markers</a></li><li class=""><a href="#key-tools">Key tools</a></li><li class=""><a href="#typewriter-text">Typewriter text</a></li><li class=""><a href="#editing-several-objects-at-once">Editing several objects at once</a></li><li class=""><a href="#pose-tools">Pose tools</a></li><li class=""><a href="#preview-range-and-speed">Preview range and speed</a></li><li class=""><a href="#undo">Undo</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

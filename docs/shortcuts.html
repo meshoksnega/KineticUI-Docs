@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortcuts · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Shortcuts · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html" class="active">Shortcuts</a></li><li><a href="../docs/themes.html">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="shortcuts">Shortcuts</h1>
+<p>Blender-style. In the floating (viewport) window, shortcuts work while the mouse is over the window.</p>
+<h2 id="playback-and-navigation">Playback and navigation<a class="anchor" href="#playback-and-navigation" aria-label="Link to this section">#</a></h2>
+<table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td>Space</td><td>Play / pause</td></tr><tr><td>← / →</td><td>Previous / next frame</td></tr><tr><td>Shift + ← / →</td><td>Jump to start / end</td></tr><tr><td>↑ / ↓</td><td>Next / previous keyframe</td></tr><tr><td>Home</td><td>View all (graph editor: frame all)</td></tr><tr><td>Tab</td><td>Timeline ↔ graph editor</td></tr><tr><td><code>[</code> / <code>]</code></td><td>Preview range start / end at the playhead</td></tr><tr><td>Alt + P</td><td>Clear the preview range</td></tr></tbody></table>
+<h2 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h2>
+<table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td>I</td><td>Insert keyframe for every property (selected objects, or all)</td></tr><tr><td>Alt + I</td><td>Delete keys at the playhead</td></tr><tr><td>G</td><td>Grab: move selected keys with the mouse</td></tr><tr><td>S</td><td>Scale key times around the playhead</td></tr><tr><td>Shift + D</td><td>Duplicate selected keys, then grab</td></tr><tr><td>X</td><td>Delete selected keys (Delete/Backspace also work in dock mode)</td></tr><tr><td>Shift + S</td><td>Snap selected keys to frames</td></tr><tr><td>T</td><td>Easing editor (also: double-click a key)</td></tr><tr><td>Ctrl + E</td><td>Easing direction (In / Out / InOut)</td></tr><tr><td>Ctrl + R</td><td>Reverse selected keys</td></tr><tr><td>Ctrl + M</td><td>Mirror selected keys (bounce back)</td></tr><tr><td>Ctrl + C / Ctrl + V</td><td>Copy / paste at the playhead (paste: EDIT menu in viewport mode)</td></tr><tr><td>M</td><td>Add a marker at the playhead</td></tr></tbody></table>
+<h2 id="selection">Selection<a class="anchor" href="#selection" aria-label="Link to this section">#</a></h2>
+<table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td>A</td><td>Select all keys</td></tr><tr><td>Alt + A</td><td>Deselect all</td></tr><tr><td>Ctrl + I</td><td>Invert selection</td></tr><tr><td>B</td><td>Box select (the next drag, even starting on a key)</td></tr></tbody></table>
+<h2 id="while-g--s--shiftd-is-running">While G / S / Shift+D is running<a class="anchor" href="#while-g--s--shiftd-is-running" aria-label="Link to this section">#</a></h2>
+<p><strong>Click / Enter</strong> confirm · <strong>Right-click / Esc</strong> cancel · hold <strong>Ctrl</strong> to toggle snapping.</p>
+<h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
+<p><strong>Ctrl + Z</strong> is Studio's undo (it undoes timeline edits too). <strong>Ctrl + Shift + Z</strong> redoes.</p>
+<h2 id="mouse">Mouse<a class="anchor" href="#mouse" aria-label="Link to this section">#</a></h2>
+<table><thead><tr><th>Where</th><th>Action</th></tr></thead><tbody><tr><td>Key</td><td>Click selects; Shift/Ctrl-click toggles; drag moves; right-click opens options</td></tr><tr><td>Empty timeline</td><td>Drag box-selects; right-click opens the KEY menu</td></tr><tr><td>Ruler</td><td>Click/drag moves the playhead; right-click for markers, range, end</td></tr><tr><td>Timeline</td><td>Wheel zooms; Ctrl + Wheel scrolls sideways; Shift + Wheel scrolls up/down; middle-drag pans</td></tr><tr><td>Graph editor</td><td>See <a href="graph-editor.html#navigation">Graph editor › Navigation</a></td></tr><tr><td>Object name</td><td>Click picks it; Ctrl/Shift-click picks several</td></tr></tbody></table>
+</article>
+<nav class="pager"><a class="prev" href="../docs/exporting.html"><small>Previous</small>← Exporting & runtime API</a><a class="next" href="../docs/themes.html"><small>Next</small>Themes & fonts →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#playback-and-navigation">Playback and navigation</a></li><li class=""><a href="#keys">Keys</a></li><li class=""><a href="#selection">Selection</a></li><li class=""><a href="#while-g--s--shiftd-is-running">While G / S / Shift+D is running</a></li><li class=""><a href="#undo">Undo</a></li><li class=""><a href="#mouse">Mouse</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

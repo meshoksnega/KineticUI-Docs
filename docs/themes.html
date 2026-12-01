@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes &amp; fonts · KineticUI</title>
+<meta name="description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:title" content="Themes &amp; fonts · KineticUI">
+<meta property="og:description" content="KineticUI: a keyframe animator for Roblox GUI. Timeline, graph editor, motion paths, UI particles and one-line playback.">
+<meta property="og:image" content="../assets/icon.png">
+<meta name="theme-color" content="#00a2ff">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.png" alt=""> KineticUI <span class="ver">v1.3.1</span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  <nav class="topnav">
+    <a href="../docs/getting-started.html">Getting started</a>
+    <a href="../docs/index.html" class="active">Docs</a>
+    <a href="../docs/exporting.html">API</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="https://discord.gg/haRrghsgxS">Discord</a>
+    <a class="btn primary" href="https://create.roblox.com/store/asset/124356921410313">Get the plugin</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><h4>Documentation</h4><ol><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/getting-started.html">Getting started</a></li><li><a href="../docs/interface.html">The interface</a></li><li><a href="../docs/animating.html">Animating</a></li><li><a href="../docs/graph-editor.html">Graph editor</a></li><li><a href="../docs/motion-paths.html">Motion paths</a></li><li><a href="../docs/particles.html">UI particles</a></li><li><a href="../docs/exporting.html">Exporting & runtime API</a></li><li><a href="../docs/shortcuts.html">Shortcuts</a></li><li><a href="../docs/themes.html" class="active">Themes & fonts</a></li><li><a href="../docs/settings.html">Settings, saves & backups</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li></ol><div class="side-links"><h4>More</h4><ol><li><a href="../changelog.html">Changelog</a></li><li><a href="https://create.roblox.com/store/asset/124356921410313">Creator Store ↗</a></li><li><a href="https://discord.gg/haRrghsgxS">Discord ↗</a></li></ol></div></aside>
+<main class="content">
+<button class="btn doc-menu-btn" type="button">☰ Documentation menu</button>
+<article>
+<h1 id="themes--fonts">Themes &amp; fonts</h1>
+<p>Open <strong>Settings</strong> (⚙) › <strong>THEME</strong>. Each card is a live miniature of the editor.</p>
+<h2 id="built-in-themes">Built-in themes<a class="anchor" href="#built-in-themes" aria-label="Link to this section">#</a></h2>
+<table><thead><tr><th>Theme</th><th>Look</th></tr></thead><tbody><tr><td>Midnight</td><td>Slate panels, cyan accent (default)</td></tr><tr><td>Obsidian</td><td>Near-black OLED panels, neon cyan</td></tr><tr><td>Crimson</td><td>Warm maroon, rose-red accent</td></tr><tr><td>Nord</td><td>Cool arctic blue-grey</td></tr><tr><td>Synthwave</td><td>Midnight purple, hot pink and cyan</td></tr><tr><td>Matcha</td><td>Deep tea-green, lime accent</td></tr><tr><td>Paper</td><td>Light theme: warm paper, ink text, cobalt accent</td></tr></tbody></table>
+<p><strong>Accent:</strong> keep the theme's own accent (<strong>THEME</strong>) or pick Cyan, Violet, Mint, Orange, Rose or Gold.</p>
+<h2 id="fonts">Fonts<a class="anchor" href="#fonts" aria-label="Link to this section">#</a></h2>
+<p><strong>Settings › WINDOW › Font:</strong> Builder Sans (default, sharpest at small sizes), Gotham, Montserrat, Source Sans or Roboto Mono. Changes apply instantly.</p>
+<h2 id="making-your-own-theme">Making your own theme<a class="anchor" href="#making-your-own-theme" aria-label="Link to this section">#</a></h2>
+<p>A theme is a <strong>Configuration with Color3 attributes</strong>. No code runs, so themes are safe to share.</p>
+<ol><li>In Settings, click <strong>CREATE TEMPLATE</strong>. It creates and selects:
+<pre><code>ServerStorage › KineticUI Extensions › Themes › MyTheme   (Configuration)
+  Base        = &quot;Midnight&quot;     -- theme to inherit missing colors from
+  Author      = &quot;&quot;
+  Description = &quot;My KineticUI theme&quot;
+  Background, Panel, Sidebar, Surface, Text, Accent, …   (Color3)</code></pre></li><li>Edit the colors in the <strong>Properties</strong> panel. KineticUI updates live while that theme is selected.</li><li>Delete attributes you don't need; they come from <code>Base</code>.</li><li>Share it by copying the Configuration into another place, then press <strong>RELOAD</strong> in Settings.</li></ol>
+<details>
+<summary>All color names</summary>
+<p><code>Background, Panel, Sidebar, Surface, SurfaceRaised, SurfaceHover, RowA, RowB, RowHover, RowSelected, Border, Button, ButtonHover, ButtonPressed, StatusBar, Tooltip, Text, TextDim, TextMuted, Keyframe, KeyframeSummary, TickMajor, TickMinor, Accent, AccentDim, AccentGlow, Marker, EndMarker, Danger, Recording, Success, PanelTint</code></p>
+</details>
+<h2 id="theme-packs">Theme packs<a class="anchor" href="#theme-packs" aria-label="Link to this section">#</a></h2>
+<p>A <strong>theme pack</strong> bundles several themes (name, author, version, description, accent). Installed packs get their own section in Settings with a <strong>DLC</strong> or <strong>PACK</strong> badge.</p>
+<table><thead><tr><th>Where the pack lives</th><th>Who sees it</th></tr></thead><tbody><tr><td>Installed as its own plugin (DLC)</td><td>Only people who installed that plugin; never saved into the place</td></tr><tr><td><code>ServerStorage › KineticUI Extensions › Packs</code></td><td>Everyone who opens the place (team packs)</td></tr></tbody></table>
+<p>Pack format (data only):</p>
+<pre><code>&lt;Pack&gt; (Folder)   attributes: PackName, Author, Version, Description, Accent (Color3), FormatVersion = 1
+└── &lt;Theme&gt; (Configuration)   Base?, Description?, Author?, + Color3 attributes</code></pre>
+<p>A DLC plugin puts its pack folder into <code>CoreGui › KineticUI_Packs</code> when it loads. KineticUI picks packs up live. If the theme you chose comes from a pack that's no longer installed, Midnight is shown until the pack is back.</p>
+</article>
+<nav class="pager"><a class="prev" href="../docs/shortcuts.html"><small>Previous</small>← Shortcuts</a><a class="next" href="../docs/settings.html"><small>Next</small>Settings, saves & backups →</a></nav>
+</main>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#built-in-themes">Built-in themes</a></li><li class=""><a href="#fonts">Fonts</a></li><li class=""><a href="#making-your-own-theme">Making your own theme</a></li><li class=""><a href="#theme-packs">Theme packs</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
+  <p>KineticUI v1.3.1 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

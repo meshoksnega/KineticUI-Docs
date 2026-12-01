@@ -69,3 +69,7 @@ Questions, bug reports and new versions: **[KineticUI Discord](https://discord.g
 KineticUI tells you inside Studio when a new version is out. See [Updates](docs/settings.md#updates).
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+---
+
+<sub>**Editing these docs:** the website (GitHub Pages) is generated from the `.md` files. Edit `docs/*.md` or `CHANGELOG.md`, run `python tools/build.py`, then commit the `.md` and `.html` files together.</sub>
