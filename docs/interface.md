@@ -53,16 +53,20 @@ Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP
 | MOVE | Grab selected keys (G) |
 | SCALE | Scale key times around the playhead (S) |
 | KEY | Insert a keyframe for every property (I) |
-| EASE | Easing editor for the selected keys (T) |
+| EASE | Interpolation menu for the selected keys: Constant / Linear / Bézier / Easing… (T) |
 | PATH | Motion paths on/off |
 | ONION | [Onion skinning](motion-paths.md#onion-skinning) on/off (O) |
 | PRESETS | [Preset library](presets.md) (P) |
 | \|◀ ◆◀ ▶ ▶◆ ▶\| ■ ↻ | Start, previous key, play/pause, next key, end, stop, loop |
 | 1× | Preview speed (0.1× … 2×, editor only) |
+| Start / End | Frames playback runs between, like Blender's (type, scroll or drag the word) |
 | time / length / FPS | Current time, animation length (type to change), frames per second |
 | REC | Auto-key on/off |
+| ⋯ | Only on small windows: the tools that don't fit |
 
 The hint bar at the bottom right describes whatever you hover.
+
+**Small screens:** when the window gets narrow, the tool buttons drop their captions (icons only). If it's still too narrow, the least-used items (preview speed, Start / End, BOX, PRESETS, PATH, ONION, stop…) move into the **⋯** menu at the end of the toolbar. Play, the time readout, the length and REC always stay. Hover any icon to see what it does.
 
 ### HELP menu
 
