@@ -1,0 +1,83 @@
+# The interface
+
+## Home screen
+
+Opens first, and whenever you press **HOME**. Tabs: **HOME · RECOVERY · KEYMAP · ABOUT**. The ⚙ button opens Settings.
+
+| ANIMATIONS | DETAILS | NEW |
+| --- | --- | --- |
+| Your saved animations in this place. Search, click to select, double-click to open. | Length, FPS, frames, objects, keys, last change. **OPEN** / **DELETE** (click twice to confirm). | Name, length and FPS. **NEW ANIMATION** adds the GUI objects selected in the Explorer; **NEW BLANK ANIMATION** starts empty. |
+
+- If the name is already taken, the new animation is called `Name1`, `Name2`, … Nothing gets overwritten.
+- With unsaved changes, going Home asks **SAVE / DON'T SAVE / CANCEL**.
+- **RECOVERY** lists automatic backups. See [Settings, saves & backups](settings.md#recovery-backups).
+- **ABOUT** shows the version, update status (**CHECK NOW**) and the Discord link.
+
+## Timeline window
+
+```
+┌ logo  HOME  TIMELINE  GRAPH │ FILE  EDIT  KEY  TRACK  VIEW  SETTINGS        ⚙ ─ ✕ ┐
+│ TREE (objects + properties)      │ RULER (frames, markers, preview range)      │
+│  + [name]                        │                                              │
+│  ▾ F FRAME        〜 + ✓ ×       │  ◆────────◆        summary row               │
+│     POSITION   0.5+0 0.5+0 ◇ ✓   │  ◇────────◇        property keys             │
+│     SIZE       0+100 0+100 ◇ ✓   │                                              │
+│  UC UICORNER          + ⚙        │                                              │
+├──────────────────────────────────┴──────────────────────────────────────────────┤
+│ BOX MOVE SCALE KEY EASE PATH │ |◀ ◆◀ ▶ ▶◆ ▶| ■ ↻ 1× │ 00:00.00 / 2.00  30 FPS  REC │
+└──────────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Tree (left)
+
+- **+** next to the name box adds the GUI objects selected in the Explorer.
+- **Object rows:** class badge, name, then:
+  - **〜** shows or hides this object's [motion path](motion-paths.md)
+  - **+** opens the property picker
+  - **✓** mutes or unmutes the object (muted objects don't play or export)
+  - **×** removes it from the animation (its look is restored)
+- **Click a name** to pick the object; **Ctrl/Shift-click** picks several. Edits then apply to all picked objects. See [multi-object editing](animating.md#editing-several-objects-at-once).
+- **Property rows:** live value (click it to type a new one), **◇/◆** keys this property at the playhead (◆ = keyed here), **✓** mutes the track.
+- **Modifier rows** (UC, US, UG, SC, PE): UICorner, UIStroke, UIGradient, UIScale and ParticleEmitter2D children, with their tracks below them.
+- **Right-click** object and property rows for more options.
+- Drag the line between the tree and the timeline to resize the tree. The width is remembered.
+
+### Timeline (right)
+
+- **Ruler:** click or drag to move the playhead. Right-click it for markers, the preview range and **Set End Here**.
+- **Keys:** diamonds, joined by bars. Selected keys are highlighted. The object row shows a summary of all its keys.
+- **Selection box:** with keys at two or more times selected, drag the box's left or right edge to stretch or squash them.
+- **End handle** (purple, on the ruler): drag it to set the animation's length. There's no length limit; keying past the end extends it.
+- **Preview range:** `[` and `]` brackets on the ruler. Playback stays inside them (editor only).
+
+### Bottom toolbar
+
+| Button | Does |
+| --- | --- |
+| BOX | Box-select keys (B) |
+| MOVE | Grab selected keys (G) |
+| SCALE | Scale key times around the playhead (S) |
+| KEY | Insert a keyframe for every property (I) |
+| EASE | Easing editor for the selected keys (T) |
+| PATH | Motion paths on/off |
+| \|◀ ◆◀ ▶ ▶◆ ▶\| ■ ↻ | Start, previous key, play/pause, next key, end, stop, loop |
+| 1× | Preview speed (0.1× … 2×, editor only) |
+| time / length / FPS | Current time, animation length (type to change), frames per second |
+| REC | Auto-key on/off |
+
+The hint bar at the bottom right describes whatever you hover.
+
+### Graph tab
+
+**GRAPH** (or **Tab**) swaps the dope sheet for the [graph editor](graph-editor.md).
+
+## Window modes
+
+- **Viewport overlay** (default): a floating window drawn over the 3D view, with no Studio title bar. Drag the top bar to move it and the bottom-right corner to resize it. Position and size are remembered.
+  - Shortcuts work while the mouse is over the window.
+  - Studio still sees your key presses, so Delete/Backspace and Ctrl+V are not bound in this mode. Use **X** to delete keys and **EDIT › Paste**.
+- **Studio dock:** a normal Studio panel you can dock anywhere.
+
+Switch under **SETTINGS › Window** in the menu bar, or in the Settings window.
+
+[← Documentation index](README.md)

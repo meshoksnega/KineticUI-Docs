@@ -1,0 +1,108 @@
+# Animating
+
+## Keys
+
+- **Auto-key (REC on):** change a tracked object in the viewport or the Properties panel and a key is added at the playhead. Only the property that changed is keyed. With per-axis tracks, only the axis that changed.
+- **I** keys every property of the objects selected in the Explorer (or of all objects if none are selected) at the playhead.
+- **◇** on a property row keys just that property. **Alt+I** deletes the keys at the playhead.
+- **Type a value:** click a property's value in the tree, type, press Enter. With REC on (or if the property is already animated) it's keyed at the playhead; otherwise it changes the object's base look.
+- **Select:** click a key; Shift/Ctrl-click to add; drag on empty space to box-select; **A** selects all, **Alt+A** none, **Ctrl+I** inverts.
+- **Move:** drag keys, or press **G** and move the mouse (click / Enter confirms, right-click / Esc cancels, hold Ctrl to toggle snapping).
+- **Duplicate:** **Shift+D**. **Copy/paste at the playhead:** **Ctrl+C / Ctrl+V**. **Delete:** **X**.
+- **Snap:** keys snap to frames while snapping is on (SETTINGS menu). **Shift+S** snaps the selected keys.
+
+## Easing
+
+The easing on a key controls the motion **arriving** at that key.
+
+- **T** (or double-click a key) opens the easing editor: every Roblox easing style and direction, with a live curve.
+- **Ctrl+E** sets just the direction (In / Out / InOut).
+- For custom curves, use the [graph editor](graph-editor.md).
+
+## Properties
+
+New objects get the common tracks (Position, Size, Rotation, transparency, colors…). The **+** on an object row opens a searchable **property picker** with more:
+
+| Group | Properties |
+| --- | --- |
+| Layout | Position, Size, AnchorPoint, Rotation, Visible |
+| Appearance | Background color and transparency, group color and transparency (CanvasGroup) |
+| Text | Text color, transparency, size, stroke, **Visible Characters** (typewriter) |
+| Image | Image color, transparency, rect offset |
+| Scrolling | CanvasPosition |
+| Modifiers | UIStroke (color, thickness, transparency), UIGradient (offset, rotation), UIScale, UICorner radius |
+| Particles | See [UI particles](particles.md) |
+
+Picking a modifier property on an object without that modifier adds the modifier for you (undoable). Modifiers that already exist show as their own rows in the tree.
+
+**Right-click a property row** to insert a key, mute the track, select its keys, split or merge axes, or remove the track (the original value comes back).
+
+### Per-axis tracks
+
+Split a compound property so each axis has its own keys and timing: right-click the row › **Split into Axes** (or the split button).
+
+| Property | Splits into |
+| --- | --- |
+| Position, Size | X Scale · X Offset · Y Scale · Y Offset |
+| AnchorPoint, CanvasPosition, ImageRectOffset, Gradient Offset | X · Y |
+| Corner Radius | Scale · Offset |
+
+**Merge Axes** joins them back without changing the motion.
+
+## Markers
+
+Named moments in the animation that fire an event in your game.
+
+- **M** adds a marker at the playhead (or right-click the ruler).
+- Drag to move it, double-click to rename it, right-click to delete it.
+- In game: `controller.MarkerReached:Connect(function(name) … end)` (see [Exporting](exporting.md)).
+
+## Key tools
+
+In the **KEY** menu or by right-clicking selected keys:
+
+| Tool | What it does |
+| --- | --- |
+| **Reverse** (Ctrl+R) | Plays the selected keys backwards; easings flip so it still looks right |
+| **Mirror / Bounce back** (Ctrl+M) | Adds a reversed copy after the selection: A → B becomes A → B → A |
+| **Repeat (Loop)…** | Adds N more cycles after the selection. If the first and last keys match, the loop is seamless |
+| **Stagger by Object…** | Each object's selected keys start N frames after the object above it (negative = reverse order) |
+| **Stretch** | Drag the left/right edge of the selection box to make the selected keys faster or slower |
+| **Scale** (S) | Scale the selected keys' times around the playhead |
+
+## Typewriter text
+
+Right-click a TextLabel, TextButton or TextBox row › **Typewriter · Letters…** or **Typewriter · Words…**, then enter the speed (letters or words per second). The text types itself in from the playhead. In Words mode each word pops in whole.
+
+It animates the **Visible Characters** property (`MaxVisibleGraphemes`). Running it again replaces the old typewriter keys.
+
+## Editing several objects at once
+
+**Ctrl/Shift-click** object names in the tree to pick several (they're highlighted). Then these apply to **all picked objects**:
+
+- typing a value in the tree
+- keying a property with ◇
+- adding a track from the property picker
+- Typewriter and Smooth Motion Path
+
+Picking also selects them in the Explorer, so **I** keys all of them.
+
+## Pose tools
+
+Right-click an object row:
+
+- **Copy Pose** / **Paste Pose at Playhead**: copy every value of one object and key it onto another.
+- **Reset to Original at Playhead**: key the object's un-animated look.
+
+## Preview range and speed
+
+- **`[` / `]`** set the preview range at the playhead; **Alt+P** clears it. Play and loop stay inside it.
+- The **1×** toolbar button sets the preview speed (0.1× to 2×).
+
+Both are editor-only and don't affect exports.
+
+## Undo
+
+Every edit is a normal Studio undo step: **Ctrl+Z** undoes, **Ctrl+Shift+Z** redoes.
+
+[← Documentation index](README.md)

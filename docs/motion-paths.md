@@ -1,0 +1,35 @@
+# Motion paths
+
+Every object with **2 or more Position keys** shows the path its **center** travels, drawn right over your GUI in the viewport while the editor is open.
+
+## Reading a path
+
+| Mark | Meaning |
+| --- | --- |
+| ◆ diamond (with frame number) | A key |
+| ＋ circle | Halfway between two keys |
+| ◎ ring | Where the object is at the playhead |
+| · white ticks | One per frame: close together = slow, far apart = fast |
+
+## Editing
+
+- **Drag a ◆** to move that key's position. Click it (without dragging) to jump the playhead there.
+- **Drag a ＋** to add a new key there and bend the path in one move.
+- **Drag the ◎ ring** to move the object at the current frame. A key is added if there isn't one.
+- Hold **Shift** to move along one axis only.
+- Each drag is one undo step. Positions that use Scale only stay in Scale.
+
+Handles grow when you hover them and can be grabbed from about 11 px away.
+
+## Smooth (curved) paths
+
+By default the object moves in straight lines between keys. Right-click the **Position** row (or the object row) › **Smooth Motion Path (curved)** to make it travel along a smooth curve through its keys. Add points with the ＋ handles to shape the curve. Exported animations play the curve exactly the same.
+
+## Showing and hiding
+
+- **PATH** in the bottom toolbar (or **VIEW › Motion Paths**) turns all paths on or off.
+- The **〜** icon on an object row hides or shows just that object's path.
+
+Paths need an unsplit **Position** track (not split into axes) inside a ScreenGui.
+
+[← Documentation index](README.md)
