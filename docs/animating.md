@@ -42,7 +42,7 @@ New objects get the common tracks (Position, Size, Rotation, transparency, color
 | Layout | Position, Size, AnchorPoint, Rotation, Visible |
 | Appearance | Background color and transparency, group color and transparency (CanvasGroup) |
 | Text | Text color, transparency, size, stroke, **Visible Characters** (typewriter), **Text** (swap), **Number Counter** |
-| Image | Image color, transparency, rect offset and size (sprite sheets) |
+| Image | Image color, transparency, rect offset and size (sprite sheets), **Image** (swap the picture) |
 | Scrolling | CanvasPosition |
 | Modifiers | UIStroke (color, thickness, transparency), UIGradient (offset, rotation, **colors**, **transparency**), UIScale, UICorner radius |
 | Particles | See [UI particles](particles.md) |

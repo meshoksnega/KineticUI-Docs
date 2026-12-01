@@ -10,8 +10,8 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796130501">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796130501">
+<link rel="stylesheet" href="../assets/style.css?v=1796130781">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796130781">
 </head>
 <body>
 
@@ -50,6 +50,11 @@
 <p>Change what a text says at a key, e.g. "READY" → "SET" → "GO!".</p>
 <ol><li>Add the <strong>Text (swap at keys)</strong> track from the picker's TEXT group.</li><li>Move the playhead, click the value in the tree, type the new text and press Enter.</li></ol>
 <p>Text doesn't glide; it switches exactly at each key.</p>
+<h2 id="image-swap">Image swap<a class="anchor" href="#image-swap" aria-label="Link to this section">#</a></h2>
+<p>Change the picture of an ImageLabel or ImageButton during the animation, e.g. a closed chest → open chest, or a face changing expression.</p>
+<ol><li>Add the <strong>Image (swap picture at keys)</strong> track from the picker's IMAGE group.</li><li>Move the playhead, click the value in the tree, paste the image id and press Enter. Just the number works (<code>123456</code> becomes <code>rbxassetid://123456</code>); an empty value means no image.</li><li>Repeat at every frame where the picture should change.</li></ol>
+<p>Like text, the picture switches exactly at each key. The tree shows it as <code>IMG 123456</code>. For many frames from one image, a <a href="#sprite-sheet-animation">sprite sheet</a> is smoother (no loading).</p>
+<blockquote><p><strong>In game:</strong> an image that hasn't loaded yet shows blank for a moment. Preload the ids first with <code>ContentProvider:PreloadAsync</code>.</p></blockquote>
 <h2 id="sprite-sheet-animation">Sprite-sheet animation<a class="anchor" href="#sprite-sheet-animation" aria-label="Link to this section">#</a></h2>
 <p>Play frames from a sprite sheet on an <strong>ImageLabel / ImageButton</strong>:</p>
 <ol><li>Set the image to your sprite sheet and set <strong>ImageRectSize</strong> to the size of <strong>one frame</strong> (for example <code>128, 128</code>).</li><li>Right-click the object row › <strong>Sprite Sheet…</strong>, then enter columns, rows, how many frames and frames per second.</li><li>KineticUI keys <strong>ImageRectOffset</strong> frame by frame from the playhead, with hold keys so it jumps cleanly between frames.</li></ol>
@@ -62,13 +67,13 @@
 </article>
 <nav class="pager"><a class="prev" href="../docs/presets.html"><small>Previous</small>← Presets & button states</a><a class="next" href="../docs/particles.html"><small>Next</small>UI particles →</a></nav>
 </main>
-<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#hold-constant-keys">Hold (constant) keys</a></li><li class=""><a href="#typewriter">Typewriter</a></li><li class=""><a href="#number-counter">Number counter</a></li><li class=""><a href="#text-swap">Text swap</a></li><li class=""><a href="#sprite-sheet-animation">Sprite-sheet animation</a></li><li class=""><a href="#gradient-animation">Gradient animation</a></li></ul></aside>
+<aside class="toc"><h4>On this page</h4><ul><li class=""><a href="#hold-constant-keys">Hold (constant) keys</a></li><li class=""><a href="#typewriter">Typewriter</a></li><li class=""><a href="#number-counter">Number counter</a></li><li class=""><a href="#text-swap">Text swap</a></li><li class=""><a href="#image-swap">Image swap</a></li><li class=""><a href="#sprite-sheet-animation">Sprite-sheet animation</a></li><li class=""><a href="#gradient-animation">Gradient animation</a></li></ul></aside>
 </div>
 
 <footer class="site-footer">
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
   <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796130501"></script>
+<script src="../assets/site.js?v=1796130781"></script>
 </body>
 </html>

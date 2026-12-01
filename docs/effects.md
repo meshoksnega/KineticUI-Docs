@@ -31,6 +31,18 @@ Change what a text says at a key, e.g. "READY" → "SET" → "GO!".
 
 Text doesn't glide; it switches exactly at each key.
 
+## Image swap
+
+Change the picture of an ImageLabel or ImageButton during the animation, e.g. a closed chest → open chest, or a face changing expression.
+
+1. Add the **Image (swap picture at keys)** track from the picker's IMAGE group.
+2. Move the playhead, click the value in the tree, paste the image id and press Enter. Just the number works (`123456` becomes `rbxassetid://123456`); an empty value means no image.
+3. Repeat at every frame where the picture should change.
+
+Like text, the picture switches exactly at each key. The tree shows it as `IMG 123456`. For many frames from one image, a [sprite sheet](#sprite-sheet-animation) is smoother (no loading).
+
+> **In game:** an image that hasn't loaded yet shows blank for a moment. Preload the ids first with `ContentProvider:PreloadAsync`.
+
 ## Sprite-sheet animation
 
 Play frames from a sprite sheet on an **ImageLabel / ImageButton**:
