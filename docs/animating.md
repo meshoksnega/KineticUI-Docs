@@ -109,7 +109,7 @@ For one-click animations (Fade, Pop, Slide, Shake…) see **[Presets & button st
 - adding a track from the property picker
 - Typewriter, Smooth Motion Path, presets, sprite sheets, button states and Paste Animation
 
-Picking also selects them in the Explorer, so **I** keys all of them.
+**I** and **Alt+I** act on the picked objects (plus anything selected in the Explorer). With **VIEW › Rotate & Size Handles** off, picking also selects them in the Explorer; with it on it doesn't, so Studio's move / resize box doesn't cover KineticUI's [rotate ring and size cubes](motion-paths.md#size-cubes).
 
 ## Pose tools
 
@@ -120,6 +120,7 @@ Right-click an object row:
 
 ## Preview range and speed
 
+- **Start / End** in the bottom toolbar (like Blender's) show the frames playback runs between. Type a frame, scroll the wheel over a field (**Shift** = 10 frames), or drag the word *Start* / *End* left and right. An **End** past the last frame makes the animation longer. They turn blue while a preview range is set.
 - **`[` / `]`** set the preview range at the playhead; **Alt+P** clears it. Play and loop stay inside it.
 - The **1×** toolbar button sets the preview speed (0.1× to 2×).
 

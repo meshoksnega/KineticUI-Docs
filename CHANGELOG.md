@@ -9,6 +9,9 @@
 - **[Rotate ring](docs/motion-paths.md#rotate-ring):** picked objects get a red circle in the viewport. Drag it to rotate (**Shift** = 15° steps). With REC on it keys Rotation at the playhead; with REC off it just turns the design.
 - **[Size cubes](docs/motion-paths.md#size-cubes):** small squares on the corners and edges of picked objects. Drag to resize; the opposite side stays put, even on rotated objects. **Shift** on a corner keeps the proportions. VIEW › Rotate & Size Handles hides the ring and cubes.
 - **[New KEYMAP page](docs/shortcuts.md#changing-shortcuts):** laid out like Settings, grouped (Playback, Keyframes, Selection, View) with a description per shortcut, search, and up to two keys per action. **[Keymap presets](docs/shortcuts.md#keymap-presets):** Blender, After Effects style and Studio-safe, plus **Save as preset** for your own.
+- **[Start / End frame fields](docs/animating.md#preview-range-and-speed)** in the toolbar, like Blender: type, scroll or drag to set the playback range; an End past the last frame lengthens the animation.
+- **Fixed:** Studio's own move / resize box covered the size cubes. Picking an object no longer selects it in the Explorer while the ring and cubes are on (I / Alt+I still key the picked objects).
+- **Changed:** size cubes change only **Size**, never Position (the object grows around its AnchorPoint). Hold **Ctrl** to keep the opposite side in place.
 - **Fixed:** **Ctrl+Z / Ctrl+Y** didn't undo while the KineticUI window had focus. They now always undo/redo.
 - **Fixed:** deleting a GUI object and bringing it back with Ctrl+Z erased its animation. Its tracks are now kept aside and come back with it.
 

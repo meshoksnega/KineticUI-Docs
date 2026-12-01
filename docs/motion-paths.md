@@ -51,9 +51,11 @@ You can also type an angle on the **Rotation** row in the tree (degrees, clockwi
 
 Picked objects also get small **white squares** on their corners and edges.
 
-- **Drag a cube** to resize. The opposite side stays where it is, like Studio's own resize handles, and this works on rotated objects too.
+- **Drag a cube** to resize. Only **Size** changes (Position is never touched): the object grows around its AnchorPoint, and the side you drag follows the mouse. Works on rotated objects too.
+- Hold **Ctrl** to keep the opposite side in place instead, like Studio's own resize handles. That also moves **Position**.
 - **Corners** change width and height; **edges** change one of them. Hold **Shift** on a corner to keep the proportions.
-- Keying works like the ring: **REC on** keys **Size** (and **Position** when the object has to move to keep its other side in place) at the playhead. **REC off** changes the design.
+- Keying works like the ring: **REC on** keys **Size** at the playhead (and Position too with Ctrl). **REC off** changes the design.
+- Picking an object doesn't select it in the Explorer while the ring and cubes are on, so Studio's own move / resize box doesn't cover them. **I** and **Alt+I** still act on the picked objects.
 - Sizes in Scale stay in Scale, sizes in Offset stay in Offset.
 - Edge cubes hide on very small objects so the corners stay easy to grab. Cubes need an unsplit **Size** track.
 

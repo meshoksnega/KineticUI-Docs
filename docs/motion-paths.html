@@ -10,8 +10,8 @@
 <meta property="og:image" content="../assets/icon.png">
 <meta name="theme-color" content="#00a2ff">
 <link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=1796129394">
-<link rel="stylesheet" href="../assets/pygments.css?v=1796129394">
+<link rel="stylesheet" href="../assets/style.css?v=1796130188">
+<link rel="stylesheet" href="../assets/pygments.css?v=1796130188">
 </head>
 <body>
 
@@ -55,7 +55,7 @@
 <p>You can also type an angle on the <strong>Rotation</strong> row in the tree (degrees, clockwise).</p>
 <h2 id="size-cubes">Size cubes<a class="anchor" href="#size-cubes" aria-label="Link to this section">#</a></h2>
 <p>Picked objects also get small <strong>white squares</strong> on their corners and edges.</p>
-<ul><li><strong>Drag a cube</strong> to resize. The opposite side stays where it is, like Studio's own resize handles, and this works on rotated objects too.</li><li><strong>Corners</strong> change width and height; <strong>edges</strong> change one of them. Hold <strong>Shift</strong> on a corner to keep the proportions.</li><li>Keying works like the ring: <strong>REC on</strong> keys <strong>Size</strong> (and <strong>Position</strong> when the object has to move to keep its other side in place) at the playhead. <strong>REC off</strong> changes the design.</li><li>Sizes in Scale stay in Scale, sizes in Offset stay in Offset.</li><li>Edge cubes hide on very small objects so the corners stay easy to grab. Cubes need an unsplit <strong>Size</strong> track.</li></ul>
+<ul><li><strong>Drag a cube</strong> to resize. Only <strong>Size</strong> changes (Position is never touched): the object grows around its AnchorPoint, and the side you drag follows the mouse. Works on rotated objects too.</li><li>Hold <strong>Ctrl</strong> to keep the opposite side in place instead, like Studio's own resize handles. That also moves <strong>Position</strong>.</li><li><strong>Corners</strong> change width and height; <strong>edges</strong> change one of them. Hold <strong>Shift</strong> on a corner to keep the proportions.</li><li>Keying works like the ring: <strong>REC on</strong> keys <strong>Size</strong> at the playhead (and Position too with Ctrl). <strong>REC off</strong> changes the design.</li><li>Picking an object doesn't select it in the Explorer while the ring and cubes are on, so Studio's own move / resize box doesn't cover them. <strong>I</strong> and <strong>Alt+I</strong> still act on the picked objects.</li><li>Sizes in Scale stay in Scale, sizes in Offset stay in Offset.</li><li>Edge cubes hide on very small objects so the corners stay easy to grab. Cubes need an unsplit <strong>Size</strong> track.</li></ul>
 <p><strong>VIEW › Rotate &amp; Size Handles</strong> hides the ring and the cubes.</p>
 <h2 id="onion-skinning">Onion skinning<a class="anchor" href="#onion-skinning" aria-label="Link to this section">#</a></h2>
 <p>Faint <strong>ghosts</strong> of every animated object a few frames <strong>before</strong> (blue) and <strong>after</strong> (orange) the playhead, so you can see the motion and spacing without scrubbing, like in traditional animation.</p>
@@ -71,6 +71,6 @@
   <div><a href="../index.html">Home</a> <a href="../docs/index.html">Docs</a> <a href="../changelog.html">Changelog</a> <a href="https://create.roblox.com/store/asset/124356921410313">Creator Store</a> <a href="https://discord.gg/haRrghsgxS">Discord</a></div>
   <p>KineticUI v2.1.0 · A keyframe animator for Roblox GUI · Not affiliated with Roblox Corporation.</p>
 </footer>
-<script src="../assets/site.js?v=1796129394"></script>
+<script src="../assets/site.js?v=1796130188"></script>
 </body>
 </html>
